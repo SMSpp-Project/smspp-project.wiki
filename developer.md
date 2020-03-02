@@ -37,7 +37,10 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
 
 2. Commit the last minute bugfixes in the release branch. Do **NOT** commit other stuff here, only bugfixes.
 
-3. Bump up the version number in the source files that have it.
+3. Bump up the version number in the source files that have it. These include:
+
+   - `CMakeLists.txt`
+   - `conanfile.py`
 
 4. Update the changelog:
 
@@ -74,5 +77,7 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
      ```md
      https://gitlab.com/smspp/<project-name>/-/releases
      ```
+
+8. Update the submodule reference in the umbrella project.
 
 [gitflow extensions]: https://github.com/nvie/gitflow
