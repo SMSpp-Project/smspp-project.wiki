@@ -52,17 +52,15 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
 
    - Move everything from the `[Unreleased]` section to the new one. If you kept the former updated during the development, it should contain all the new stuff already.
 
-   - Update the links.
+   - Update the links!
 
-5. Finish the release branch.
+5. Finish the release branch. This also pushes the branches and the new tag:
 
    ```sh
-   git flow release finish -m "Release version x.y.z" 'x.y.z'
+   git flow release finish 'x.y.z' -m "Release version x.y.z" -p
    ```
 
-6. Push with all the tags.
-
-7. Issue a GitLab release:
+6. Issue a GitLab release:
 
    - Go in the **Tags** page of the project, usually:
 
@@ -78,6 +76,6 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
      https://gitlab.com/smspp/<project-name>/-/releases
      ```
 
-8. Update the submodule reference in the umbrella project.
+7. Update the submodule reference in the umbrella project.
 
 [gitflow extensions]: https://github.com/nvie/gitflow
