@@ -1,14 +1,14 @@
 # How to use SMS++ with Conan
 
-[Conan](https://conan.io/) is a C/C++ package manager.
+[Conan](https://conan.io/) is a C/C++ package manager. With it we can automatically build a library and all its dependencies with a single command.
 
 A Conan recipe is a `conanfile.py` file that describes a package and how to build it.
 
-A profile is a particular combination of settings (e.g. OS, architecture, compiler, compiler version, ...). You can have several profiles in your installation and use them to build different packages from the same recipe.
+A profile is a particular combination of settings (e.g. OS, architecture, compiler, compiler version, ...). You can have several profiles in your machine and use them to build different packages from the same recipe.
 
-A recipe can be shipped by itself and contain instructions on how to fetch the code from an external repository, like we do with SMS++ requirements, or be provided alongside the package it builds, like it's done with our SMS++ libraries.
+A recipe can be shipped by itself and contain instructions on how to fetch the code from an external repository, like the ones we provide for SMS++ requirements [here](https://gitlab.com/smspp/conan).
 
-We provide recipes for SMS++ requirements are [here](https://gitlab.com/smspp/conan).
+Or it can be provided alongside its package, like we do with our SMS++ libraries.
 
 We also have an external Conan repository [here](https://bintray.com/smspp/conan). By uploading recipes and binary packages there, we make them available to other Conan users.
 
@@ -36,7 +36,7 @@ conan user -p <APIKEY> -r <REMOTE> <USERNAME>
 
 ## Build a package
 
-This builds a binary package from a recipe using a profile (the default one if not specified).
+This builds a binary package from a recipe using a profile (the default one if not specified). Before building a package, Conan gets all its dependencies, either by fetching binary packages or by building them.
 
 Run this in the directory where the recipe is:
 
