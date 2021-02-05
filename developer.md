@@ -68,7 +68,7 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
      https://gitlab.com/smspp/<project-name>/-/tags
      ```
 
-   - Edit the release notes of the new tag.
+   - Edit the release notes of the new tag. You can copypaste the new stuff from the CHANGELOG.
 
    - The new release should now be available at:
 
