@@ -76,6 +76,6 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
      https://gitlab.com/smspp/<project-name>/-/releases
      ```
 
-7. Update the submodule reference in the umbrella project.
+7. Update the submodule reference in the umbrella project, or ask a maintainer from that project to do that for you.
 
 [gitflow extensions]: https://github.com/nvie/gitflow
