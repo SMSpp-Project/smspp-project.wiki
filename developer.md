@@ -1,16 +1,42 @@
 # SMS++ Project Developer's Guide
 
-## Gitflow
+In this page you will find the concepts you must be familiar with to develop either the [SMS++ core library](https://gitlab.com/smspp/smspp)
+or one of its modules.
 
-The development of the [SMS++ library] and of all its modules follows the [gitflow] branching model. This means that the `develop` branch contains the latest development changes, while the `master` branch contains the latest stable release.
+## Contributing
 
-[SMS++ library]: https://gitlab.com/smspp/smspp
-[gitflow]: https://nvie.com/posts/a-successful-git-branching-model/
+Each module has a `CONTRIBUTING.md` file containing the guidelines you must follow in order to contribute to the module repository.
+Please take a moment to read it before developing the module.
+
+## Workflow
+
+The development of the SMS++ library and of all its modules follows the [gitflow](https://nvie.com/posts/a-successful-git-branching-model/)
+branching model. Its key concepts are:
+
+- The `develop` branch contains the latest development changes, while the `master` branch contains the latest stable release.
+
+- New features are developed via *feature branches*, that are created from the `develop` branch and are merged back into it when the feature is ready to be added to the module.
+
+- When maintainers decide to issue a new release, a new *release branch* is created from `develop`. When the release is ready, the release branch is merged into master and back into develop.
+
+We strongly recommend using the
+[`gitflow-avh`](https://github.com/petervanderdoes/gitflow-avh) Git command line extensions, or a proper Gitflow extension for your IDE.
+
+See the following resources for further details:
+
+- [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow), a tutorial by Atlassian
+- [git-flow cheatsheet](https://danielkummer.github.io/git-flow-cheatsheet/) by Daniel Kummer
+
+> **Note:**
+> Always leave the `develop` branch in a working state!
+> Failing to do so will disrupt the work of other developers.
 
 ## Versioning
 
-The [SMS++ library] and of all its modules adhere to [Semantic Versioning].
-This means that, given a version number MAJOR.MINOR.PATCH, you should increment the:
+The SMS++ core library and of all its modules adhere to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This means that, given a version number MAJOR.MINOR.PATCH,
+you should increment the:
 
 - MAJOR version when you make incompatible API changes,
 - MINOR version when you add functionality in a backwards compatible manner, and
@@ -18,14 +44,17 @@ This means that, given a version number MAJOR.MINOR.PATCH, you should increment 
 
 ## Changelog
 
-The `CHANGELOG.md` follows [these guidelines]. Developers should update it regularly during the development, this speeds up the release process.
+Each module contains a `CHANGELOG.md` files documenting changes made,
+bugs fixed and features added.
+The changelog follows
+[these guidelines](https://keepachangelog.com/en/1.0.0/).
 
-[Semantic Versioning]: https://semver.org/spec/v2.0.0.html
-[these guidelines]: https://keepachangelog.com/en/1.0.0/
+Developers should update it regularly during the development, since the content of the changelog
+goes straight into the release notes every time a new release is issued.
 
 ## How to do a release (mantainers only)
 
-**When the decision to do a new release has been taken**, follow these steps.
+**When the decision to do a new release has been taken**, follow these steps to issue a new release. The following instructions assume that you are using the [`gitflow-avh`](https://github.com/petervanderdoes/gitflow-avh) Git command line extensions.
 
 1. Create a new release branch from `develop`.
 
@@ -33,14 +62,16 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
    git flow release start 'x.y.z'
    ```
 
-   where `x.y.z` is the new version. We assume that you are using the [gitflow extensions].
+   where `x.y.z` is the new version. 
 
-2. Commit the last minute bugfixes in the release branch. Do **NOT** commit other stuff here, only bugfixes.
+2. Commit the last minute bugfixes in the release branch.
+   > **Note:** Do **NOT** commit other stuff here, only bugfixes.
 
-3. Bump up the version number in the source files that have it. These include:
+3. Bump up the version number in the all the files that have it. These may include:
 
    - `CMakeLists.txt`
    - `conanfile.py`
+   - `Doxyfile`
 
 4. Update the changelog:
 
@@ -52,30 +83,34 @@ The `CHANGELOG.md` follows [these guidelines]. Developers should update it regul
 
    - Move everything from the `[Unreleased]` section to the new one. If you kept the former updated during the development, it should contain all the new stuff already.
 
-   - Update the links!
+   - Update the links at the bottom of the changelog file.
 
-5. Finish the release branch. This also pushes the branches and the new tag:
+5. **When you are ready to make the release final**, finish the release branch. This procedure merges the branch back into `master` and `develop`,
+   and pushes the branches and the new tag to the remote repository:
 
    ```sh
    git flow release finish 'x.y.z' -m "Release version x.y.z" -p
    ```
 
-6. Issue a GitLab release:
+   If you get prompted for the merge commit messages, you can leave the default ones.
+   The sequence to close the `vi` editor and continue is `:wq`.
 
-   - Go in the **Tags** page of the project, usually:
+6. Now the *Gitflow release* is in the repository.
+   To take advantage of the
+   [GitLab Releases feature](https://docs.gitlab.com/ee/user/project/releases/) and show the release on the project page, do the following:
+
+   - Go in the *Tags* page of the project, usually:
 
      ```md
      https://gitlab.com/smspp/<project-name>/-/tags
      ```
 
-   - Edit the release notes of the new tag. You can copypaste the new stuff from the CHANGELOG.
+   - Edit the release notes of the new tag (the one corresponding to the release you are issuing). Here you can copypaste the new stuff from the changelog.
 
-   - The new release should now be available at:
+   - The new GitLab release should now be available at:
 
      ```md
      https://gitlab.com/smspp/<project-name>/-/releases
      ```
 
 7. Update the submodule reference in the umbrella project, or ask a maintainer from that project to do that for you.
-
-[gitflow extensions]: https://github.com/nvie/gitflow
