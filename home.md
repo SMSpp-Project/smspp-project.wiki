@@ -11,17 +11,17 @@ includes the API reference for all the SMS++ modules.
 
 ## Resources for users
 
-- [Here](custom) you can find how to **customize** the SMS++ configuration.
-- [Here](troubleshooting) you can find the **solutions** to the most common issues.
-- [Here](requirements) there are further details on SMS++ **software dependencies**.
+- [Here](Customize-the-configuration) you can find how to **customize** the SMS++ configuration.
+- [Here](Troubleshooting) you can find the **solutions** to the most common issues.
+- [Here](About-SMS++-requirements) there are further details on SMS++ **software dependencies**.
 
 ## Resources for developers
 
-- [Here](developer) you can find the **developer guide**.
+- [Here](SMS++-Project-Developer's-Guide) you can find the **developer guide**.
   Developers and maintainers should take a moment to get familiar with its content.
-- [Here](gitlab_ci) you can find informations on how **GitLab CI/CD** is configured.
+- [Here](SMS++-GitLab-guide) you can find informations on how **GitLab CI/CD** is configured.
   SMS++ support for GitLab CI/CD is still inconsistent across modules.
-- [Here](conan) you can find a guide to **Conan** C/C++ package manager.
+- [Here](How-to-use-SMS++-with-Conan) you can find a guide to **Conan** C/C++ package manager.
   At the moment, SMS++ support for Conan is still experimental and limited to the core library
   and a few other modules.
 
