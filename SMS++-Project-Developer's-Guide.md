@@ -1,5 +1,3 @@
-# SMS++ Project Developer's Guide
-
 In this page you will find the concepts you must be familiar with to develop either the [SMS++ core library](https://gitlab.com/smspp/smspp)
 or one of its modules.
 
