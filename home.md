@@ -1,3 +1,5 @@
+# SMS++ Project Wiki
+
 ![To boldly model (and solve) what no one has modeled (and solved) before](images/SMSpp_logo_mid_noback.png)
 
 This wiki contains additional information on SMS++ project and core library.
