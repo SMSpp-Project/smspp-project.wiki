@@ -1,5 +1,3 @@
-# How to use SMS++ with Conan
-
 [Conan](https://conan.io/) is a C/C++ package manager. With it we can automatically build a library and all its dependencies with a single command.
 
 A Conan recipe is a `conanfile.py` file that describes a package and how to build it.
