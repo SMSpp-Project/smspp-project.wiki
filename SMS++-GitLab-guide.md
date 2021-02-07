@@ -1,5 +1,3 @@
-## SMS++ GitLab CI/CD guide
-
 Simply put, [GitLab CI/CD] is a system that does stuff automatically when triggered, for example, by new commits.
 Across the SMS++ projects we use it to check if the code compiles, installs and works properly when new commits are pushed.
 
@@ -7,7 +5,7 @@ In each repository that supports CI/CD there is a `.gitlab-ci.yml` file. Some of
 
 [GitLab CI/CD]: https://docs.gitlab.com/ee/ci/README.html
 
-### The CI/CD pipeline
+## The CI/CD pipeline
 
 The `.gitlab-ci.yml` file describes a *pipeline* of *jobs*.
 A job is usually a sequence of shell commands.
@@ -23,7 +21,7 @@ Data can be passed from a job to another through *caches* and *artifacts*.
 
 For further details, see the [`.gitlab-ci.yml` full reference](https://docs.gitlab.com/ee/ci/yaml/README.html).
 
-### The Docker image
+## The Docker image
 
 A Docker *container* is a running virtual environment based on an image. A `Dockerfile` is a sequence of commands that describes how to build a Docker image (See the [Dockerfile reference]).
 
