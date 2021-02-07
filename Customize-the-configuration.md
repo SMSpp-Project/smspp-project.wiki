@@ -1,5 +1,3 @@
-# Customize the configuration
-
 The following instructions are valid for either the whole umbrella [SMS++ Project] that allows to fetch, configure and build the whole project at once,
 and its modules, that can be fetched, configured and built individually. Some modules may have additional configuration options.
 
