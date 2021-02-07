@@ -1,7 +1,0 @@
-[Home](home)  
-[Configuration](custom)  
-[Troubleshooting](troubleshooting)  
-[Requirements](requirements)  
-[Developer's guide](developer)  
-[GitLab CI/CD](gitlab_ci)  
-[Conan](conan)  
