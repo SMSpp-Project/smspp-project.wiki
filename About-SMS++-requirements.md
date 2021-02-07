@@ -1,5 +1,3 @@
-# About SMS++ requirements
-
 The SMS++ library requires a modern (at least C++-14 compliant) C++ compiler.
 
 It relies
