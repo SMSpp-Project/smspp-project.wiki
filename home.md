@@ -1,6 +1,6 @@
 # The SMS++ Project Wiki
 
-![To boldly model (and solve) what no one has modeled (and solved) before](images/SMSpp_logo_mid_noback.png)
+![To boldly model (and solve) what no one has modeled (and solved) before](https://smspp.gitlab.io/SMSpp_logo_mid_noback.png)
 
 This wiki contains additional information on SMS++ project and core library.
 For brief instructions on how to build and install the SMS++ Project,
