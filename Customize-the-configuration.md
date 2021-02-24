@@ -54,15 +54,23 @@ If you didn't install the required libraries in their default directories or
 you didn't install them at all, you can provide their custom locations with
 the following variables:
 
-| Variable           | Path                         |
-| ------------------ | ---------------------------- |
-| `CPLEX_STUDIO_DIR` | CPLEX Studio main directory  |
-| `BOOST_ROOT`       | Boost main directory         |
-| `EIGEN3_INC`       | Eigen3 include directory     |
-| `NETCDF_INC`       | netCDF include directory     |
-| `NETCDF_LIB`       | netCDF library directory     |
-| `NETCDFCXX_INC`    | netCDF-C++ include directory |
-| `NETCDFCXX_LIB`    | netCDF-C++ library directory |
+| Variable           | Path                                |
+| ------------------ | ----------------------------------- |
+| `CPLEX_STUDIO_DIR` | CPLEX Studio main directory         |
+| `BOOST_ROOT`       | Boost main directory                |
+| `EIGEN3_INC`       | Eigen3 include directory            |
+| `NETCDF_INC`       | netCDF include directory            |
+| `NETCDF_LIB`       | netCDF library directory            |
+| `NETCDFCXX_INC`    | netCDF-C++ include directory        |
+| `NETCDFCXX_LIB`    | netCDF-C++ library directory        |
+| `COIN_INC`         | Coin-OR CoinUtils include directory |
+| `COIN_LIB`         | Coin-OR CoinUtils library directory |
+| `OSI_INC`          | Coin-OR Osi include directory       |
+| `OSI_LIB`          | Coin-OR Osi library directory       |
+| `CLP_INC`          | Coin-OR Clp include directory       |
+| `CLP_LIB`          | Coin-OR Clp library directory       |
+| `STOPT_INC`        | StOpt include directory             |
+| `STOPT_LIB`        | StOpt library directory             |
 
 So, if you extracted Boost in `/my/custom/path` you should run CMake with:
 
