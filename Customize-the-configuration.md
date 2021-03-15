@@ -1,4 +1,4 @@
-The following instructions are valid for either the whole umbrella [SMS++ Project] that allows to fetch, configure and build the whole project at once,
+The following instructions are valid for either the [SMS++ Project] that allows to fetch, configure and build the whole project at once,
 and its modules, that can be fetched, configured and built individually. Some modules may have additional configuration options.
 
 The quickest way to build SMS++ and its modules is [CMake].
@@ -48,7 +48,9 @@ By default, [`CMAKE_BUILD_TYPE`] is empty, so no flags are applied.
 ## Location of required libraries
 
 CMake automatically finds the required libraries if you installed them in
-the system, for example using `apt-get` on Debian-based systems or `brew` on macOS.
+the system, for example using `apt` on Debian-based systems or Homebrew on macOS.
+If you installed the required libraries using our [installation guide](Installing-SMS++)
+you should be fine.
 
 If you didn't install the required libraries in their default directories or
 you didn't install them at all, you can provide their custom locations with
@@ -72,7 +74,7 @@ the following variables:
 | `STOPT_INC`        | StOpt include directory             |
 | `STOPT_LIB`        | StOpt library directory             |
 
-So, if you extracted Boost in `/my/custom/path` you should run CMake with:
+For example, if you extracted Boost in `/my/custom/path` you should run CMake with:
 
 ```sh
 cmake <source-tree> -DBOOST_ROOT="/my/custom/path"

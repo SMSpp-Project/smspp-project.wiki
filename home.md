@@ -10,6 +10,7 @@ for the documentation on the classes and methods of the SMS++ core library and a
 
 ## Resources for users
 
+- The **[Installation guide](Installing-SMS++)** contains detailed instructions on how to install the SMS++ project and all its dependencies.
 - [Here](Customize-the-configuration) you can find how to **customize** the SMS++ configuration.
 - [Here](Troubleshooting) you can find the **solutions** to the most common issues.
 - [Here](About-SMS++-requirements) there are further details on SMS++ **software dependencies**.
