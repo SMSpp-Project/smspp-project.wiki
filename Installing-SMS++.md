@@ -484,6 +484,15 @@ Repeat the following steps for each module you want to build
    > As an alternative, you can use CMake's *User Package Registry*, see the relevant
    > section in the [customization guide](Customize-the-configuration).
 
+## The test environment
+
+You can find a good example of the above steps for the installation of SMS++ and its requirements in our [Test Environment].
+
+You can either use the environment *as-is* or use its scripts as a reference for
+installing SMS++ in your machine.
+In particular, `smsbuild` script allows to build SMS++ in the two methods
+described above (with or without the umbrella) and provides several customization options.
+
 ## Issues and troubleshooting
 
 If you need support, you want to submit bugs or propose a new feature for a
@@ -501,6 +510,7 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [MCFBlock]: https://gitlab.com/smspp/mcfblock
 [SDDPBlock]: https://gitlab.com/smspp/sddpblock
 [MILPSolver]: https://gitlab.com/smspp/milpsolver
+[Test Environment]: https://gitlab.com/smspp/test-env
 [MCFClass]: https://github.com/frangio68/Min-Cost-Flow-Class
 
 [NDOSolver/FiOracle]: https://gitlab.com/frangio68/ndosolver_fioracle_project
@@ -522,3 +532,4 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [Git]: https://git-scm.com/
 [Homebrew]: https://brew.sh/
 [XCode]: https://apps.apple.com/it/app/xcode/id497799835
+[Vagrant]: https://www.vagrantup.com
