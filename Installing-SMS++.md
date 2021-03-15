@@ -8,26 +8,26 @@ Building SMS++ requires the following tools:
 
 - A C++17-compliant C++ compiler. At the moment, SMS++ works with either [GCC] or [Clang];
 - [CMake], suggested for SMS++ but actually required for building some requirements;
-- [Git], `make` and `pkg-config`.
+- [Git] and `make`.
 
 In most cases, tools and requirements can be installed using common package managers
 like [`apt`](https://wiki.debian.org/Apt) for Debian and Ubuntu distributions,
 or [Homebrew] for macOS.
 
 In some cases, the packages available in the repositories are outdated or have some issues.
-For example, at the moment of writing, the NetCDF-C++ package for Debian and Linux does not contain
+For example, at the moment of writing, the NetCDF-C++ package for Debian and Ubuntu does not contain
 the config file required by CMake to find the library while building SMS++.
 
 ### macOS
 
-Building stuff on macOS requires Apple's Command Line Tools. You can obtain them by installing 
+Building stuff on macOS requires Apple's Command Line Tools. You can obtain them by either installing 
 [XCode] and launching it once, or by running in the terminal:
 
 ```sh
 xcode-select --install
 ```
 
-CLT include the Clang C/C++ compiler, `make` and `git`.
+CLT include the Clang C/C++ compiler, Git and `make`.
 
 We suggest using [Homebrew] for the other tools and requirements. Install it with:
 
@@ -49,7 +49,7 @@ The required tools can be installed using `apt`:
 sudo apt install build-essential cmake git
 ```
 
-`build-essential` includes GCC. If you prefer using Clang, run:
+`build-essential` includes GCC and `make`. If you prefer Clang, run:
 
 ```sh
 sudo apt install clang
@@ -78,7 +78,7 @@ Depending on how many modules you need, you can proceed in two ways:
 - Fetch, build and install the modules individually, starting from the [SMS++ core library].
   This is the best approach if you need only the library and few other modules.
 
-After you decided which modules install and how, you will need to install the required software.
+Once you decided which modules install and how, you will need to install the required software.
 
 ## Requirements
 
@@ -109,12 +109,11 @@ So, you will need at least those. The other submodules add the following (nested
   - [MCFClass]: it's included as a submodule of the umbrella,
     so it will be compiled with it by default.
     If you are installing MCFBlock individually, you will need to manually install this first.
-    
     Optionally, MCFClass requires [CPLEX].
 
 - [MILPSolver]
-  - [CPLEX], optional
-  - [SCIP], optional
+  - [CPLEX]
+  - [SCIP]
   
   Both requirements are optional, but you will need at least one of them to obtain a useful solver.
 
@@ -134,12 +133,13 @@ On **macOS**, Homebrew's repository includes an updated and working version:
 brew install boost
 ```
 
-If the repository for your **Ubuntu/Debian** system has a supported
+On **Ubuntu/Debian**, if the repository has a supported
 version (at least 1.72) you can install it with:
 
 ```sh
-# For the core library
+# For the core library:
 sudo apt install libboost-dev
+
 # For StOpt (SDDPBlock) also do:
 sudo apt install libboost-system-dev libboost-timer-dev  
 ```
@@ -149,12 +149,12 @@ Download the source from [here](https://www.boost.org/users/download/)
 and extract it, then navigate the extracted directory and run:
 
 ```sh
-# If you only need SMS++ core library
+# If you only need SMS++ core library:
 ./bootstrap.sh --with-libraries=headers
 sudo ./b2 install
 
-# *In alternative*, if you need Boost.system and Boost.timer for SDDPBlock
-./bootstrap.sh --with-libraries=system,timer
+# If you also need Boost.system and Boost.timer for SDDPBlock:
+./bootstrap.sh --with-libraries=headers,system,timer
 sudo ./b2 install
 ```
 
@@ -164,6 +164,7 @@ You can find more details on how to obtain and build Boost
 ### NetCDF-C++
 
 NetCDF-C++ is actually a wrapper library for NetCDF-C, so you will need both.
+
 On **macOS**, Homebrew's repository includes a single, updated package that
 includes both NetCDF-C/C++:
 
@@ -177,7 +178,7 @@ On **Ubuntu/Debian** you can install them with:
 sudo apt install libnetcdf-c++4-dev
 ```
 
-In some Debian/Ubuntu versions, we found that the packages provided in the repositories were 
+In some Debian and Ubuntu versions, we found that the packages provided in the repositories were 
 missing the configuration file needed by CMake to find the library while building SMS++.
 If CMake can't find NetCDF-C/C++ while configuring SMS++, try follow
 these instructions to build them manually.
@@ -187,6 +188,7 @@ these instructions to build them manually.
    ```sh
    # On Debian/Ubuntu
    sudo apt install libhdf5-dev libcurl4-openssl-dev
+   
    # On macOS
    brew install hdf5
    ```
@@ -268,12 +270,14 @@ Before installing the suite, you will need to install the requirements:
 ```sh
 # On Debian/Ubuntu - see note below
 sudo apt install libgfortran-7-dev libtbb-dev
+
 # On macOS  - see note below
 brew install gcc tbb
 ```
 
 > **Note:** The actual version of the GCC/Fortran library you need depends
-> on the version of SCIP. The download page contains information about that.
+> on the version of SCIP you want to install.
+> The download page contains information about that.
 
 ### COIN-OR libraries (CoinUtils, Osi, Clp)
 
@@ -282,7 +286,7 @@ However, they have two main downsides:
 
 1. CoinUtils package depends on OpenBLAS instead of using macOS's own BLAS implementation.
    So you will install an otherwise useless package.
-2. Osi package does not have CPLEX support, required by BundleSolver.
+2. Osi package does not have CPLEX support, which is required by BundleSolver.
 
 If you are fine with that, run:
 
@@ -341,6 +345,7 @@ In case you need to build the libraries manually, follow these instructions:
    # On Linux, it's /opt/ibm/ILOG/CPLEX_Studio<version>
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
+
    ./configure --prefix=/usr/local  \
         --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
         --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
@@ -388,7 +393,7 @@ You can find more details on how to obtain and install StOpt
 
 ## SMS++
 
-Once again, you can proceed in two ways, depending on how many modules you need:
+You can proceed in two ways, depending on how many modules you need:
 
 - Use the umbrella to fetch multiple modules at once;
 - Fetch, build and install the modules individually.
@@ -401,6 +406,7 @@ If you prefer, you can use the instructions in the `README` files of  the indivi
 
    ```sh
    git clone --recurse-submodules https://gitlab.com/smspp/smspp-project.git
+   cd smspp-project
    ```
 
    Alternatively, you can save some time by fetching only the modules you need:
@@ -411,17 +417,16 @@ If you prefer, you can use the instructions in the `README` files of  the indivi
    git submodule update --init SMS++ UCBlock tools # ...
    ```
 
-   **Optional:** if you wish, you can try the latest, unreleased code
-   by checking out the develop branches:
+2. **Optional:** for the latest, unreleased code check out the develop branches:
 
    ```sh
    git submodule foreach --recursive "git checkout develop || git checkout master"
    ```
 
-2. Edit the `CMakeLists.txt` file and comment the lines referring to the modules
-   you don't need.
+3. **Optional:** edit the `CMakeLists.txt` file and comment the lines referring to the
+   modules you don't need.
 
-3. Use CMake to configure and build the project:
+4. Use CMake to configure and build the project:
 
    ```sh
    mkdir build && cd build
@@ -431,13 +436,11 @@ If you prefer, you can use the instructions in the `README` files of  the indivi
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
-4. Build and install the project with:
+5. Build and install the project with:
 
    ```sh
-   # Inside the build tree
    make
-   # Optional
-   sudo make install
+   sudo make install # Optional
    ```
 
 Alternatively, you can build the project without using CMake.
@@ -446,22 +449,22 @@ See the *Build and install with makefiles* section in the `README` file of the p
 ### Build the individual modules
 
 Repeat the following steps for each module you want to build
-(as an example, the instructions will refer to the [SMS++ core library]).
+(as an example, the steps apply to the [SMS++ core library]).
 
 1. Fetch the module with the command:
 
    ```sh
    git clone https://gitlab.com/smspp/smspp.git
+   cd smspp
    ```
 
-   **Optional:** for the latest, unreleased code check out the develop branch:
+2. **Optional:** for the latest, unreleased code check out the develop branch:
 
    ```sh
-   cd smspp
    git checkout develop
    ```
 
-2. Use CMake to configure the module:
+3. Use CMake to configure the module:
    
    ```sh
    mkdir build && cd build
@@ -470,7 +473,7 @@ Repeat the following steps for each module you want to build
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
-3. Build and install the project with:
+4. Build and install the project with:
 
    ```sh
    make
@@ -485,6 +488,7 @@ Repeat the following steps for each module you want to build
 
 If you need support, you want to submit bugs or propose a new feature for a
 individual module, see the *Getting help* section of the `README` for that module.
+
 If you need support on the project installation that is not covered by
 the [troubleshooting page](Troubleshooting), or want propose a new module,
 you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
