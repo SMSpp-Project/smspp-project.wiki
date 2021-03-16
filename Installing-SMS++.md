@@ -277,6 +277,15 @@ brew install gcc tbb
 > on the version of SCIP you want to install.
 > The download page contains information about that.
 
+Once downloaded the installer, launch it:
+
+```sh
+chmod u+x SCIPOptSuite-<ver>-<OS>.sh
+./SCIPOptSuite-<ver>-<OS>.sh --prefix=/usr/local --exclude-subdir --skip-license
+```
+
+> **Note:** By using the `--skip-license` flag you implicitly accept
+> the [license](https://scipopt.org/index.php#license).
 ### COIN-OR CoinUtils
 
 On **macOS**, Homebrew's repository includes an updated version of CoinUtils.
