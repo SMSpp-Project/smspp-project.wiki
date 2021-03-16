@@ -100,10 +100,8 @@ So, you will need at least those. The other submodules add the following (nested
     If you are installing BundleSolver individually, you will need to manually install this first.
     This library requires these libraries:
     - [CoinUtils], required by Clp and Osi;
-    - [Clp], optional for NDOSolver/FiOracle and not needed by SMS++;
-    - [Osi], optional for NDOSolver/FiOracle but actually needed by BundleSolver;
-    - [CPLEX], optional requirement for Osi, but actually
-      needed by the current configuration of BundleSolver.
+    - [Clp] and [Osi], optional for NDOSolver/FiOracle but actually needed by BundleSolver;
+    - [CPLEX], optional requirement for Osi, but actually needed by BundleSolver.
 
 - [MCFBlock]
   - [MCFClass]: it's included as a submodule of the umbrella,
@@ -279,30 +277,25 @@ brew install gcc tbb
 > on the version of SCIP you want to install.
 > The download page contains information about that.
 
-### COIN-OR libraries (CoinUtils, Osi, Clp)
+### COIN-OR CoinUtils
 
-On **macOS**, Homebrew's repository includes updated versions that you can use.
-However, they have two main downsides:
+On **macOS**, Homebrew's repository includes an updated version of CoinUtils.
+This package has the following downside: it depends on OpenBLAS instead of
+using macOS's own BLAS implementation, so you will install an otherwise useless package.
 
-1. CoinUtils package depends on OpenBLAS instead of using macOS's own BLAS implementation.
-   So you will install an otherwise useless package.
-2. Osi package does not have CPLEX support, which is required by BundleSolver.
-
-If you are fine with that, run:
+If you are fine with that, you can do:
 
 ```sh
-brew install coinutils osi clp
+brew install coinutils
 ```
 
-On **Ubuntu/Debian**, the repository should contain packages you can use.
-Still, the Osi package does not support CPLEX.
-If you are fine with that, run:
+On **Ubuntu/Debian**, OpenBLAS needs to be installed in any case, so you can do:
 
 ```sh
-sudo apt install coinor-libcoinutils-dev coinor-libosi-dev coinor-libclp-dev
+sudo apt install coinor-libcoinutils-dev
 ```
 
-If the precompiled libraries do not suit your needs, you have two choices:
+Otherwise, you have two choices for installing it from the source:
 
 1. Use [coinbrew], COIN-OR's own installation helper
 2. Fetch and build the libraries manually
@@ -315,7 +308,7 @@ See the [coinbrew] page.
 
 #### Manual install
 
-In case you need to build the libraries manually, follow these instructions:
+In case you need to build the libraries manually, follow these instructions.
 
 1. *On Debian/Linux only*, install the requirements with `apt`:
 
@@ -334,10 +327,31 @@ In case you need to build the libraries manually, follow these instructions:
    sudo make install
    ```
 
-4. Download the latest Osi release from
+### COIN-OR Osi/Clp
+
+The precompiled packages of these libraries have the following downside:
+Osi packages do not come with CPLEX support, which is required by BundleSolver;
+and since Clp packages depend on Osi ones, they cannot be used, either.
+
+For installing Osi and Clp with CPLEX support you have two choices:
+
+1. Use [coinbrew], COIN-OR's own installation helper
+2. Fetch and build the libraries manually
+
+#### Coinbrew
+
+> TODO
+
+See the [coinbrew] page.
+
+#### Manual install
+
+In case you need to build the libraries manually, follow these instructions.
+
+1. Download the latest Osi release from
    [here](https://github.com/coin-or/Osi/releases) and extract it.
 
-5. In the extracted directory, configure and build the library with CMake:
+2. In the extracted directory, configure and build the library with CMake:
 
    ```sh
    # Set here your main CPLEX Studio directory.
@@ -353,10 +367,15 @@ In case you need to build the libraries manually, follow these instructions:
    sudo make install
    ```
 
-6. Download the latest Clp release from
+   > **Note:** On macOS the configuration script may not be able to properly
+   > check the CPLEX library via the `CPXgetstat()` symbol.
+   > If you think that your `--with-cplex-lib` flag is correct,
+   > you can suppress the check with the `--disable-cplex-libcheck` flag.
+
+3. Download the latest Clp release from
    [here](https://github.com/coin-or/Clp/releases) and extract it.
 
-7. In the extracted directory, configure and build the library with CMake:
+4. In the extracted directory, configure and build the library with CMake:
 
    ```sh
    ./configure --prefix=/usr/local
