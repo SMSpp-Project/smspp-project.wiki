@@ -298,7 +298,7 @@ If you are fine with that, you can do:
 brew install coinutils
 ```
 
-On **Ubuntu/Debian**, OpenBLAS needs to be installed in any case, so you can do:
+On **Ubuntu/Debian**, so you can do:
 
 ```sh
 sudo apt install coinor-libcoinutils-dev
@@ -306,14 +306,44 @@ sudo apt install coinor-libcoinutils-dev
 
 Otherwise, you have two choices for installing it from the source:
 
-1. Use [coinbrew], COIN-OR's own installation helper
-2. Fetch and build the libraries manually
+- Use [coinbrew], COIN-OR's own installation helper
+- Fetch and build the libraries manually
+
+The complexity is more or less the same.
 
 #### Coinbrew
 
-> TODO
+`coinbrew` in an helper script that will fetch, build and install
+COIN-OR packages.
+By default, it would also build and install some
+requirements such as BLAS and LAPACK, but we recommend installing
+them first with your package manager to save some time:
 
-See the [coinbrew] page.
+1. *On Debian/Linux only*, install the requirements with `apt`:
+
+   ```sh
+   sudo apt install libbz2-dev liblapack-dev libopenblas-dev
+   ```
+
+   macOS already has those requirements installed.
+
+2. Get the `coinbrew` script with:
+
+   ```sh
+   curl -O https://raw.githubusercontent.com/coin-or/coinbrew/master/coinbrew
+   chmod u+x coinbrew
+   ```
+
+3. Run `coinbrew` with the following parameters:
+
+   ```sh
+   ./coinbrew build CoinUtils --latest-release \
+       --skip-dependencies \
+       --prefix=/usr/local \
+       --tests=none
+   ```
+
+See the [coinbrew] page for further details.
 
 #### Manual install
 
@@ -324,6 +354,8 @@ In case you need to build the libraries manually, follow these instructions.
    ```sh
    sudo apt install libbz2-dev liblapack-dev libopenblas-dev
    ```
+
+   macOS already has those requirements installed.
 
 2. Download the latest CoinUtils release from
    [here](https://github.com/coin-or/CoinUtils/releases) and extract it.
@@ -344,14 +376,48 @@ and since Clp packages depend on Osi ones, they cannot be used, either.
 
 For installing Osi and Clp with CPLEX support you have two choices:
 
-1. Use [coinbrew], COIN-OR's own installation helper
-2. Fetch and build the libraries manually
+- Use [coinbrew], COIN-OR's own installation helper
+- Fetch and build the libraries manually
+
+The complexity is more or less the same.
 
 #### Coinbrew
 
-> TODO
+See above how to get `coinbrew` and install CoinUtils.
+Then follow these steps.
 
-See the [coinbrew] page.
+1. Fetch and install Osi:
+
+   ```sh
+   # Set here your main CPLEX Studio directory.
+   # By default, on macOS it's /Applications/CPLEX_Studio<version>
+   # On Linux, it's /opt/ibm/ILOG/CPLEX_Studio<version>
+   CPLEX_DIR=<cplex-studio-dir>
+   CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
+
+   ./coinbrew build Osi --latest-release \
+       --skip-dependencies \
+       --prefix=/usr/local \
+       --tests=none \
+       --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
+   ```
+
+   > **Note:** On macOS the configuration script may not be able to properly
+   > check the CPLEX library via the `CPXgetstat()` symbol.
+   > If you think that your `--with-cplex-lib` flag is correct,
+   > you can suppress the check with the `--disable-cplex-libcheck` flag.
+
+2. Fetch and install Clp:
+
+   ```sh
+   ./coinbrew build Clp --latest-release \
+       --skip-dependencies \
+       --prefix=/usr/local \
+       --tests=none
+   ```
+
+See the [coinbrew] page for further details.
 
 #### Manual install
 
