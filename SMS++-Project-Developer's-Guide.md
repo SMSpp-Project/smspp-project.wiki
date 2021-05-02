@@ -26,8 +26,8 @@ See the following resources for further details:
 - [git-flow cheatsheet](https://danielkummer.github.io/git-flow-cheatsheet/) by Daniel Kummer
 
 > **Note:**
-> Always leave the `develop` branch in a working state!
-> Failing to do so will disrupt the work of other developers.
+> Always leave the `develop` branch at least in a compiling state!
+> Failing to do so may disrupt the work of other developers.
 
 ## Versioning
 
