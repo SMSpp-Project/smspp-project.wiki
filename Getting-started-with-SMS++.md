@@ -277,3 +277,28 @@ f0->compute();
 std::cout << f0->get_value() << std::endl; // -22
 ```
 
+The code we wrote till now allowed us to model and solve a simple LP problem.
+You can download the source files [here](tutorial/tutorial1.tar.bz2).
+
+The method we used is fine when the problem is simple, but 
+building the Blocks and registering the Solvers manually can
+become tedious as the problem gets more complex.
+In the next sections we will see how we can speed up the process.
+
+## Read an MPS file
+
+Since we are dealing with an LP problem, it is good to know that the
+AbstractBlock can read a problem from an MPS file.
+If we have a `tutorial.mps` describing the above problem,
+we can simplify our code as follows:
+
+```cpp
+AbstractBlock b;
+b.read("tutorial.mps");
+
+SCIPMILPSolver s;
+b.register_Solver(&s);
+s.compute();
+
+std::cout << s.get_var_value() << std::endl;
+```
