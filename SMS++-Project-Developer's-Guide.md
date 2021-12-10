@@ -60,25 +60,25 @@ The SMS++ project contains two types of tests: *unit tests* and *system tests*.
 
 Unit tests should be included into their respective repositories. System tests should be included into the [SMS++ system tests](https://gitlab.com/smspp/tests) repository.
 
-The reason behind this is that system tests add horizontal dependencies between modules that would be otherwise indipendent.
+The reason behind this is that system tests add horizontal dependencies between modules that would be otherwise independent.
 For example, if one adds in MILPSolver repository a test that requires UCBlock, the MILPSolver will unnecessarily have UCBlock in its requirements.
 
 If you are unsure were to put your tests, consider this rule of thumb:
 
 - If your test is using just your module (or a requirement your module *already depends on*), you can put it as a unit test in your module's repository (`test` directory, for custom).
-- If your test is using your module *and* another indipendent module,
+- If your test is using your module *and* another independent module,
 put it in the system tests.
 
 The same applies with *tools*:
 
 - If your tool is using just your module (or a requirement your module *already depends on*), you can put it in your module's repository (`tools` directory, for custom).
-- If your tools is using your module *and* another indipendent module,
+- If your tools is using your module *and* another independent module,
 put it in the [SMS++ tools](https://gitlab.com/smspp/tests) repository.
 
 
 
 
-## How to do a release (mantainers only)
+## How to do a release (maintainers only)
 
 **When the decision to do a new release has been taken**, follow these steps to issue a new release. The following instructions assume that you are using the [`gitflow-avh`](https://github.com/petervanderdoes/gitflow-avh) Git command line extensions.
 
@@ -119,7 +119,22 @@ put it in the [SMS++ tools](https://gitlab.com/smspp/tests) repository.
    ```
 
    If you get prompted for the merge commit messages, you can leave the default ones.
-   The sequence to close the `vi` editor and continue is `:wq`.
+   The sequence to close the `vi` editor (if this is the editor being used) and
+   continue is `:wq`. After that, you should update the remote repository by pushing
+   the merged release branch:
+
+   ```sh
+   git push origin master
+   git push origin develop
+   git push origin 'x.y.z'
+   ```
+
+   If you have previously pushed the branch `release/x.y.z`, you should also update
+   the remote repository, since this branch is deleted when the release finishes:
+
+   ```sh
+   git push origin :release/x.y.z
+   ```
 
 6. Now the *Gitflow release* is in the repository.
    To take advantage of the
