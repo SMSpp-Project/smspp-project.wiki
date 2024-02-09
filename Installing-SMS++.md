@@ -96,11 +96,10 @@ In case of failure of the second one command, execute
 `vcpkg\downloads\msmpisetup-10.1.12498.exe` as suggested by the output error 
 message.
 
-Then, in order to be able to install the package `coin-or-osi` in the 
-correct way, i.e., with the interfaces `OsiCpxSolverInterface` and 
-`OsiGrbSolverInterface` to [CPLEX] and [GUROBI] respectively, we will need 
-to modify its vcpkg configuration file, so go to 
-`vcpkg/ports/coin-or-osi/portfile.cmake` and substitute:
+Then, in order to be able to install the package `coin-or-osi` with the 
+interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg 
+configuration file, so go to `vcpkg/ports/coin-or-osi/portfile.cmake` and 
+substitute:
 
 ```
 --without-cplex
