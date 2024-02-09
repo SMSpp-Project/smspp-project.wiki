@@ -98,7 +98,7 @@ message.
 
 Then, in order to be able to install the package `coin-or-osi` with the 
 interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg 
-configuration file, so go to `vcpkg/ports/coin-or-osi/portfile.cmake` and 
+configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and 
 substitute:
 
 ```
@@ -675,7 +675,7 @@ Repeat the following steps for each module you want to build
 
    # On Windows
    mkdir build && cd build
-   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -Wno-dev
+   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake -Wno-dev
    ```
 
    > **Note:** The `Release` build seems to be broken at the moment due to 
