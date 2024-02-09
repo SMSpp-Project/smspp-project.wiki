@@ -87,8 +87,8 @@ The subsequent commands have to be executed in the directory where the vcpkg
 has been installed and will take some times:
 
 ```sh
-vcpkg.exe install zlib bzip2 blas lapack eigen3 glpk netcdf-cxx4 pthreads getopt boost --triplet x64-windows
-vcpkg.exe install boost-mpi --triplet x64-windows
+vcpkg install zlib bzip2 blas lapack eigen3 glpk netcdf-cxx4 pthreads getopt boost --triplet x64-windows
+vcpkg install boost-mpi --triplet x64-windows
 ```
 
 In case of failure of the second one command, execute 
@@ -150,7 +150,7 @@ git clone https://gitlab.com/stochastic-control/vcpkg-registry
 and then, back to the vcpkg installation folder, and run:
 
 ```sh
-vcpkg.exe install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triplet x64-windows
+vcpkg install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triplet x64-windows
 ```
 
 making attention to substitute the right vcpkg path with yours.
@@ -661,9 +661,19 @@ Repeat the following steps for each module you want to build
 3. Use CMake to configure the module:
 
    ```sh
+   # On Debian/Ubuntu or macOS
    mkdir build && cd build
    cmake ..
+
+   # On Windows
+   mkdir build && cd build
+   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -Wno-dev
    ```
+
+   > **Note:** The `Release` build seems to be broken at the moment due to 
+   > a bug with the netcdf package, so build with the `Debug` option.
+   > Make attention to substitute the right vcpkg path with yours.
+
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
