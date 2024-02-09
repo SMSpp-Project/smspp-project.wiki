@@ -110,20 +110,20 @@ with something like this:
 
 ```
 --with-cplex
---with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio1210\/cplex\/lib\/x64_windows_msvc14\/stat_mda\/cplex12100.lib
---with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio1210\/cplex\/include\/ilcplex
---with-cplex-cflags=-IC:\/IBM\/ILOG\/CPLEX_Studio1210\/cplex\/include\/ilcplex
---with-cplex-lflags=C:\/IBM\/ILOG\/CPLEX_Studio1210\/cplex\/lib\/x64_windows_msvc14\/stat_mda\/cplex12100.lib
+--with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
+--with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
+--with-cplex-cflags=-IC:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
+--with-cplex-lflags=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
 ```
 
 and this:
 
 ```
 --with-gurobi
---with-gurobi-lib=C:\/gurobi1002\/win64\/lib\/gurobi100.lib
---with-gurobi-incdir=C:\/gurobi1002\/win64\/include
---with-gurobi-cflags=-IC:\/gurobi1002\/win64\/include
---with-gurobi-lflags=C:\/gurobi1002\/win64\/lib\/gurobi100.lib
+--with-gurobi-lib=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
+--with-gurobi-incdir=C:\/gurobi<ver>\/win64\/include
+--with-gurobi-cflags=-IC:\/gurobi<ver>\/win64\/include
+--with-gurobi-lflags=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
 ```
 
 respectively, with your paths to the same resources.
