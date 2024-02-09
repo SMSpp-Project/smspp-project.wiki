@@ -12,8 +12,8 @@ Building SMS++ requires the following tools:
 - [Git] and `make`.
 
 In most cases, tools and requirements can be installed using common package 
-managers like [`apt`](https://wiki.debian.org/Apt) for Debian and Ubuntu 
-distributions, or [Homebrew] for macOS.
+managers like [`apt`](https://wiki.debian.org/Apt) for Debian based 
+distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or [Homebrew] for macOS.
 
 In some cases, the packages available in the repositories are outdated or have
 some issues.
