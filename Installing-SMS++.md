@@ -355,6 +355,10 @@ We recommend installing it in the default directory
 (e.g. `/Applications/CPLEX_Studio<ver>` for macOS or
 `/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux).
 
+### GUROBI
+
+
+
 ### SCIP
 
 We recommend installing the SCIP Optimization Suite using the installers
@@ -383,6 +387,10 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 
 > **Note:** By using the `--skip-license` flag you implicitly accept
 > the [license](https://scipopt.org/index.php#license).
+
+### HiGHS
+
+
 
 ### COIN-OR CoinUtils
 
