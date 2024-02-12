@@ -479,6 +479,12 @@ In case you need to build the libraries manually, follow these instructions.
    sudo apt install libbz2-dev liblapack-dev libopenblas-dev
    ```
 
+   On *Windows*, install the requirements with `vcpkg`:
+
+   ```sh
+   vcpkg install blas lapack --triplet x64-windows
+   ```
+
    macOS already has those requirements installed.
 
 2. Download the latest CoinUtils release from
@@ -584,7 +590,7 @@ respectively, with your paths to the same resources.
 Then, from the `vcpkg` installation folder, you can finally install the packages:
 
 ```sh
-vcpkg install coin-or-osi coin-or-clp coinutils pybind11 --triplet x64-windows
+vcpkg install coin-or-osi coin-or-clp glpk pybind11 --triplet x64-windows
 ```
 
 In case you need to build the libraries manually, follow these instructions.
@@ -656,6 +662,14 @@ You will need to build and install from the source:
    ```sh
    sudo apt install zlib1g-dev libbz2-dev
    ```
+
+   On *Windows*, install the requirements with `vcpkg`:
+
+   ```sh
+   vcpkg install zlib bzip2 --triplet x64-windows
+   ```
+
+   macOS already has those requirements installed.
 
 3. Download the latest StOpt source code from
    [here](https://gitlab.com/stochastic-control/StOpt/) and extract it.
