@@ -86,6 +86,14 @@ systems:
 vcpkg install pthreads getopt --triplet x64-windows
 ```
 
+MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting 
+of the UNIX `make`.
+MSVC also includes [CMake], to install it check to on `C++ CMake for 
+Windows` under the `Desktop Development with C++` tools list.
+Otherwise, manually install following the instructions [here](https://cmake.org/download/). 
+
+To install [Git] follows the instructions [here](https://git-scm.com/download/win).
+
 ## Getting started
 
 Before installing the required libraries you should assess which SMS++ 
