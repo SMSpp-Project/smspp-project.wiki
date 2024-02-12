@@ -16,12 +16,6 @@ managers like [`apt`](https://wiki.debian.org/Apt) for Debian based
 distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or 
 [`homebrew`](https://brew.sh/) for macOS.
 
-In some cases, the packages available in the repositories are outdated or have
-some issues.
-For example, at the moment of writing, the NetCDF-C++ package for Debian and 
-Ubuntu does not contain the config file required by CMake to find the 
-library while building SMS++.
-
 ### macOS
 
 Building stuff on macOS requires Apple's Command Line Tools. You can obtain 
