@@ -176,13 +176,16 @@ you can install it with:
 sudo apt install libboost-dev
 
 # For StOpt (SDDPBlock) also do:
-sudo apt install libboost-system-dev libboost-timer-dev  
+sudo apt install libboost-system-dev libboost-timer-dev libboost-mpi-dev
 ```
 
 On *Windows*, you can install it with:
 
 ```sh
+# For the core library:
 vcpkg install boost --triplet x64-windows
+
+# For StOpt (SDDPBlock) also do:
 vcpkg install boost-mpi --triplet x64-windows
 ```
 
