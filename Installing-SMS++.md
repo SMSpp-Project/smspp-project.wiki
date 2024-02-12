@@ -14,7 +14,7 @@ Building SMS++ requires the following tools:
 In most cases, tools and requirements can be installed using common package 
 managers like [`apt`](https://wiki.debian.org/Apt) for Debian based 
 distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or 
-[`Homebrew`](https://brew.sh/) for macOS.
+[`homebrew`](https://brew.sh/) for macOS.
 
 In some cases, the packages available in the repositories are outdated or have
 some issues.
@@ -34,7 +34,8 @@ xcode-select --install
 
 CLT include the Clang C/C++ compiler, Git and `make`.
 
-We suggest using [Homebrew] for the other tools and requirements. Install it with:
+We suggest using [homebrew] for the other tools and requirements. Install it 
+with:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -164,7 +165,7 @@ Below you will find the steps for each requirement.
 
 ### Boost
 
-On *macOS*, Homebrew's repository includes an updated and working version:
+On *macOS*, homebrew's repository includes an updated and working version:
 
 ```sh
 brew install boost
@@ -202,7 +203,7 @@ You can find more details on how to obtain and build Boost
 
 NetCDF-C++ is actually a wrapper library for NetCDF-C, so you will need both.
 
-On *macOS*, Homebrew's repository includes a single, updated package that
+On *macOS*, homebrew's repository includes a single, updated package that
 includes both NetCDF-C/C++:
 
 ```sh
@@ -267,7 +268,7 @@ You can find more details on how to obtain and build NetCDF-C/C++
 
 ### Eigen
 
-On *macOS*, Homebrew's repository includes an updated and working version:
+On *macOS*, homebrew's repository includes an updated and working version:
 
 ```sh
 brew install eigen
@@ -396,7 +397,7 @@ cmake --install .
 
 ### COIN-OR CoinUtils
 
-On *macOS*, Homebrew's repository includes an updated version of CoinUtils.
+On *macOS*, homebrew's repository includes an updated version of CoinUtils.
 This package has the following downside: it depends on OpenBLAS instead of
 using macOS's own BLAS implementation, so you will install an otherwise 
 useless package.
@@ -787,7 +788,6 @@ the [troubleshooting page](Troubleshooting), or want to propose a new module,
 you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 
 
-
 [SMS++ project]: https://gitlab.com/smspp/smspp-project
 [SMS++ core library]: https://gitlab.com/smspp/smspp
 [BundleSolver]: https://gitlab.com/smspp/bundlesolver
@@ -816,6 +816,7 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [Clang]: https://clang.llvm.org/
 [CMake]: https://cmake.org/
 [Git]: https://git-scm.com/
-[Homebrew]: https://brew.sh/
+[apt]:(https://wiki.debian.org/Apt)
+[homebrew]: https://brew.sh/
+[vcpkg]:(https://vcpkg.io/en/)
 [XCode]: https://apps.apple.com/it/app/xcode/id497799835
-[Vagrant]: https://www.vagrantup.com
