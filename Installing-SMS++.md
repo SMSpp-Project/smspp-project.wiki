@@ -26,9 +26,9 @@ the terminal:
 xcode-select --install
 ```
 
-CLT include the Clang C/C++ compiler, Git and `make`.
+CLT include the [Clang] C/C++ compiler, [Git] and `make`.
 
-We suggest using [homebrew] for the other tools and requirements. Install it 
+We suggest using `homebrew` for the other tools and requirements. Install it 
 with:
 
 ```sh
@@ -816,7 +816,4 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [Clang]: https://clang.llvm.org/
 [CMake]: https://cmake.org/
 [Git]: https://git-scm.com/
-[apt]:(https://wiki.debian.org/Apt)
-[homebrew]: https://brew.sh/
-[vcpkg]:(https://vcpkg.io/en/)
 [XCode]: https://apps.apple.com/it/app/xcode/id497799835
