@@ -79,17 +79,12 @@ needs:
 - the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for Windows, better if installed under `C:\`.
 
 The subsequent commands have to be executed in the directory where the vcpkg 
-has been installed and will take some times:
+has been installed to install some libs already present in the UNIX based 
+systems:
 
 ```sh
-vcpkg install zlib bzip2 blas lapack eigen3 glpk netcdf-cxx4 pthreads getopt boost --triplet x64-windows
-vcpkg install boost-mpi --triplet x64-windows
+vcpkg install pthreads getopt --triplet x64-windows
 ```
-
-In case of failure of the second one command, execute 
-`vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error 
-message.
-
 
 ## Getting started
 
@@ -175,6 +170,17 @@ sudo apt install libboost-dev
 # For StOpt (SDDPBlock) also do:
 sudo apt install libboost-system-dev libboost-timer-dev  
 ```
+
+On *Windows*, you can install it with:
+
+```sh
+vcpkg install boost --triplet x64-windows
+vcpkg install boost-mpi --triplet x64-windows
+```
+
+> **Note:** In case of failure of the second one command, execute 
+> `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error 
+> message.
 
 Otherwise, you will need to build it from the source.
 Download the source from [here](https://www.boost.org/users/download/)
