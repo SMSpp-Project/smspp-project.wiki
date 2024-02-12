@@ -77,12 +77,11 @@ so in this case please follow to the *Debian/Ubuntu* part of this guide.
 The second one is a native way, does not use any kind of virtualization, and 
 needs:
 
-- the [MSVC](https://visualstudio.microsoft.com/fr/downloads/) 
-  toolchain, please check on/off the last version of the MS build tools for the 
+- the [MSVC](https://visualstudio.microsoft.com/fr/downloads/) toolchain, 
+  please check on/off the last version of the MS build tools for the 
   command line and install it, notice that you will need admin rights.
 
-- the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for 
-  Windows, better if installed under `C:\`.
+- the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for Windows, better if installed under `C:\`.
 
 The subsequent commands have to be executed in the directory where the vcpkg 
 has been installed and will take some times:
@@ -93,67 +92,8 @@ vcpkg install boost-mpi --triplet x64-windows
 ```
 
 In case of failure of the second one command, execute 
-`vcpkg\downloads\msmpisetup-10.1.12498.exe` as suggested by the output error 
+`vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error 
 message.
-
-Then, in order to be able to install the package `coin-or-osi` with the 
-interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg 
-configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and 
-substitute:
-
-```
---without-cplex
---without-gurobi
-```
-
-with something like this:
-
-```
---with-cplex
---with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
---with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
---with-cplex-cflags=-IC:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
---with-cplex-lflags=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
-```
-
-and this:
-
-```
---with-gurobi
---with-gurobi-lib=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
---with-gurobi-incdir=C:\/gurobi<ver>\/win64\/include
---with-gurobi-cflags=-IC:\/gurobi<ver>\/win64\/include
---with-gurobi-lflags=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
-```
-
-respectively, with your paths to the same resources.
-
-It may be needed to not have any white spaces in the paths for this to work 
-properly.
-
-Also notice that the `\/` for Windows path specification is not optional.
-
-Then, you can finally install the packages:
-
-```sh
-vcpkg install coin-or-osi coin-or-clp coinutils pybind11 --triplet x64-windows
-```
-
-Finally, to install the [StOpt] package we will need to install before its 
-vcpkg registry since it is not available on the public Microsoft vcpkg 
-repository, so run:
-
-```sh
-git clone https://gitlab.com/stochastic-control/vcpkg-registry
-```
-
-and then, back to the vcpkg installation folder, and run:
-
-```sh
-vcpkg install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triplet x64-windows
-```
-
-making attention to substitute the right vcpkg path with yours.
 
 
 ## Getting started
@@ -168,7 +108,8 @@ Depending on how many modules you need, you can proceed in two ways:
   don't need from the `CMakeLists.txt` file.
   This is the best solution if you want to install everything except maybe a 
   few modules.
-- Fetch, build and install the modules individually, starting from the [SMS++ core library].
+- Fetch, build and install the modules individually, starting from the 
+  [SMS++ core library].
   This is the best approach if you need only the library and few other modules.
 
 Once you decided which modules install and how, you will need to install the 
@@ -197,7 +138,7 @@ So, you will need at least those. The other submodules add the following
       This library requires these libraries:
         - [CoinUtils], required by Clp and Osi;
         - [Clp] and [Osi], optional for NDOSolver/FiOracle but actually needed by BundleSolver;
-        - [CPLEX] or [GUROBI], optional requirement for Osi, but actually needed by BundleSolver.
+        - [CPLEX] and/or [GUROBI], optional requirement for Osi, but actually needed by BundleSolver.
 
 - [MCFBlock]
     - [MCFClass]: it's included as a subproject of MCFBlock, so it will be 
@@ -223,7 +164,7 @@ Below you will find the steps for each requirement.
 
 ### Boost
 
-On **macOS**, Homebrew's repository includes an updated and working version:
+On *macOS*, Homebrew's repository includes an updated and working version:
 
 ```sh
 brew install boost
@@ -261,11 +202,17 @@ You can find more details on how to obtain and build Boost
 
 NetCDF-C++ is actually a wrapper library for NetCDF-C, so you will need both.
 
-On **macOS**, Homebrew's repository includes a single, updated package that
+On *macOS*, Homebrew's repository includes a single, updated package that
 includes both NetCDF-C/C++:
 
 ```sh
 brew install netcdf
+```
+
+On *Windows* you can install them with:
+
+```sh
+vcpkg install netcdf-cxx4 --triplet x64-windows
 ```
 
 On *Debian/Ubuntu* you can install them with:
@@ -274,8 +221,8 @@ On *Debian/Ubuntu* you can install them with:
 sudo apt install libnetcdf-c++4-dev
 ```
 
-In some Debian and Ubuntu versions, we found that the packages provided in 
-the repositories were missing the configuration file needed by CMake to find 
+In some Debian and Ubuntu versions, we found that the packages provided in
+the repositories were missing the configuration file needed by CMake to find
 the library while building SMS++.
 If CMake can't find NetCDF-C/C++ while configuring SMS++, try follow
 these instructions to build them manually.
@@ -320,7 +267,7 @@ You can find more details on how to obtain and build NetCDF-C/C++
 
 ### Eigen
 
-On **macOS**, Homebrew's repository includes an updated and working version:
+On *macOS*, Homebrew's repository includes an updated and working version:
 
 ```sh
 brew install eigen
@@ -332,6 +279,13 @@ On *Debian/Ubuntu*, the repository should contain an updated and working version
 sudo apt install libeigen3-dev
 ```
 
+On *Windows*, Microsoft's vcpkg repository should contain an updated and 
+working version:
+
+```sh
+vcpkg install eigen3 --triplet x64-windows
+```
+
 Otherwise, you will need to install it from the source.
 
 1. Download the latest Eigen release from
@@ -341,7 +295,7 @@ Otherwise, you will need to install it from the source.
 
    ```sh
    mkdir build && cd build
-   cmake .. 
+   cmake ..
    sudo make install
    ```
 
@@ -351,18 +305,30 @@ You can find more details on how to obtain and install Eigen
 ### CPLEX
 
 Install CPLEX using the installer provided by IBM for your OS.
-We recommend installing it in the default directory
-(e.g. `/Applications/CPLEX_Studio<ver>` for macOS or
-`/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux).
+It's recommended to install it in the default directory, e.g., 
+`/Applications/CPLEX_Studio<ver>` for macOS, 
+`/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux, or 
+`C:\Program Files\IBM\ILOG\CPLEX_Studio<ver>` for Windows.
+
+For Windows, it's highly recommended to choose a space-free path, 
+i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid problems during the 
+resource paths linking (e.g., lib and include files) during the 
+Coin-Or Osi installation phase.
 
 ### GUROBI
 
-
+Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
+It's recommended to install it in the default directory, e.g.,
+`/Library/scip` for macOS, `/opt/scip` for Linux, or 
+`C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
 ### SCIP
 
-We recommend installing the SCIP Optimization Suite using the installers
+It's recommended to install the SCIP Optimization Suite using the installers
 you can find [here](https://www.scipopt.org/index.php#download).
+It's recommended to install it in the default directory, e.g.,
+`/Library/gurobi<ver>` for macOS, `/opt/gurobi<ver>` for Linux, or
+`C:\gurobi<ver>` for Windows.
 
 Before installing the suite, you will need to install the requirements:
 
@@ -378,11 +344,11 @@ brew install gcc tbb
 > on the version of SCIP you want to install.
 > The download page contains information about that.
 
-Once downloaded the installer, launch it:
+Once downloaded the installer for your OS, launch it:
 
 ```sh
 chmod u+x SCIPOptSuite-<ver>-<OS>.sh
-./SCIPOptSuite-<ver>-<OS>.sh --prefix=/usr/local --exclude-subdir --skip-license
+./SCIPOptSuite-<ver>-<OS>.sh --prefix=/opt/scip --exclude-subdir --skip-license
 ```
 
 > **Note:** By using the `--skip-license` flag you implicitly accept
@@ -390,13 +356,50 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 
 ### HiGHS
 
+To install HiGHS you will need to build sources.
+It's recommended to install it in the default directory, e.g.,
+`/Library/HiGHS` for macOS, `/opt/HiGHS` for Linux, or
+`C:\HiGHS` for Windows.
 
+So, after placing in one of these folders, download the sources:
+
+```sh
+git clone https://github.com/ERGO-Code/HiGHS.git
+cd HiGHS
+mkdir build
+cd build
+```
+
+then configure them:
+
+```sh
+# On Debian/Ubuntu
+cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
+# On Windows
+cmake -G "MSYS Makefiles" -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
+```
+
+finally, build, run tests, and optionally install:
+
+```sh
+cmake --build .
+ctest
+cmake --install .
+```
+
+> **Note:** Under Linux it could happen that the HiGHS are not found at 
+> runtime, in that case, run:
+> ```sh
+> echo “/opt/HiGHS/lib” > /etc/ld.so.conf.d/highs.conf
+> sudo ldconfig
+> ```
 
 ### COIN-OR CoinUtils
 
-On **macOS**, Homebrew's repository includes an updated version of CoinUtils.
+On *macOS*, Homebrew's repository includes an updated version of CoinUtils.
 This package has the following downside: it depends on OpenBLAS instead of
-using macOS's own BLAS implementation, so you will install an otherwise useless package.
+using macOS's own BLAS implementation, so you will install an otherwise 
+useless package.
 
 If you are fine with that, you can do:
 
@@ -410,6 +413,12 @@ On *Debian/Ubuntu*, so you can do:
 sudo apt install coinor-libcoinutils-dev
 ```
 
+On *Windows*, in the `vcpkg` installation folder, you can do:
+
+```sh
+vcpkg install coinutils pybind11 --triplet x64-windows
+```
+
 Otherwise, you have two choices for installing it from the source:
 
 - Use [coinbrew], COIN-OR's own installation helper
@@ -421,9 +430,9 @@ The complexity is more or less the same.
 
 `coinbrew` in an helper script that will fetch, build and install
 COIN-OR packages.
-By default, it would also build and install some
-requirements such as BLAS and LAPACK, but we recommend installing
-them first with your package manager to save some time:
+By default, it would also build and install some requirements such as BLAS 
+and LAPACK, but it's recommended to install them first with your package 
+manager to save some time:
 
 1. On *Debian/Ubuntu*, install the requirements with `apt`:
 
@@ -445,7 +454,7 @@ them first with your package manager to save some time:
    ```sh
    ./coinbrew build CoinUtils --latest-release \
        --skip-dependencies \
-       --prefix=/usr/local \
+       --prefix=/opt/coin-or \
        --tests=none
    ```
 
@@ -469,7 +478,7 @@ In case you need to build the libraries manually, follow these instructions.
 3. In the extracted directory, configure and build the library with CMake:
 
    ```sh
-   ./configure --prefix=/usr/local
+   ./configure --prefix=/opt/coin-or
    make
    sudo make install
    ```
@@ -503,7 +512,7 @@ Then follow these steps.
 
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
-       --prefix=/usr/local \
+       --prefix=/opt/coin-or \
        --tests=none \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
@@ -519,13 +528,55 @@ Then follow these steps.
    ```sh
    ./coinbrew build Clp --latest-release \
        --skip-dependencies \
-       --prefix=/usr/local \
+       --prefix=/opt/coin-or \
        --tests=none
    ```
 
 See the [coinbrew] page for further details.
 
 #### Manual install
+
+On Windows, in order to be able to install the package `coin-or-osi` with the
+interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg
+configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and
+substitute:
+
+```
+--without-cplex
+--without-gurobi
+```
+
+with something like this:
+
+```
+--with-cplex
+--with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
+--with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
+--with-cplex-cflags=-IC:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
+--with-cplex-lflags=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
+```
+
+and this:
+
+```
+--with-gurobi
+--with-gurobi-lib=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
+--with-gurobi-incdir=C:\/gurobi<ver>\/win64\/include
+--with-gurobi-cflags=-IC:\/gurobi<ver>\/win64\/include
+--with-gurobi-lflags=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
+```
+
+respectively, with your paths to the same resources.
+
+> **Note:** It may be needed to not have any white spaces in the paths for 
+> this to work properly. 
+> Also notice that the `\/` for Windows path specification is not optional.
+
+Then, from the `vcpkg` installation folder, you can finally install the packages:
+
+```sh
+vcpkg install coin-or-osi coin-or-clp coinutils pybind11 --triplet x64-windows
+```
 
 In case you need to build the libraries manually, follow these instructions.
 
@@ -536,12 +587,10 @@ In case you need to build the libraries manually, follow these instructions.
 
    ```sh
    # Set here your main CPLEX Studio directory.
-   # By default, on macOS it's /Applications/CPLEX_Studio<version>
-   # On Linux, it's /opt/ibm/ILOG/CPLEX_Studio<version>
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
 
-   ./configure --prefix=/usr/local  \
+   ./configure --prefix=/opt/coin-or  \
         --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
         --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
    make
@@ -559,14 +608,36 @@ In case you need to build the libraries manually, follow these instructions.
 4. In the extracted directory, configure and build the library with CMake:
 
    ```sh
-   ./configure --prefix=/usr/local
+   ./configure --prefix=/opt/coin-or
    make
    sudo make install
    ```
 
 ### StOpt
 
-The Stochastic Control library is not available as a binary package.
+On newest *Debian/Ubuntu* distributions, the Stochastic Control library is 
+available with `apt`:
+
+```sh
+sudo apt install libstopt5 libstopt-dev
+```
+
+On *Windows*, to install the [StOpt] package we will need to install before its
+vcpkg registry since it is not available on the public Microsoft `vcpkg`
+repository, so download:
+
+```sh
+git clone https://gitlab.com/stochastic-control/vcpkg-registry
+```
+
+and then, back to the `vcpkg` installation folder, and run:
+
+```sh
+vcpkg install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triplet x64-windows
+```
+
+making attention to substitute the right vcpkg path with yours.
+
 You will need to build and install from the source:
 
 1. Install Eigen, Boost.system and Boost.timer (see above).
