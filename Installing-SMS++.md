@@ -377,14 +377,13 @@ So, after placing in one of these folders, download the sources:
 
 ```sh
 git clone https://github.com/ERGO-Code/HiGHS.git
-cd HiGHS
-mkdir build
-cd build
 ```
 
 then configure them:
 
 ```sh
+cd HiGHS
+mkdir build && cd build
 # On Debian/Ubuntu
 cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
 # On Windows
