@@ -50,11 +50,14 @@ By default, [`CMAKE_BUILD_TYPE`] is empty, so no flags are applied.
 ## Location of required libraries
 
 CMake automatically finds the required libraries if you installed them in
-the system, for example using `apt` on Debian-based systems or Homebrew on macOS.
+the system, for example using `apt` on Debian-based systems or homebrew on 
+macOS.
 If you installed the required libraries using our [installation guide](Installing-SMS++)
 you should be fine.
-The following instructions are valid for either the [SMS++ Project] that allows to fetch, configure and build the whole project at once,
-and its modules, that can be fetched, configured and built individually. Some modules may have additional configuration options.
+The following instructions are valid for either the [SMS++ Project] that 
+allows to fetch, configure and build the whole project at once, and its 
+modules, that can be fetched, configured and built individually. Some 
+modules may have additional configuration options.
 
 The quickest way to build SMS++ and its modules is [CMake].
 In most of the cases you don't need to customize its configuration but if you
@@ -103,7 +106,8 @@ By default, [`CMAKE_BUILD_TYPE`] is empty, so no flags are applied.
 ## Location of required libraries
 
 CMake automatically finds the required libraries if you installed them in
-the system, for example using `apt` on Debian-based systems or Homebrew on macOS.
+the system, for example using `apt` on Debian-based systems or homebrew on 
+macOS.
 If you installed the required libraries using our [installation guide](Installing-SMS++)
 you should be fine.
 
