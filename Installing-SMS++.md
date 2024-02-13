@@ -673,13 +673,13 @@ Otherwise, you will need to build and install from the source:
 2. On *Debian/Ubuntu*, install the requirements with `apt`:
 
    ```sh
-   sudo apt install zlib1g-dev libbz2-dev pybind11-dev
+   sudo apt install zlib1g-dev libbz2-dev
    ```
 
    On *Windows*, install the requirements with `vcpkg`:
 
    ```sh
-   vcpkg install zlib bzip2 pybind11 --triplet x64-windows
+   vcpkg install zlib bzip2 --triplet x64-windows
    ```
 
    macOS already has those requirements installed.
