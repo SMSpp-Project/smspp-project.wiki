@@ -793,12 +793,17 @@ Repeat the following steps for each module you want to build
 
    # On Windows
    mkdir build && cd build
-   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake -Wno-dev
+   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
    ```
 
    > **Note:** The `Release` build seems to be broken at the moment due to 
-   > a bug with the netcdf package, so build with the `Debug` option.
+   > a bug with the vcpkg version of netcdf package, so build with the `Debug` 
+   > option.
+   > 
    > Make attention to substitute the right vcpkg path with yours.
+   > 
+   > Consider to use the CMake flag `-Wno-dev` to suppress warning that are 
+   > intended for the developers of the CMake project and not the users.
 
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
