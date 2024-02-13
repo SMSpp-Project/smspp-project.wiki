@@ -521,18 +521,23 @@ Then follow these steps.
 1. Fetch and install Osi:
 
    ```sh
-   # Set here your main CPLEX Studio directory.
-   # By default, on macOS it's /Applications/CPLEX_Studio<version>
-   # On Linux, it's /opt/ibm/ILOG/CPLEX_Studio<version>
+   # Set here your main CPLEX Studio directory
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
+
+   #Set here your main GUROBI directory
+   GUROBI_DIR=<gurobi-dir>
+   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
+   GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
        --tests=none \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    ```
 
    > **Note:** On macOS the configuration script may not be able to properly
@@ -607,17 +612,16 @@ In case you need to build the libraries manually, follow these instructions.
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
 
-   #Set here your main GUROBI directory
+   # Set here your main GUROBI directory
    GUROBI_DIR=<gurobi-dir>
    GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    ./configure --prefix=/opt/coin-or \
-        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
-        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
-        --with-gurobi \
-        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
-        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
+       --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    make
    sudo make install
    ```
