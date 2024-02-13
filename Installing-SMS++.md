@@ -719,7 +719,7 @@ individual projects.
 1. Fetch the [SMS++ project] and all its modules at once, with the command:
 
    ```sh
-   git clone  -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git
+   git clone -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git
    cd smspp-project
    ```
 
