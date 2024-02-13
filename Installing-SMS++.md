@@ -334,8 +334,8 @@ It's recommended to install it in the default directory, e.g.,
 `/Library/scip` for macOS, `/opt/scip` for Linux, or 
 `C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
-> **Note:** Under Linux the GUROBI might be not found at runtime, in that 
-> case, run:
+> **Note:** Under Linux, GUROBI might be not found at runtime, in that case, 
+> run:
 > ```sh
 > echo “/opt/gurobi<ver>/linux64/lib” > /etc/ld.so.conf.d/gurobi.conf
 > sudo ldconfig
@@ -362,6 +362,12 @@ brew install gcc tbb
 > **Note:** The actual version of the GCC/Fortran library you need depends
 > on the version of SCIP you want to install.
 > The download page contains information about that.
+> 
+> Under Linux, SCIP might be not found at runtime, in that case, run:
+> ```sh
+> echo “/opt/scip/lib” > /etc/ld.so.conf.d/gurobi.conf
+> sudo ldconfig
+> ```
 
 Once downloaded the installer for your OS, launch it:
 
@@ -404,8 +410,7 @@ cmake --build .
 cmake --install .
 ```
 
-> **Note:** Under Linux the HiGHS might be not found at runtime, in that
-> case, run:
+> **Note:** Under Linux, HiGHS might be not found at runtime, in that case, run:
 > ```sh
 > echo “/opt/HiGHS/lib” > /etc/ld.so.conf.d/highs.conf
 > sudo ldconfig
