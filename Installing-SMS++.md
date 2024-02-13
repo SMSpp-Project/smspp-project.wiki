@@ -18,7 +18,7 @@ distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or
 
 ### macOS
 
-Building stuff on macOS requires Apple's Command Line Tools. You can obtain 
+Building stuff on *macOS* requires Apple's Command Line Tools. You can obtain 
 them by either installing [XCode] and launching it once, or by running in 
 the terminal:
 
@@ -49,7 +49,7 @@ The required tools can be installed using `apt`:
 sudo apt install build-essential cmake git
 ```
 
-`build-essential` includes GCC and `make`. If you prefer Clang, run:
+`build-essential` includes [GCC] and `make`. If you prefer [Clang], run:
 
 ```sh
 sudo apt install clang
@@ -553,19 +553,19 @@ See the [coinbrew] page for further details.
 
 #### Manual install
 
-On Windows, in order to be able to install the package `coin-or-osi` with the
+On *Windows*, in order to be able to install the package `coin-or-osi` with the
 interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg
 configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and
 substitute:
 
-```
+```sh
 --without-cplex
 --without-gurobi
 ```
 
 with something like this:
 
-```
+```sh
 --with-cplex
 --with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
 --with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
@@ -575,7 +575,7 @@ with something like this:
 
 and this:
 
-```
+```sh
 --with-gurobi
 --with-gurobi-lib=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
 --with-gurobi-incdir=C:\/gurobi<ver>\/win64\/include
@@ -603,13 +603,21 @@ In case you need to build the libraries manually, follow these instructions.
 2. In the extracted directory, configure and build the library with CMake:
 
    ```sh
-   # Set here your main CPLEX Studio directory.
+   # Set here your main CPLEX Studio directory
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
 
-   ./configure --prefix=/opt/coin-or  \
+   #Set here your main GUROBI directory
+   GUROBI_DIR=<gurobi-dir>
+   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
+   GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
+
+   ./configure --prefix=/opt/coin-or \
         --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
         --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl"
+        --with-gurobi \
+        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    make
    sudo make install
    ```
