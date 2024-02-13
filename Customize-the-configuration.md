@@ -181,9 +181,9 @@ having to install SMS++ first.
 [`CMAKE_EXPORT_PACKAGE_REGISTRY`]: https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_PACKAGE_REGISTRY.html
 
 If you didn't install the required libraries in their default directories, 
-specified in the makefile-default-paths-* files under `/extlib`, or
-you didn't install them at all, you can provide their custom locations with
-the following variables:
+specified in the `makefile-default-paths-*` files under `/extlib`, according 
+to your OS, or you didn't install them at all, you can provide their custom 
+locations with the following variables:
 
 | Variable         | Path                             |
 |------------------|----------------------------------|
