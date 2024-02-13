@@ -334,6 +334,13 @@ It's recommended to install it in the default directory, e.g.,
 `/Library/scip` for macOS, `/opt/scip` for Linux, or 
 `C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
+> **Note:** Under Linux the GUROBI might be not found at runtime, in that 
+> case, run:
+> ```sh
+> echo “/opt/gurobi<ver>/linux64/lib” > /etc/ld.so.conf.d/gurobi.conf
+> sudo ldconfig
+> ```
+
 ### SCIP
 
 It's recommended to install the SCIP Optimization Suite using the installers
@@ -397,8 +404,8 @@ cmake --build .
 cmake --install .
 ```
 
-> **Note:** Under Linux it could happen that the HiGHS are not found at 
-> runtime, in that case, run:
+> **Note:** Under Linux the HiGHS might be not found at runtime, in that
+> case, run:
 > ```sh
 > echo “/opt/HiGHS/lib” > /etc/ld.so.conf.d/highs.conf
 > sudo ldconfig
