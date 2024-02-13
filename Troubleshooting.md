@@ -5,7 +5,7 @@ During CMake configuration, you may encounter one or more of the following error
 - `No CMAKE_CXX_COMPILER could be found.`
 
    This usually means that your C++ compiler is not installed.
-   Make sure that either `g++` or `clang` is installed properly.
+   Make sure that either `gcc` or `clang` is installed properly.
 
    If the error persists you can set either the environment variable `CXX`
    or the CMake cache entry `CMAKE_CXX_COMPILER` to the full path
