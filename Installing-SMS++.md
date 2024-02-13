@@ -64,7 +64,7 @@ probably adapt the following instructions to your OS with little effort.
 
 ### Windows
 
-There are two different ways to compile SMS++ under Windows.
+There are two different ways to build SMS++ under Windows.
 
 The first way is using the [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), 
 so in this case please follow to the *Debian/Ubuntu* part of this guide.
@@ -72,7 +72,7 @@ so in this case please follow to the *Debian/Ubuntu* part of this guide.
 The second one is a native way, does not use any kind of virtualization, and 
 needs:
 
-- the [MSVC](https://visualstudio.microsoft.com/fr/downloads/) toolchain, 
+- the [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain, 
   please check on/off the last version of the MS build tools for the 
   command line and install it, notice that you will need admin rights.
 
@@ -87,7 +87,7 @@ vcpkg install pthreads getopt --triplet x64-windows
 ```
 
 MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting 
-of the UNIX `make`.
+of the UNIX `make` tool.
 MSVC also includes [CMake], to install it check to on `C++ CMake for 
 Windows` under the `Desktop Development with C++` tools list.
 Otherwise, manually install following the instructions [here](https://cmake.org/download/). 
