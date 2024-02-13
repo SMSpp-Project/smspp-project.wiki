@@ -50,8 +50,8 @@ By default, [`CMAKE_BUILD_TYPE`] is empty, so no flags are applied.
 ## Location of required libraries
 
 CMake automatically finds the required libraries if you installed them in
-the system, for example using `apt` on Debian-based systems or homebrew on 
-macOS.
+the system, for example using `apt` on Debian-based systems, homebrew on 
+macOS, or `vcpkg` on Windows.
 If you installed the required libraries using our [installation guide](Installing-SMS++)
 you should be fine.
 The following instructions are valid for either the [SMS++ Project] that 
@@ -106,8 +106,8 @@ By default, [`CMAKE_BUILD_TYPE`] is empty, so no flags are applied.
 ## Location of required libraries
 
 CMake automatically finds the required libraries if you installed them in
-the system, for example using `apt` on Debian-based systems or homebrew on 
-macOS.
+the system, for example using `apt` on Debian-based systems, homebrew on 
+macOS, or `vcpkg` on Windows.
 If you installed the required libraries using our [installation guide](Installing-SMS++)
 you should be fine.
 
