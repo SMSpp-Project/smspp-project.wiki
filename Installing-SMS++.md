@@ -534,8 +534,10 @@ Then follow these steps.
        --skip-dependencies \
        --prefix=/opt/coin-or \
        --tests=none \
+       --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    ```
@@ -618,8 +620,10 @@ In case you need to build the libraries manually, follow these instructions.
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    ./configure --prefix=/opt/coin-or \
+       --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    make
