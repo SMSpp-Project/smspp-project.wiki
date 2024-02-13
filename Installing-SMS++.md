@@ -145,10 +145,10 @@ So, you will need at least those. The other submodules add the following
       Optionally, MCFClass requires [CPLEX].
 
 - [MILPSolver]
-    - [CPLEX] (minimum version 12.8.0)
-    - [GUROBI] (minimum versio 10.0.0)
-    - [SCIP] (minimum version 7.0.0)
-    - [HiGHS] (minimum version 1.5.3)
+    - [CPLEX] (optional, minimum version 12.8.0)
+    - [GUROBI] (optional minimum versio 10.0.0)
+    - [SCIP] (optional, minimum version 7.0.0)
+    - [HiGHS] (optional, minimum version 1.5.3)
 
   Both requirements are optional, but you will need at least one of them to obtain a useful solver.
 
