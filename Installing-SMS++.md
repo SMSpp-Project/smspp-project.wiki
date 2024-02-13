@@ -394,7 +394,6 @@ finally, build, run tests, and optionally install:
 
 ```sh
 cmake --build .
-ctest
 cmake --install .
 ```
 
@@ -648,12 +647,46 @@ In case you need to build the libraries manually, follow these instructions.
 
 ### StOpt
 
-On newest *Debian/Ubuntu* distributions, the Stochastic Control library is 
-available with `apt`:
+On the most recent *Debian/Ubuntu* distributions, the Stochastic Control 
+library is available with `apt`:
 
 ```sh
 sudo apt install libstopt5 libstopt-dev
 ```
+
+Otherwise, you will need to build and install from the source:
+
+1. Install Eigen, Boost.system and Boost.timer (see above).
+
+2. On *Debian/Ubuntu*, install the requirements with `apt`:
+
+   ```sh
+   sudo apt install zlib1g-dev libbz2-dev pybind11-dev
+   ```
+
+   On *Windows*, install the requirements with `vcpkg`:
+
+   ```sh
+   vcpkg install zlib bzip2 pybind11 --triplet x64-windows
+   ```
+
+   macOS already has those requirements installed.
+
+3. Download the latest [StOpt] source code:
+
+   ```sh
+   git clone https://gitlab.com/stochastic-control/StOpt
+   ```
+
+4. Then configure and build the library with CMake:
+
+   ```sh
+   cd StOpt
+   mkdir build && cd build
+   cmake .. -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF
+   make
+   sudo make install --prefix=/opt/stopt
+   ```
 
 On *Windows*, to install the [StOpt] package we will need to install before its
 vcpkg registry since it is not available on the public Microsoft `vcpkg`
@@ -670,39 +703,6 @@ vcpkg install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triple
 ```
 
 making attention to substitute the right vcpkg path with yours.
-
-You will need to build and install from the source:
-
-1. Install Eigen, Boost.system and Boost.timer (see above).
-
-2. On *Debian/Ubuntu*, install the requirements with `apt`:
-
-   ```sh
-   sudo apt install zlib1g-dev libbz2-dev
-   ```
-
-   On *Windows*, install the requirements with `vcpkg`:
-
-   ```sh
-   vcpkg install zlib bzip2 --triplet x64-windows
-   ```
-
-   macOS already has those requirements installed.
-
-3. Download the latest StOpt source code from
-   [here](https://gitlab.com/stochastic-control/StOpt/) and extract it.
-
-4. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   mkdir build && cd build
-   cmake .. -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF
-   make
-   sudo make install
-   ```
-
-You can find more details on how to obtain and install StOpt
-[here](https://gitlab.com/stochastic-control/StOpt/).
 
 ## SMS++
 
