@@ -731,14 +731,14 @@ individual projects.
 1. Fetch the [SMS++ project] and all its modules at once, with the command:
 
    ```sh
-   git clone -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git
+   git clone -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git # see note below
    cd smspp-project
    ```
 
    Alternatively, you can save some time by fetching only the modules you need:
 
    ```sh
-   git clone -b develop https://gitlab.com/smspp/smspp-project.git
+   git clone -b develop https://gitlab.com/smspp/smspp-project.git # see note below
    cd smspp-project
    git submodule update --init SMS++ UCBlock tools # ...
    ```
@@ -798,7 +798,7 @@ Repeat the following steps for each module you want to build
 1. Fetch the module with the command:
 
    ```sh
-   git clone -b develop https://gitlab.com/smspp/smspp.git
+   git clone -b develop https://gitlab.com/smspp/smspp.git # see note below
    cd smspp
    ```
 
@@ -839,7 +839,7 @@ Repeat the following steps for each module you want to build
 
    ```sh
    make
-   sudo make install # See note below
+   sudo make install # see note below
    ```
 
    > **Note:** Installation is required for other modules to find the library.
@@ -847,7 +847,7 @@ Repeat the following steps for each module you want to build
    > section in the [customization guide](Customize-the-configuration).
 
 > **Note:** It is highly recommended to clone the develop branch directly,
-> i.e., `-b develop` without passing from the master one, since the
+> i.e., `-b develop`, if any, without passing from the master one, since the
 > development of the SMS++ library is rapid and the master branch quickly
 > becomes stale.
 
