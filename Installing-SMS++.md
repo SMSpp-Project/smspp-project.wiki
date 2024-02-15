@@ -257,8 +257,8 @@ these instructions to build them manually.
    ```sh
    mkdir build && cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_UTILITIES=OFF -DENABLE_TESTS=OFF
-   make
-   sudo make install
+   cmake --build .
+   cmake --install .
    ```
 
 4. Download the latest NetCDF-C++ release from
@@ -270,8 +270,8 @@ these instructions to build them manually.
    export CPATH="/usr/include/hdf5/serial/"
    mkdir build && cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release -DNCXX_ENABLE_TESTS=OFF
-   make
-   sudo -E make install
+   cmake --build .
+   cmake --install .
    ```
 
 You can find more details on how to obtain and build NetCDF-C/C++
@@ -308,7 +308,8 @@ Otherwise, you will need to install it from the source.
    ```sh
    mkdir build && cd build
    cmake ..
-   sudo make install
+   cmake --build .
+   cmake --install .
    ```
 
 You can find more details on how to obtain and install Eigen
@@ -513,8 +514,8 @@ In case you need to build the libraries manually, follow these instructions.
 
    ```sh
    ./configure --prefix=/opt/coin-or
-   make
-   sudo make install
+   cmake --build .
+   cmake --install .
    ```
 
 ### COIN-OR Osi/Clp
@@ -643,8 +644,8 @@ In case you need to build the libraries manually, follow these instructions.
        --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-   make
-   sudo make install
+   cmake --build .
+   cmake --install .
    ```
 
    > **Note:** On macOS the configuration script may not be able to properly
@@ -659,8 +660,8 @@ In case you need to build the libraries manually, follow these instructions.
 
    ```sh
    ./configure --prefix=/opt/coin-or
-   make
-   sudo make install
+   cmake --build .
+   cmake --install .
    ```
 
 ### StOpt
@@ -696,8 +697,8 @@ Otherwise, you will need to build and install from the source:
    cd StOpt
    mkdir build && cd build
    cmake .. -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF
-   make
-   sudo make install --prefix=/opt/stopt
+   cmake --build .
+   cmake --install . --prefix /opt/stopt
    ```
 
 On *Windows*, to install the [StOpt] package we will need to install before its
@@ -787,8 +788,8 @@ individual projects.
 4. Build and install the project with:
 
    ```sh
-   make
-   sudo make install # optional
+   cmake --build .
+   cmake --install . # optional
    ```
 
 Alternatively, you can build the project without using CMake.
