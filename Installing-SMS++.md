@@ -743,6 +743,11 @@ individual projects.
    git submodule update --init SMS++ UCBlock tools # ...
    ```
 
+   > **Note:** It is highly recommended to clone the develop branch directly,
+   > i.e., `-b develop`, if any, without passing from the master one, since the
+   > development of the SMS++ library is rapid and the master branch quickly
+   > becomes stale.
+
 [//]: # (2. **Optional:** for the latest, unreleased code check out the develop branches:)
 
 [//]: # ()
@@ -802,6 +807,11 @@ Repeat the following steps for each module you want to build
    cd smspp
    ```
 
+   > **Note:** It is highly recommended to clone the develop branch directly,
+   > i.e., `-b develop`, if any, without passing from the master one, since the
+   > development of the SMS++ library is rapid and the master branch quickly
+   > becomes stale.
+
 [//]: # (2. **Optional:** for the latest, unreleased code check out the develop branch:)
 
 [//]: # ()
@@ -845,11 +855,6 @@ Repeat the following steps for each module you want to build
    > **Note:** Installation is required for other modules to find the library.
    > As an alternative, you can use CMake's *User Package Registry*, see the relevant
    > section in the [customization guide](Customize-the-configuration).
-
-> **Note:** It is highly recommended to clone the develop branch directly,
-> i.e., `-b develop`, if any, without passing from the master one, since the
-> development of the SMS++ library is rapid and the master branch quickly
-> becomes stale.
 
 ## The test environment
 
