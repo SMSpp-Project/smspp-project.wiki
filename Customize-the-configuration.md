@@ -9,7 +9,7 @@ do, you can add/change settings by passing custom variables to CMake,
 like this:
 
 ```sh
-cmake <source-tree> -D<VAR_NAME>=<var-value> # Note the D
+cmake <source-tree> -D<VAR_NAME>=<var-value> # note the D
 ```
 
 > **Note:** for a better understanding on how CMake works, see
