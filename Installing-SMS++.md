@@ -1,4 +1,4 @@
-This guide contains detailed instructions that will help you to install the 
+This guide contains detailed instructions that will help you to install the
 required tools and libraries needed to build SMS++.
 
 [[_TOC_]]
@@ -11,15 +11,15 @@ Building SMS++ requires the following tools:
 - [CMake], suggested for SMS++ but actually required for building some requirements;
 - [Git] and `make`.
 
-In most cases, tools and requirements can be installed using common package 
-managers like [`apt`](https://wiki.debian.org/Apt) for Debian-based 
-distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or 
+In most cases, tools and requirements can be installed using common package
+managers like [`apt`](https://wiki.debian.org/Apt) for Debian-based
+distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or
 [`homebrew`](https://brew.sh/) for macOS.
 
 ### macOS
 
-Building stuff on *macOS* requires Apple's Command Line Tools. You can obtain 
-them by either installing [XCode] and launching it once, or by running in 
+Building stuff on *macOS* requires Apple's Command Line Tools. You can obtain
+them by either installing [XCode] and launching it once, or by running in
 the terminal:
 
 ```sh
@@ -28,7 +28,7 @@ xcode-select --install
 
 CLT include the [Clang] C/C++ compiler, [Git] and `make`.
 
-We suggest using `homebrew` for the other tools and requirements. Install it 
+We suggest using `homebrew` for the other tools and requirements. Install it
 with:
 
 ```sh
@@ -59,58 +59,58 @@ sudo update-alternatives --set c++ /usr/bin/clang++
 
 ### Other UNIX/Linux systems
 
-We do not actively support other UNIX and Linux systems, but you can 
+We do not actively support other UNIX and Linux systems, but you can
 probably adapt the following instructions to your OS with little effort.
 
 ### Windows
 
 There are two different ways to build SMS++ under Windows.
 
-The first way is using the [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), 
+The first way is using the [WSL](https://learn.microsoft.com/en-us/windows/wsl/install),
 so in this case please follow to the *Debian/Ubuntu* part of this guide.
 
-The second one is a native way, does not use any kind of virtualization, and 
+The second one is a native way, does not use any kind of virtualization, and
 needs:
 
-- the [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain, 
-  please check on/off the last version of the MS build tools for the 
+- the [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain,
+  please check on/off the last version of the MS build tools for the
   command line and install it, notice that you will need admin rights.
 
 - the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for Windows, better if installed under `C:\`.
 
-The subsequent commands have to be executed in the directory where the vcpkg 
-has been installed to install some libs already present in the UNIX based 
+The subsequent commands have to be executed in the directory where the vcpkg
+has been installed to install some libs already present in the UNIX based
 systems:
 
 ```sh
 vcpkg install pthreads getopt --triplet x64-windows
 ```
 
-MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting 
+MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting
 of the UNIX `make` tool.
-MSVC also includes [CMake], to install it check to on `C++ CMake for 
+MSVC also includes [CMake], to install it check to on `C++ CMake for
 Windows` under the `Desktop Development with C++` tools list.
-Otherwise, manually install following the instructions [here](https://cmake.org/download/). 
+Otherwise, manually install following the instructions [here](https://cmake.org/download/).
 
 To install [Git] follows the instructions [here](https://git-scm.com/download/win).
 
 ## Getting started
 
-Before installing the required libraries you should assess which SMS++ 
-modules you really need: different modules have different requirements, and 
+Before installing the required libraries you should assess which SMS++
+modules you really need: different modules have different requirements, and
 by excluding some modules you might avoid installing unnecessary software.
 
 Depending on how many modules you need, you can proceed in two ways:
 
-- Use the [SMS++ project] (aka *umbrella*) and comment out the modules you 
+- Use the [SMS++ project] (aka *umbrella*) and comment out the modules you
   don't need from the `CMakeLists.txt` file.
-  This is the best solution if you want to install everything except maybe a 
+  This is the best solution if you want to install everything except maybe a
   few modules.
-- Fetch, build and install the modules individually, starting from the 
+- Fetch, build and install the modules individually, starting from the
   [SMS++ core library].
   This is the best approach if you need only the library and few other modules.
 
-Once you decided which modules install and how, you will need to install the 
+Once you decided which modules install and how, you will need to install the
 required software.
 
 ## Requirements
@@ -125,13 +125,13 @@ The [SMS++ core library] requires the following libraries
 - [NetCDF-C++]
 - [Eigen]
 
-So, you will need at least those. The other submodules add the following 
+So, you will need at least those. The other submodules add the following
 (nested) requirements:
 
 - [BundleSolver]
-    - [NDOSolver/FiOracle]: it's included as a subproject of BundleSolver, 
+    - [NDOSolver/FiOracle]: it's included as a subproject of BundleSolver,
       so it will be compiled with the umbrella by default.
-      If you are installing BundleSolver individually, you will need to 
+      If you are installing BundleSolver individually, you will need to
       manually install this first.
       This library requires these libraries:
         - [CoinUtils], required by Clp and Osi;
@@ -139,7 +139,7 @@ So, you will need at least those. The other submodules add the following
         - [CPLEX] and/or [GUROBI], optional requirement for Osi, but actually needed by BundleSolver.
 
 - [MCFBlock]
-    - [MCFClass]: it's included as a subproject of MCFBlock, so it will be 
+    - [MCFClass]: it's included as a subproject of MCFBlock, so it will be
       compiled with the umbrella by default.
       If you are installing MCFBlock individually, you will need to manually install this first.
       Optionally, MCFClass requires [CPLEX].
@@ -189,8 +189,8 @@ vcpkg install boost --triplet x64-windows
 vcpkg install boost-mpi --triplet x64-windows
 ```
 
-> **Note:** In case of failure of the second one command, execute 
-> `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error 
+> **Note:** In case of failure of the second one command, execute
+> `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error
 > message.
 
 Otherwise, you will need to build it from the source.
@@ -291,7 +291,7 @@ On *Debian/Ubuntu*, the repository should contain an updated and working version
 sudo apt install libeigen3-dev
 ```
 
-On *Windows*, Microsoft's vcpkg repository should contain an updated and 
+On *Windows*, Microsoft's vcpkg repository should contain an updated and
 working version:
 
 ```sh
@@ -317,24 +317,24 @@ You can find more details on how to obtain and install Eigen
 ### CPLEX
 
 Install CPLEX using the installer provided by IBM for your OS.
-It's recommended to install it in the default directory, e.g., 
-`/Applications/CPLEX_Studio<ver>` for macOS, 
-`/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux, or 
+It's recommended to install it in the default directory, e.g.,
+`/Applications/CPLEX_Studio<ver>` for macOS,
+`/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux, or
 `C:\Program Files\IBM\ILOG\CPLEX_Studio<ver>` for Windows.
 
-For Windows, it's highly recommended to choose a space-free path, 
-i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid problems during the 
-resource paths linking (e.g., lib and include files) during the 
+For Windows, it's highly recommended to choose a space-free path,
+i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid problems during the
+resource paths linking (e.g., lib and include files) during the
 Coin-Or Osi installation phase.
 
 ### GUROBI
 
 Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
 It's recommended to install it in the default directory, e.g.,
-`/Library/scip` for macOS, `/opt/scip` for Linux, or 
+`/Library/scip` for macOS, `/opt/scip` for Linux, or
 `C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
-> **Note:** Under Linux, GUROBI might be not found at runtime, in that case, 
+> **Note:** Under Linux, GUROBI might be not found at runtime, in that case,
 > run:
 > ```sh
 > echo “/opt/gurobi<ver>/linux64/lib” > /etc/ld.so.conf.d/gurobi.conf
@@ -362,7 +362,7 @@ brew install gcc tbb
 > **Note:** The actual version of the GCC/Fortran library you need depends
 > on the version of SCIP you want to install.
 > The download page contains information about that.
-> 
+>
 > Under Linux, SCIP might be not found at runtime, in that case, run:
 > ```sh
 > echo “/opt/scip/lib” > /etc/ld.so.conf.d/gurobi.conf
@@ -420,7 +420,7 @@ cmake --install .
 
 On *macOS*, homebrew's repository includes an updated version of CoinUtils.
 This package has the following downside: it depends on OpenBLAS instead of
-using macOS's own BLAS implementation, so you will install an otherwise 
+using macOS's own BLAS implementation, so you will install an otherwise
 useless package.
 
 If you are fine with that, you can do:
@@ -452,8 +452,8 @@ The complexity is more or less the same.
 
 `coinbrew` in an helper script that will fetch, build and install
 COIN-OR packages.
-By default, it would also build and install some requirements such as BLAS 
-and LAPACK, but it's recommended to install them first with your package 
+By default, it would also build and install some requirements such as BLAS
+and LAPACK, but it's recommended to install them first with your package
 manager to save some time:
 
 1. On *Debian/Ubuntu*, install the requirements with `apt`:
@@ -603,8 +603,8 @@ and this:
 
 respectively, with your paths to the same resources.
 
-> **Note:** It may be needed to not have any white spaces in the paths for 
-> this to work properly. 
+> **Note:** It may be needed to not have any white spaces in the paths for
+> this to work properly.
 > Also notice that the `\/` for Windows path specification is not optional.
 
 Then, from the `vcpkg` installation folder, you can finally install the packages:
@@ -659,7 +659,7 @@ In case you need to build the libraries manually, follow these instructions.
 
 ### StOpt
 
-On the most recent *Debian/Ubuntu* distributions, the Stochastic Control 
+On the most recent *Debian/Ubuntu* distributions, the Stochastic Control
 library is available with `apt`:
 
 ```sh
@@ -723,7 +723,7 @@ You can proceed in two ways, depending on how many modules you need:
 - Use the umbrella to fetch multiple modules at once;
 - Fetch, build and install the modules individually.
 
-If you prefer, you can use the instructions in the `README` files of  the 
+If you prefer, you can use the instructions in the `README` files of the
 individual projects.
 
 ### Using the umbrella
@@ -743,40 +743,52 @@ individual projects.
    git submodule update --init SMS++ UCBlock tools # ...
    ```
 
-2. **Optional:** for the latest, unreleased code check out the develop branches:
+[//]: # (2. **Optional:** for the latest, unreleased code check out the develop branches:)
 
-   ```sh
-   git submodule foreach --recursive "git checkout develop || git checkout master"
-   ```
+[//]: # ()
+[//]: # (   ```sh)
 
-3. **Optional:** edit the `CMakeLists.txt` file and comment the lines referring to the
+[//]: # (   git submodule foreach --recursive "git checkout develop || git checkout master")
+
+[//]: # (   ```)
+
+2. **Optional:** edit the `CMakeLists.txt` file and comment the lines referring to the
    modules you don't need.
 
-4. Use CMake to configure and build the project:
+3. Use CMake to configure and build the project:
 
    ```sh
+   # On Debian/Ubuntu or macOS
    mkdir build && cd build
    cmake ..
+
+   # On Windows
+   mkdir build && cd build
+   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
    ```
+
+   making attention to substitute the right vcpkg path with yours.
 
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
-5. Build and install the project with:
+   > **Note:** The `Release` build seems to be broken at the moment on 
+   > Windows due to a bug with the vcpkg version of netcdf package, so build 
+   > with the `--DCMAKE_BUILD_TYPE=Debug` option.
+   >
+   > Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
+   > intended for the developers of the CMake project and not the users.
+
+4. Build and install the project with:
 
    ```sh
    make
-   sudo make install # Optional
+   sudo make install # optional
    ```
 
 Alternatively, you can build the project without using CMake.
-See the *Build and install with makefiles* section in the `README` file of 
+See the *Build and install with makefiles* section in the `README` file of
 the project.
-
-> **Note:** It is highly recommended to clone the develop branch directly, 
-> i.e., `-b develop` without passing from the master one, since the 
-> development of the SMS++ library is rapid and the master branch quickly 
-> becomes stale.
 
 ### Build the individual modules
 
@@ -786,15 +798,18 @@ Repeat the following steps for each module you want to build
 1. Fetch the module with the command:
 
    ```sh
-   git clone https://gitlab.com/smspp/smspp.git
+   git clone -b develop https://gitlab.com/smspp/smspp.git
    cd smspp
    ```
 
-2. **Optional:** for the latest, unreleased code check out the develop branch:
+[//]: # (2. **Optional:** for the latest, unreleased code check out the develop branch:)
 
-   ```sh
-   git checkout develop
-   ```
+[//]: # ()
+[//]: # (   ```sh)
+
+[//]: # (   git checkout develop)
+
+[//]: # (   ```)
 
 3. Use CMake to configure the module:
 
@@ -808,17 +823,17 @@ Repeat the following steps for each module you want to build
    cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
    ```
 
-   > **Note:** The `Release` build seems to be broken at the moment due to 
-   > a bug with the vcpkg version of netcdf package, so build with the `Debug` 
-   > option.
-   > 
-   > Make attention to substitute the right vcpkg path with yours.
-   > 
-   > Consider to use the CMake flag `-Wno-dev` to suppress warnings that are 
-   > intended for the developers of the CMake project and not the users.
+   making attention to substitute the right vcpkg path with yours.
 
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
+
+   > **Note:** The `Release` build seems to be broken at the moment on
+   > Windows due to a bug with the vcpkg version of netcdf package, so build
+   > with the `--DCMAKE_BUILD_TYPE=Debug` option.
+   >
+   > Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
+   > intended for the developers of the CMake project and not the users.
 
 4. Build and install the project with:
 
@@ -831,9 +846,14 @@ Repeat the following steps for each module you want to build
    > As an alternative, you can use CMake's *User Package Registry*, see the relevant
    > section in the [customization guide](Customize-the-configuration).
 
+> **Note:** It is highly recommended to clone the develop branch directly,
+> i.e., `-b develop` without passing from the master one, since the
+> development of the SMS++ library is rapid and the master branch quickly
+> becomes stale.
+
 ## The test environment
 
-You can find a good example of the above steps for the installation of SMS++ 
+You can find a good example of the above steps for the installation of SMS++
 and its requirements in our [Test Environment].
 
 You can either use the environment *as-is* or use its scripts as a reference for
