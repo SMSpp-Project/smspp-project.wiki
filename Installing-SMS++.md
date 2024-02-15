@@ -83,7 +83,7 @@ has been installed to install some libs already present in the UNIX based
 systems:
 
 ```sh
-vcpkg install pthreads getopt --triplet x64-windows
+vcpkg install zlib bzip2 pthreads getopt --triplet x64-windows
 ```
 
 MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting
@@ -398,9 +398,9 @@ then configure them:
 cd HiGHS
 mkdir build && cd build
 # On Debian/Ubuntu
-cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
+cmake .. -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS
 # On Windows
-cmake -G "MSYS Makefiles" -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
+cmake .. -G "MSYS Makefiles" -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS
 ```
 
 finally, build, run tests, and optionally install:
@@ -460,6 +460,12 @@ manager to save some time:
 
    ```sh
    sudo apt install libbz2-dev liblapack-dev libopenblas-dev
+   ```
+
+   On *Windows*, install the requirements with `vcpkg`:
+
+   ```sh
+   vcpkg install blas lapack --triplet x64-windows
    ```
 
    macOS already has those requirements installed.
@@ -676,12 +682,6 @@ Otherwise, you will need to build and install from the source:
    sudo apt install zlib1g-dev libbz2-dev
    ```
 
-   On *Windows*, install the requirements with `vcpkg`:
-
-   ```sh
-   vcpkg install zlib bzip2 --triplet x64-windows
-   ```
-
    macOS already has those requirements installed.
 
 3. Download the latest [StOpt] source code:
@@ -848,8 +848,8 @@ Repeat the following steps for each module you want to build
 4. Build and install the project with:
 
    ```sh
-   make
-   sudo make install # see note below
+   cmake --build .
+   cmake --install . # see note below
    ```
 
    > **Note:** Installation is required for other modules to find the library.
