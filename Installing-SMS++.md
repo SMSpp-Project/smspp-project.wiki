@@ -363,12 +363,6 @@ brew install gcc tbb
 > **Note:** The actual version of the GCC/Fortran library you need depends
 > on the version of SCIP you want to install.
 > The download page contains information about that.
->
-> Under Linux, SCIP might be not found at runtime, in that case, run:
-> ```sh
-> echo “/opt/scip/lib” > /etc/ld.so.conf.d/gurobi.conf
-> sudo ldconfig
-> ```
 
 Once downloaded the installer for your OS, launch it:
 
@@ -379,6 +373,12 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 
 > **Note:** By using the `--skip-license` flag you implicitly accept
 > the [license](https://scipopt.org/index.php#license).
+>
+> Under Linux, SCIP might be not found at runtime, in that case, run:
+> ```sh
+> echo “/opt/scip/lib” > /etc/ld.so.conf.d/gurobi.conf
+> sudo ldconfig
+> ```
 
 ### HiGHS
 
