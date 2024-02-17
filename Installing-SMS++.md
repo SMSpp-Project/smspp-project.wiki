@@ -376,7 +376,7 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 >
 > Under Linux, SCIP might be not found at runtime, in that case, run:
 > ```sh
-> echo “/opt/scip/lib” > /etc/ld.so.conf.d/gurobi.conf
+> echo “/opt/scip/lib” > /etc/ld.so.conf.d/scip.conf
 > sudo ldconfig
 > ```
 
