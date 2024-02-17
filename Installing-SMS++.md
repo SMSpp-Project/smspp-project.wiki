@@ -354,7 +354,7 @@ Before installing the suite, you will need to install the requirements:
 
 ```sh
 # On Debian/Ubuntu - see note below
-sudo apt install libgfortran-7-dev libtbb-dev
+sudo apt install libgfortran-7-dev libtbb2-dev
 
 # On macOS - see note below
 brew install gcc tbb
