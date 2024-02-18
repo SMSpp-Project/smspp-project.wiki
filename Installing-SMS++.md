@@ -405,7 +405,7 @@ cd build
 # On Debian/Ubuntu
 cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
 # On Windows
-cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
+cmake -DFAST_BUILD=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
 ```
 
 finally, build, run tests, and optionally install:
@@ -717,7 +717,7 @@ git clone https://gitlab.com/stochastic-control/vcpkg-registry
 and then, back to the `vcpkg` installation folder, and run:
 
 ```sh
-vcpkg install stopt --overlay-ports=C:\vcpkg\vcpkg-registry\ports\stopt --triplet x64-windows
+vcpkg install stopt --overlay-ports=C:/vcpkg/vcpkg-registry/ports/stopt --triplet x64-windows
 ```
 
 making attention to substitute the right vcpkg path with yours.
@@ -777,7 +777,7 @@ individual projects.
    # On Windows
    mkdir build
    cd build
-   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake .. # see note below
+   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
@@ -840,7 +840,7 @@ Repeat the following steps for each module you want to build
    # On Windows
    mkdir build
    cd build
-   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake .. # see note below
+   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
