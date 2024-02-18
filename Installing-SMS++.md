@@ -257,7 +257,7 @@ these instructions to build them manually.
    ```sh
    mkdir build
    cd build
-   cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_UTILITIES=OFF -DENABLE_TESTS=OFF
+   cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_UTILITIES=OFF -DENABLE_TESTS=OFF ..
    cmake --build .
    cmake --install .
    ```
@@ -271,7 +271,7 @@ these instructions to build them manually.
    export CPATH="/usr/include/hdf5/serial/"
    mkdir build
    cd build
-   cmake .. -DCMAKE_BUILD_TYPE=Release -DNCXX_ENABLE_TESTS=OFF
+   cmake -DCMAKE_BUILD_TYPE=Release -DNCXX_ENABLE_TESTS=OFF ..
    cmake --build .
    cmake --install .
    ```
@@ -403,9 +403,9 @@ cd HiGHS
 mkdir build
 cd build
 # On Debian/Ubuntu
-cmake .. -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS
+cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
 # On Windows
-cmake .. -G "MSYS Makefiles" -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS
+cmake -G "MSYS Makefiles" -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
 ```
 
 finally, build, run tests, and optionally install:
@@ -701,7 +701,7 @@ Otherwise, you will need to build and install from the source:
    cd StOpt
    mkdir build
    cd build
-   cmake .. -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF
+   cmake -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF ..
    cmake --build .
    cmake --install . --prefix /opt/stopt
    ```
@@ -777,7 +777,7 @@ individual projects.
    # On Windows
    mkdir build
    cd build
-   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake # see note below
+   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
@@ -787,7 +787,7 @@ individual projects.
 
    > **Note:** The `Release` build seems to be broken at the moment on
    > Windows due to a bug with the vcpkg version of netcdf package, so build
-   > with the `--DCMAKE_BUILD_TYPE=Debug` option.
+   > with the `-DCMAKE_BUILD_TYPE=Debug` option.
    >
    > Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
    > intended for the developers of the CMake project and not the users.
@@ -840,7 +840,7 @@ Repeat the following steps for each module you want to build
    # On Windows
    mkdir build
    cd build
-   cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake # see note below
+   cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
@@ -850,7 +850,7 @@ Repeat the following steps for each module you want to build
 
    > **Note:** The `Release` build seems to be broken at the moment on
    > Windows due to a bug with the vcpkg version of netcdf package, so build
-   > with the `--DCMAKE_BUILD_TYPE=Debug` option.
+   > with the `-DCMAKE_BUILD_TYPE=Debug` option.
    >
    > Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
    > intended for the developers of the CMake project and not the users.
