@@ -255,7 +255,8 @@ these instructions to build them manually.
 3. In the extracted directory, configure and build the library with CMake:
 
    ```sh
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_UTILITIES=OFF -DENABLE_TESTS=OFF
    cmake --build .
    cmake --install .
@@ -268,7 +269,8 @@ these instructions to build them manually.
 
    ```sh
    export CPATH="/usr/include/hdf5/serial/"
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release -DNCXX_ENABLE_TESTS=OFF
    cmake --build .
    cmake --install .
@@ -306,7 +308,8 @@ Otherwise, you will need to install it from the source.
 2. In the extracted directory, configure and install the library with CMake:
 
    ```sh
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake ..
    cmake --build .
    cmake --install .
@@ -397,7 +400,8 @@ then configure them:
 
 ```sh
 cd HiGHS
-mkdir build && cd build
+mkdir build
+cd build
 # On Debian/Ubuntu
 cmake .. -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS
 # On Windows
@@ -695,7 +699,8 @@ Otherwise, you will need to build and install from the source:
 
    ```sh
    cd StOpt
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake .. -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF
    cmake --build .
    cmake --install . --prefix /opt/stopt
@@ -765,11 +770,13 @@ individual projects.
 
    ```sh
    # On Debian/Ubuntu or macOS
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake ..
 
    # On Windows
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake # see note below
    ```
 
@@ -826,11 +833,13 @@ Repeat the following steps for each module you want to build
 
    ```sh
    # On Debian/Ubuntu or macOS
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake ..
 
    # On Windows
-   mkdir build && cd build
+   mkdir build
+   cd build
    cmake .. --DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake # see note below
    ```
 
