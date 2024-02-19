@@ -405,7 +405,7 @@ cd build
 # On Debian/Ubuntu
 cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
 # On Windows
-cmake -DFAST_BUILD=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
+cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
 ```
 
 finally, build:
