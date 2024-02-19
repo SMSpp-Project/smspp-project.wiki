@@ -408,14 +408,18 @@ cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
 cmake -DFAST_BUILD=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
 ```
 
-finally, build, run tests, and optionally install:
+finally, build:
 
 ```sh
 # On Debian/Ubuntu
 cmake --build .
 # On Windows
 cmake --build . --config Release
+```
 
+and, optionally, install:
+
+```sh
 cmake --install .
 ```
 
