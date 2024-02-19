@@ -799,7 +799,7 @@ individual projects.
 4. Build and install the project with:
 
    ```sh
-   cmake --build .
+   cmake --build . --config Release
    cmake --install . # optional
    ```
 
@@ -858,7 +858,7 @@ Repeat the following steps for each module you want to build
 4. Build and install the project with:
 
    ```sh
-   cmake --build .
+   cmake --build . --config Release
    cmake --install . # see note below
    ```
 
