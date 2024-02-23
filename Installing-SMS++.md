@@ -327,9 +327,8 @@ It's recommended to install it in the default directory, e.g.,
 `C:\Program Files\IBM\ILOG\CPLEX_Studio<ver>` for Windows.
 
 For Windows, it's highly recommended to choose a space-free path,
-i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid problems during the
-resource paths linking (e.g., lib and include files) during the
-Coin-Or Osi installation phase.
+i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid resource path
+linking problems in the Coin-OR Osi installation phase.
 
 > **Note:** Under Windows, the CPLEX main lib is called `cplex<ver>.lib`, but
 > the Makefiles assumes that is just called `cplex.lib`, so to build SMS++
