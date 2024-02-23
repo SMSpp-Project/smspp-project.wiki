@@ -331,6 +331,15 @@ i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid problems during the
 resource paths linking (e.g., lib and include files) during the
 Coin-Or Osi installation phase.
 
+> **Note:** Under Windows, the CPLEX main lib is called `cplex<ver>.lib`, but
+> the Makefiles assumes that is just called `cplex.lib`, so to build SMS++
+> using them, it's necessary to define the following symlink using a cmd with
+> admin rights from the CPLEX installation lib folder:
+> ```sh
+> cd C:\Program Files\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda (or C:\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda)
+> mklink cplex.lib cplex<ver>.lib
+> ```
+
 ### GUROBI
 
 Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
