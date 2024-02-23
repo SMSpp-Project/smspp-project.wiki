@@ -349,7 +349,8 @@ It's recommended to install it in the default directory, e.g.,
 > **Note:** Under Linux, GUROBI might be not found at runtime, in that case,
 > run:
 > ```sh
-> echo “/opt/gurobi<ver>/linux64/lib” > /etc/ld.so.conf.d/gurobi.conf
+> cd /etc/ld.so.conf.d
+> echo “/opt/gurobi<ver>/linux64/lib” > gurobi.conf
 > sudo ldconfig
 > ```
 
@@ -387,7 +388,8 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 >
 > Under Linux, SCIP might be not found at runtime, in that case, run:
 > ```sh
-> echo “/opt/scip/lib” > /etc/ld.so.conf.d/scip.conf
+> cd /etc/ld.so.conf.d
+> echo “/opt/scip/lib” > scip.conf
 > sudo ldconfig
 > ```
 
@@ -433,7 +435,8 @@ cmake --install .
 
 > **Note:** Under Linux, HiGHS might be not found at runtime, in that case, run:
 > ```sh
-> echo “/opt/HiGHS/lib” > /etc/ld.so.conf.d/highs.conf
+> cd /etc/ld.so.conf.d
+> echo “/opt/HiGHS/lib” > highs.conf
 > sudo ldconfig
 > ```
 
