@@ -154,8 +154,8 @@ So, you will need at least those. The other submodules add the following
 
 - [SDDPBlock]
     - [StOpt]
-        - [Boost.system](https://www.boost.org/doc/libs/release/libs/system/) and
-          [Boost.timer](https://www.boost.org/doc/libs/release/libs/timer/)
+        - [Boost.system](https://www.boost.org/doc/libs/release/libs/system/),
+          [Boost.timer](https://www.boost.org/doc/libs/release/libs/timer/) and
           [Boost.random](https://www.boost.org/doc/libs/release/libs/random/)
         - [Eigen]
 
