@@ -176,7 +176,7 @@ you can install it with:
 sudo apt install libboost-dev
 
 # For StOpt (SDDPBlock) also do:
-sudo apt install libboost-system-dev libboost-timer-dev libboost-mpi-dev
+sudo apt install libboost-system-dev libboost-timer-dev libboost-random-dev libboost-mpi-dev
 ```
 
 On *Windows*, you can install it with:
@@ -366,7 +366,7 @@ Before installing the suite, you will need to install the requirements:
 
 ```sh
 # On Debian/Ubuntu - see note below
-sudo apt install libgfortran-7-dev libtbb2-dev
+sudo apt install gfortran libtbb2-dev
 
 # On macOS - see note below
 brew install gcc tbb
