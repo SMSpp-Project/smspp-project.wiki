@@ -347,11 +347,10 @@ It's recommended to install it in the default directory, e.g.,
 `/Library/scip` for macOS, `/opt/scip` for Linux, or
 `C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
-> **Note:** Under Linux, GUROBI might be not found at runtime, in that case,
+> **Note:** Under Linux, GUROBI might not be found at runtime, in that case,
 > run:
 > ```sh
-> cd /etc/ld.so.conf.d
-> echo “/opt/gurobi<ver>/linux64/lib” > gurobi.conf
+> sudo sh -c "echo '/opt/gurobi<ver>/linux64/lib' > /etc/ld.so.conf.d/gurobi.conf"
 > sudo ldconfig
 > ```
 
@@ -387,10 +386,9 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 > **Note:** By using the `--skip-license` flag you implicitly accept
 > the [license](https://scipopt.org/index.php#license).
 >
-> Under Linux, SCIP might be not found at runtime, in that case, run:
+> Under Linux, SCIP might not be found at runtime, in that case, run:
 > ```sh
-> cd /etc/ld.so.conf.d
-> echo “/opt/scip/lib” > scip.conf
+> sudo sh -c "echo '/opt/scip/lib' > /etc/ld.so.conf.d/scip.conf"
 > sudo ldconfig
 > ```
 
@@ -434,10 +432,9 @@ and, optionally, install:
 cmake --install .
 ```
 
-> **Note:** Under Linux, HiGHS might be not found at runtime, in that case, run:
+> **Note:** Under Linux, HiGHS might not be found at runtime, in that case, run:
 > ```sh
-> cd /etc/ld.so.conf.d
-> echo “/opt/HiGHS/lib” > highs.conf
+> sudo sh -c "echo '/opt/HiGHS/lib' > /etc/ld.so.conf.d/highs.conf"
 > sudo ldconfig
 > ```
 
