@@ -203,8 +203,8 @@ and extract it, then navigate the extracted directory and run:
 ./bootstrap.sh --with-libraries=headers
 sudo ./b2 install
 
-# If you also need Boost.system, Boost.timer and Boost.random for SDDPBlock:
-./bootstrap.sh --with-libraries=headers,system,timer,random
+# If you also need Boost.system, Boost.timer, Boost.random and Boost.mpi for SDDPBlock:
+./bootstrap.sh --with-libraries=headers,system,timer,random,mpi
 sudo ./b2 install
 ```
 
