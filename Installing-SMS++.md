@@ -156,6 +156,7 @@ So, you will need at least those. The other submodules add the following
     - [StOpt]
         - [Boost.system](https://www.boost.org/doc/libs/release/libs/system/) and
           [Boost.timer](https://www.boost.org/doc/libs/release/libs/timer/)
+          [Boost.random](https://www.boost.org/doc/libs/release/libs/random/)
         - [Eigen]
 
 Below you will find the steps for each requirement.
@@ -202,8 +203,8 @@ and extract it, then navigate the extracted directory and run:
 ./bootstrap.sh --with-libraries=headers
 sudo ./b2 install
 
-# If you also need Boost.system and Boost.timer for SDDPBlock:
-./bootstrap.sh --with-libraries=headers,system,timer
+# If you also need Boost.system, Boost.timer and Boost.random for SDDPBlock:
+./bootstrap.sh --with-libraries=headers,system,timer,random
 sudo ./b2 install
 ```
 
@@ -698,7 +699,7 @@ sudo apt install libstopt5 libstopt-dev
 
 Otherwise, you will need to build and install from the source:
 
-1. Install Eigen, Boost.system and Boost.timer (see above).
+1. Install Eigen, Boost.system, Boost.timer and Boost.random (see above).
 
 2. On *Debian/Ubuntu*, install the requirements with `apt`:
 
