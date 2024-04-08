@@ -366,7 +366,7 @@ Before installing the suite, you will need to install the requirements:
 
 ```sh
 # On Debian/Ubuntu - see note below
-sudo apt install gfortran libtbb2-dev
+sudo apt install gfortran libtbb-dev
 
 # On macOS - see note below
 brew install gcc tbb
