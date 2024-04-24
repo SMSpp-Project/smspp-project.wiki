@@ -344,8 +344,8 @@ linking problems in the Coin-OR Osi installation phase.
 
 Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
 It's recommended to install it in the default directory, e.g.,
-`/Library/scip` for macOS, `/opt/scip` for Linux, or
-`C:\Program Files\SCIPOptSuite <ver>` for Windows.
+`/Library/gurobi<ver>` for macOS, `/opt/gurobi<ver>` for Linux, or
+`C:\gurobi<ver>` for Windows.
 
 > **Note:** Under Linux, GUROBI might not be found at runtime, in that case,
 > run:
@@ -359,8 +359,8 @@ It's recommended to install it in the default directory, e.g.,
 It's recommended to install the SCIP Optimization Suite using the installers
 you can find [here](https://www.scipopt.org/index.php#download).
 It's recommended to install it in the default directory, e.g.,
-`/Library/gurobi<ver>` for macOS, `/opt/gurobi<ver>` for Linux, or
-`C:\gurobi<ver>` for Windows.
+`/Library/scip` for macOS, `/opt/scip` for Linux, or
+`C:\Program Files\SCIPOptSuite <ver>` for Windows.
 
 Before installing the suite, you will need to install the requirements:
 
