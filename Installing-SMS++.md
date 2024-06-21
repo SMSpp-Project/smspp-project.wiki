@@ -794,7 +794,7 @@ individual projects.
    # On Windows
    mkdir build
    cd build
-   cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
+   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
@@ -853,7 +853,7 @@ Repeat the following steps for each module you want to build
    # On Windows
    mkdir build
    cd build
-   cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
+   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
    making attention to substitute the right vcpkg path with yours.
