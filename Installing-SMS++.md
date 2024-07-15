@@ -809,7 +809,7 @@ individual projects.
 
    ```sh
    cmake --build . --config Release
-   cmake --install . # optional
+   cmake --install . --config Release # optional
    ```
 
 Alternatively, you can build the project without using CMake.
@@ -868,7 +868,7 @@ Repeat the following steps for each module you want to build
 
    ```sh
    cmake --build . --config Release
-   cmake --install . # see note below
+   cmake --install . --config Release # see note below
    ```
 
    > **Note:** Installation is required for other modules to find the library.
