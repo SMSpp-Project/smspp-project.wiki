@@ -575,7 +575,7 @@ Then follow these steps.
        --prefix=/opt/coin-or \
        --tests=none \
        --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
@@ -587,7 +587,7 @@ Then follow these steps.
        --prefix=/opt/coin-or \
        --tests=none \
        --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm -ldl" \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
        --disable-cplex-libcheck \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
@@ -676,7 +676,7 @@ In case you need to build the libraries manually, follow these instructions.
    # On Debian/Ubuntu
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
@@ -685,7 +685,7 @@ In case you need to build the libraries manually, follow these instructions.
    # On macOS
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm -ldl" \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --disable-cplex-libcheck \
        --with-gurobi \
