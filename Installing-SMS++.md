@@ -564,11 +564,12 @@ Then follow these steps.
    CPLEX_DIR=<cplex-studio-dir>
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_DIR/cplex/lib/*/static_pic | tail -n1`
 
-   #Set here your main GUROBI directory
+   # Set here your main GUROBI directory
    GUROBI_DIR=<gurobi-dir>
    GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
+   # On Debian/Ubuntu
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
@@ -578,6 +579,20 @@ Then follow these steps.
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+
+   # On macOS
+   ./coinbrew build Osi --latest-release \
+       --skip-dependencies \
+       --prefix=/opt/coin-or \
+       --tests=none \
+       --with-cplex \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm -ldl" \
+       --disable-cplex-libcheck \
+       --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --with-gurobi \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --disable-gurobi-libcheck \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    ```
 
@@ -658,6 +673,7 @@ In case you need to build the libraries manually, follow these instructions.
    GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
+   # On Debian/Ubuntu
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm -ldl" \
@@ -665,6 +681,18 @@ In case you need to build the libraries manually, follow these instructions.
        --with-gurobi \
        --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+
+   # On macOS
+   ./configure --prefix=/opt/coin-or \
+       --with-cplex \
+       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm -ldl" \
+       --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
+       --disable-cplex-libcheck \
+       --with-gurobi \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --disable-gurobi-libcheck \
+       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+
    cmake --build .
    cmake --install .
    ```
