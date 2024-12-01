@@ -583,8 +583,8 @@ Then follow these steps.
 
    > **Note:** On macOS the configuration script may not be able to properly
    > check the CPLEX library via the `CPXgetstat()` symbol.
-   > If you think that your `--with-cplex-lib` flag is correct,
-   > you can suppress the check with the `--disable-cplex-libcheck` flag.
+   > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
+   > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
 
 2. Fetch and install Clp:
 
@@ -671,8 +671,8 @@ In case you need to build the libraries manually, follow these instructions.
 
    > **Note:** On macOS the configuration script may not be able to properly
    > check the CPLEX library via the `CPXgetstat()` symbol.
-   > If you think that your `--with-cplex-lib` flag is correct,
-   > you can suppress the check with the `--disable-cplex-libcheck` flag.
+   > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
+   > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
 
 3. Download the latest Clp release from
    [here](https://github.com/coin-or/Clp/releases) and extract it.
