@@ -571,8 +571,8 @@ Then follow these steps.
 
    # On Debian/Ubuntu
    ./coinbrew build Osi --latest-release \
+       --skip-dependencies \
        --prefix=/opt/coin-or \
-       --no-prompt \
        --tests=none \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
@@ -583,8 +583,8 @@ Then follow these steps.
 
    # On macOS
    ./coinbrew build Osi --latest-release \
+       --skip-dependencies \
        --prefix=/opt/coin-or \
-       --no-prompt \
        --tests=none \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
