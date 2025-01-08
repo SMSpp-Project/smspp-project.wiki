@@ -8,10 +8,10 @@ required tools and libraries needed to build SMS++.
 Building SMS++ requires the following tools:
 
 - A C++17-compliant C++ compiler. At the moment, SMS++ works with either [GCC] or [Clang];
-- [CMake], suggested for SMS++ but actually required for building some requirements;
+- [CMake], suggested for SMS++ but required for building some requirements;
 - [Git] and `make`.
 
-In most cases, tools and requirements can be installed using common package
+In most cases, tools and requirements can be installed using a common package
 managers like [`apt`](https://wiki.debian.org/Apt) for Debian-based
 distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or
 [`homebrew`](https://brew.sh/) for macOS.
@@ -26,10 +26,9 @@ the terminal:
 xcode-select --install
 ```
 
-CLT include the [Clang] C/C++ compiler, [Git] and `make`.
+CLT includes the [Clang] C/C++ compiler, [Git], and `make`.
 
-We suggest using `homebrew` for the other tools and requirements. Install it
-with:
+We suggest using `homebrew` for the other tools and requirements. Install it with:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -67,9 +66,9 @@ probably adapt the following instructions to your OS with little effort.
 There are two different ways to build SMS++ under Windows.
 
 The first way is using the [WSL](https://learn.microsoft.com/en-us/windows/wsl/install),
-so in this case please follow to the *Debian/Ubuntu* part of this guide.
+so in this case please follow the *Debian/Ubuntu* part of this guide.
 
-The second one is a native way, does not use any kind of virtualization, and
+The second one is a native way, does not use any virtualization, and
 needs:
 
 - the [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain,
@@ -79,7 +78,7 @@ needs:
 - the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for Windows, better if installed under `C:\`.
 
 The subsequent commands have to be executed in the directory where the vcpkg
-has been installed to install some libs already present in the UNIX based
+has been installed to install some libs already present in the UNIX-based
 systems:
 
 ```sh
@@ -92,12 +91,12 @@ MSVC also includes [CMake], to install it check to on `C++ CMake for
 Windows` under the `Desktop Development with C++` tools list.
 Otherwise, manually install following the instructions [here](https://cmake.org/download/).
 
-To install [Git] follows the instructions [here](https://git-scm.com/download/win).
+To install [Git] follow the instructions [here](https://git-scm.com/download/win).
 
 ## Getting started
 
 Before installing the required libraries you should assess which SMS++
-modules you really need: different modules have different requirements, and
+modules you need: different modules have different requirements, and
 by excluding some modules you might avoid installing unnecessary software.
 
 Depending on how many modules you need, you can proceed in two ways:
@@ -106,11 +105,11 @@ Depending on how many modules you need, you can proceed in two ways:
   don't need from the `CMakeLists.txt` file.
   This is the best solution if you want to install everything except maybe a
   few modules.
-- Fetch, build and install the modules individually, starting from the
+- Fetch, build, and install the modules individually, starting from the
   [SMS++ core library].
-  This is the best approach if you need only the library and few other modules.
+  This is the best approach if you need only the library and a few other modules.
 
-Once you decided which modules install and how, you will need to install the
+Once you decide which modules to install and how, you will need to install the
 required software.
 
 ## Requirements
@@ -135,8 +134,8 @@ So, you will need at least those. The other submodules add the following
       manually install this first.
       This library requires these libraries:
         - [CoinUtils], required by Clp and Osi;
-        - [Clp] and [Osi], optional for NDOSolver/FiOracle but actually needed by BundleSolver;
-        - [CPLEX] and/or [GUROBI], optional requirement for Osi, but actually needed by BundleSolver.
+        - [Clp] and [Osi], optional for NDOSolver/FiOracle but needed by BundleSolver;
+        - [CPLEX] and/or [GUROBI], optional requirements for Osi, but needed by BundleSolver.
 
 - [MCFBlock]
     - [MCFClass]: it's included as a subproject of MCFBlock, so it will be
@@ -146,7 +145,7 @@ So, you will need at least those. The other submodules add the following
 
 - [MILPSolver]
     - [CPLEX] (optional, minimum version 12.8.0)
-    - [GUROBI] (optional minimum versio 10.0.0)
+    - [GUROBI] (optional minimum version 10.0.0)
     - [SCIP] (optional, minimum version 7.0.0)
     - [HiGHS] (optional, minimum version 1.5.3)
 
@@ -190,7 +189,7 @@ vcpkg install boost --triplet x64-windows
 vcpkg install boost-mpi --triplet x64-windows
 ```
 
-> **Note:** In case of failure of the second one command, execute
+> **Note:** In case of failure of the second command, execute
 > `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error
 > message.
 
@@ -203,7 +202,7 @@ and extract it, then navigate the extracted directory and run:
 ./bootstrap.sh --with-libraries=headers
 sudo ./b2 install
 
-# If you also need Boost.system, Boost.timer, Boost.random and Boost.mpi for SDDPBlock:
+# If you also need Boost.system, Boost.timer, Boost.random, and Boost.mpi for SDDPBlock:
 ./bootstrap.sh --with-libraries=headers,system,timer,random,mpi
 sudo ./b2 install
 ```
@@ -213,7 +212,7 @@ You can find more details on how to obtain and build Boost
 
 ### NetCDF-C++
 
-NetCDF-C++ is actually a wrapper library for NetCDF-C, so you will need both.
+NetCDF-C++ is a wrapper library for NetCDF-C, so you will need both.
 
 On *macOS*, homebrew's repository includes a single, updated package that
 includes both NetCDF-C/C++:
@@ -234,11 +233,8 @@ On *Debian/Ubuntu* you can install them with:
 sudo apt install libnetcdf-c++4-dev
 ```
 
-In some Debian and Ubuntu versions, we found that the packages provided in
-the repositories were missing the configuration file needed by CMake to find
-the library while building SMS++.
-If CMake can't find NetCDF-C/C++ while configuring SMS++, try follow
-these instructions to build them manually.
+In some Debian and Ubuntu versions, we found that the packages provided in the repositories were missing the configuration file needed by CMake to find the library while building SMS++.
+If CMake can't find NetCDF-C/C++ while configuring SMS++, try following these instructions to build them manually.
 
 1. First install NetCDF's requirements:
 
@@ -339,6 +335,12 @@ linking problems in the Coin-OR Osi installation phase.
 > cd C:\Program Files\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda (or C:\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda)
 > mklink cplex.lib cplex<ver>.lib
 > ```
+>
+> Under Linux, CPLEX might not be found at runtime, in that case, run:
+> ```sh
+> sh -c "echo '/opt/ibm/ILOG/CPLEX_Studio/cplex/lib' > /etc/ld.so.conf.d/cplex.conf"
+> sudo ldconfig
+> ```
 
 ### GUROBI
 
@@ -376,7 +378,7 @@ brew install gcc tbb
 > on the version of SCIP you want to install.
 > The download page contains information about that.
 
-Once downloaded the installer for your OS, launch it:
+Once you have downloaded the installer for your OS, launch it:
 
 ```sh
 chmod u+x SCIPOptSuite-<ver>-<OS>.sh
@@ -472,7 +474,7 @@ The complexity is more or less the same.
 
 #### Coinbrew
 
-`coinbrew` in an helper script that will fetch, build and install
+`coinbrew` in a helper script that will fetch, build, and install
 COIN-OR packages.
 By default, it would also build and install some requirements such as BLAS
 and LAPACK, but it's recommended to install them first with your package
@@ -541,7 +543,7 @@ In case you need to build the libraries manually, follow these instructions.
 
 ### COIN-OR Osi/Clp
 
-The precompiled packages of these libraries have the following downside:
+The pre-compiled packages of these libraries have the following downside:
 Osi packages do not come with CPLEX support, which is required by BundleSolver;
 and since Clp packages depend on Osi ones, they cannot be used, either.
 
@@ -614,7 +616,7 @@ See the [coinbrew] page for further details.
 
 #### Manual install
 
-On *Windows*, in order to be able to install the package `coin-or-osi` with the
+On *Windows*, to be able to install the package `coin-or-osi` with the
 interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg
 configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and
 substitute:
@@ -724,7 +726,7 @@ sudo apt install libstopt5 libstopt-dev
 
 Otherwise, you will need to build and install from the source:
 
-1. Install Eigen, Boost.system, Boost.timer and Boost.random (see above).
+1. Install Eigen, Boost.system, Boost.timer, and Boost.random (see above).
 
 2. On *Debian/Ubuntu*, install the requirements with `apt`:
 
@@ -751,7 +753,7 @@ Otherwise, you will need to build and install from the source:
    cmake --install . --prefix /opt/stopt
    ```
 
-On *Windows*, to install the [StOpt] package we will need to install before its
+On *Windows*, to install the [StOpt] package we will need to install it before its
 vcpkg registry since it is not available on the public Microsoft `vcpkg`
 repository, so download:
 
@@ -909,8 +911,8 @@ You can find a good example of the above steps for the installation of SMS++
 and its requirements in our [Test Environment].
 
 You can either use the environment *as-is* or use its scripts as a reference for
-installing SMS++ in your machine.
-In particular, `smsbuild` script allows to build SMS++ in the two methods
+installing SMS++ on your machine.
+In particular, `smsbuild` script allows to building SMS++ in the two methods
 described above (with or without the umbrella) and provides several customization options.
 
 ## Issues and troubleshooting
