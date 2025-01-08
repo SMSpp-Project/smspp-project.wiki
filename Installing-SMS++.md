@@ -54,7 +54,7 @@ or:
 
 ```sh
 # Unix
-./INSTALL.sh
+sudo ./INSTALL.sh
 ```
 
 using the same flag options according to the OS, if needed.
