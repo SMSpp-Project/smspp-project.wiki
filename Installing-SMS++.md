@@ -338,7 +338,7 @@ linking problems in the Coin-OR Osi installation phase.
 >
 > Under Linux, CPLEX might not be found at runtime, in that case, run:
 > ```sh
-> sh -c "echo '/opt/ibm/ILOG/CPLEX_Studio/cplex/lib' > /etc/ld.so.conf.d/cplex.conf"
+> sh -c "echo '/opt/ibm/ILOG/CPLEX_Studio/cplex/lib/x86-64_linux' > /etc/ld.so.conf.d/cplex.conf"
 > sudo ldconfig
 > ```
 
