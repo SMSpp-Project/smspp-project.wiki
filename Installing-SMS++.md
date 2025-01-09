@@ -278,7 +278,7 @@ On *macOS*, homebrew's repository includes a single, updated package that
 includes both NetCDF-C/C++:
 
 ```sh
-brew install netcdf
+brew install hdf5 netcdf netcdf-cxx
 ```
 
 On *Windows* you can install them with:
