@@ -444,7 +444,7 @@ It's recommended that you install it in the default directory, e.g.,
 > Under macOS, if you install GUROBI elsewhere concerning the default location, i.e., `/Library/gurobi<ver>`, you will need to resign the library:
 > ```sh
 > GUROBI_HOME=<gurobi-dir>
-> GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/*/lib | tail -n1`
+> GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
 > GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
 > install_name_tool -id $GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
 > codesign -s - -f "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
@@ -655,7 +655,7 @@ Then follow these steps.
 
    # Set here your main GUROBI directory
    GUROBI_HOME=<gurobi-dir>
-   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/*/lib | tail -n1`
+   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
 
    # On Debian/Ubuntu
@@ -759,7 +759,7 @@ In case you need to build the libraries manually, follow these instructions.
 
    # Set here your main GUROBI directory
    GUROBI_HOME=<gurobi-dir>
-   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/*/lib | tail -n1`
+   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
 
    # On Debian/Ubuntu
