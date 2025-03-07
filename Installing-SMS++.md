@@ -898,7 +898,7 @@ individual projects.
 3. Use CMake to configure and build the project:
 
    ```sh
-   # On Debian/Ubuntu or macOS
+   # On Unix
    mkdir build
    cd build
    cmake ..
@@ -956,7 +956,7 @@ Repeat the following steps for each module you want to build (as an example, the
 3. Use CMake to configure the module:
 
    ```sh
-   # On Debian/Ubuntu or macOS
+   # On Unix
    mkdir build
    cd build
    cmake ..
