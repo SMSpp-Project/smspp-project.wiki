@@ -105,7 +105,7 @@ distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or
 ### macOS
 
 Building stuff on *macOS* requires Apple's Command Line Tools. You can obtain
-them by either installing [XCode] and launching it once, or by running in
+them by either installing [XCode] and launching it once or by running in
 the terminal:
 
 ```sh
@@ -1034,4 +1034,4 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [Clang]: https://clang.llvm.org/
 [CMake]: https://cmake.org/
 [Git]: https://git-scm.com/
-[XCode]: https://apps.apple.com/it/app/xcode/id497799835s
+[XCode]: https://apps.apple.com/it/app/xcode/id497799835
