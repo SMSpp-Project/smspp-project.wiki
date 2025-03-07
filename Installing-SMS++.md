@@ -445,7 +445,7 @@ It's recommended that you install it in the default directory, e.g.,
 > ```sh
 > GUROBI_DIR=<gurobi-dir>
 > GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
-> GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+> GUROBI_VERSION=`ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
 > install_name_tool -id "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib"
 > codesign -s - -f "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib"
 > ```
@@ -659,7 +659,7 @@ Then follow these steps.
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    # On Debian/Ubuntu
-   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
+   GUROBI_VERSION=`ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1`
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
@@ -672,7 +672,7 @@ Then follow these steps.
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
 
    # On macOS
-   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+   GUROBI_VERSION=`ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
@@ -763,7 +763,7 @@ In case you need to build the libraries manually, follow these instructions.
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    # On Debian/Ubuntu
-   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
+   GUROBI_VERSION=`ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1`
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
@@ -773,7 +773,7 @@ In case you need to build the libraries manually, follow these instructions.
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
 
    # On macOS
-   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+   GUROBI_VERSION=`ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
