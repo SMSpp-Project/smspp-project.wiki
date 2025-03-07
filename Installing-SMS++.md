@@ -459,10 +459,10 @@ It's recommended to install it in the default directory, e.g.,
 Before installing the suite, you will need to install the requirements:
 
 ```sh
-# On Debian/Ubuntu - see note below
+# On Debian/Ubuntu
 sudo apt install gfortran libtbb-dev
 
-# On macOS - see note below
+# On macOS
 brew install gcc tbb
 ```
 
