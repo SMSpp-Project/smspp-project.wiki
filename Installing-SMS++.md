@@ -443,9 +443,11 @@ It's recommended that you install it in the default directory, e.g.,
 > ```
 > Under macOS, if you install GUROBI elsewhere concerning the default location, i.e., `/Library/gurobi<ver>`, you will need to resign the library:
 > ```sh
-> GUROBI_VERSION=$(ls "${GUROBI_HOME}/lib" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
-> install_name_tool -id "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib"
-> codesign -s - -f "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib"
+> GUROBI_DIR=<gurobi-dir>
+> GUROBI_LIB_DIR=`ls -bd1 $GUROBI_DIR/*/lib | tail -n1`
+> GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+> install_name_tool -id "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib"
+> codesign -s - -f "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_LIB_DIR}/libgurobi${GUROBI_VERSION}.dylib"
 > ```
 
 ### SCIP
