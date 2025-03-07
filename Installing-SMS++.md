@@ -650,7 +650,7 @@ Then follow these steps.
 
    ```sh
    # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>
+   CPLEX_HOME=<cplex-studio-dir>/cplex
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
 
    # Set here your main GUROBI directory
@@ -754,7 +754,7 @@ In case you need to build the libraries manually, follow these instructions.
 
    ```sh
    # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>
+   CPLEX_HOME=<cplex-studio-dir>/cplex
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
 
    # Set here your main GUROBI directory
