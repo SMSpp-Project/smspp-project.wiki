@@ -431,7 +431,7 @@ linking problems in the Coin-OR Osi installation phase.
 ### GUROBI
 
 Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
-It's recommended to install it in the default directory, e.g.,
+It's recommended that you install it in the default directory, e.g.,
 `/Library/gurobi<ver>` for macOS, `/opt/gurobi<ver>` for Linux, or
 `C:\gurobi<ver>` for Windows.
 
@@ -442,7 +442,7 @@ It's recommended to install it in the default directory, e.g.,
 > sudo ldconfig
 > ```
 > Under macOS, if you install GUROBI elsewhere concerning the default location, i.e., `/Library/gurobi<ver>`, you will need to resign the library:
-> ```
+> ```sh
 > GUROBI_VERSION=$(ls "${GUROBI_HOME}/lib" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
 > install_name_tool -id "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib"
 > codesign -s - -f "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib" "${GUROBI_HOME}/lib/libgurobi${GUROBI_VERSION}.dylib"
@@ -466,10 +466,6 @@ sudo apt install gfortran libtbb-dev
 brew install gcc tbb
 ```
 
-> **Note:** The actual version of the GCC/Fortran library you need depends
-> on the version of SCIP you want to install.
-> The download page contains information about that.
-
 Once you have downloaded the installer for your OS, launch it:
 
 ```sh
@@ -477,10 +473,7 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 ./SCIPOptSuite-<ver>-<OS>.sh --prefix=/opt/scip --exclude-subdir --skip-license
 ```
 
-> **Note:** By using the `--skip-license` flag you implicitly accept
-> the [license](https://scipopt.org/index.php#license).
->
-> Under Linux, SCIP might not be found at runtime, in that case, run:
+> **Note:** Under Linux, SCIP might not be found at runtime, in that case, run:
 > ```sh
 > sudo sh -c "echo '/opt/scip/lib' > /etc/ld.so.conf.d/scip.conf"
 > sudo ldconfig
@@ -690,8 +683,7 @@ Then follow these steps.
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    ```
 
-   > **Note:** On macOS the configuration script may not be able to properly
-   > check the CPLEX library via the `CPXgetstat()` symbol.
+   > **Note:** On macOS, the configuration script may not be able to properly check the CPLEX library via the `CPXgetstat()` symbol.
    > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
    > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
 
@@ -740,9 +732,8 @@ and this:
 
 respectively, with your paths to the same resources.
 
-> **Note:** It may be needed to not have any white spaces in the paths for
-> this to work properly.
-> Also notice that the `\/` for Windows path specification is not optional.
+> **Note:** It may be needed to not have any white spaces in the paths for this to work properly.
+> Also, notice that the `\/` for Windows path specification is not optional.
 
 Then, from the `vcpkg` installation folder, you can finally install the packages:
 
@@ -791,8 +782,7 @@ In case you need to build the libraries manually, follow these instructions.
    cmake --install .
    ```
 
-   > **Note:** On macOS the configuration script may not be able to properly
-   > check the CPLEX library via the `CPXgetstat()` symbol.
+   > **Note:** On macOS, the configuration script may not be able to properly check the CPLEX library via the `CPXgetstat()` symbol.
    > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
    > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
 
@@ -890,7 +880,7 @@ individual projects.
 
    > **Note:** It is highly recommended to clone the develop branch directly,
    > i.e., `-b develop`, if any, without passing from the master one, since the
-   > development of the SMS++ library is rapid and the master branch quickly
+   > development of the SMS++ library is rapid, and the master branch quickly
    > becomes stale.
 
 [//]: # (2. **Optional:** for the latest, unreleased code check out the develop branches:)
@@ -919,12 +909,12 @@ individual projects.
    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
-   making attention to substitute the right vcpkg path with yours.
+   paying attention to substitute the right vcpkg path with yours.
 
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
-   > **Note:** Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
+   > **Note:** Consider using the CMake flag `-Wno-dev` to suppress warnings that are
    > intended for the developers of the CMake project and not the users.
 
 4. Build and install the project with:
@@ -940,8 +930,7 @@ the project.
 
 ### Build the individual modules
 
-Repeat the following steps for each module you want to build
-(as an example, the steps apply to the [SMS++ core library]).
+Repeat the following steps for each module you want to build (as an example, the steps apply to the [SMS++ core library]).
 
 1. Fetch the module with the command:
 
@@ -952,7 +941,7 @@ Repeat the following steps for each module you want to build
 
    > **Note:** It is highly recommended to clone the develop branch directly,
    > i.e., `-b develop`, if any, without passing from the master one, since the
-   > development of the SMS++ library is rapid and the master branch quickly
+   > development of the SMS++ library is rapid, and the master branch quickly
    > becomes stale.
 
 [//]: # (2. **Optional:** for the latest, unreleased code check out the develop branch:)
@@ -978,12 +967,12 @@ Repeat the following steps for each module you want to build
    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
    ```
 
-   making attention to substitute the right vcpkg path with yours.
+   paying attention to substitute the right vcpkg path with yours.
 
    You can specify some configuration options in the `cmake` command
    (see [here](Customize-the-configuration)).
 
-   > **Note:** Consider to use the CMake flag `-Wno-dev` to suppress warnings that are
+   > **Note:** Consider using the CMake flag `-Wno-dev` to suppress warnings that are
    > intended for the developers of the CMake project and not the users.
 
 4. Build and install the project with:
@@ -1045,4 +1034,4 @@ you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 [Clang]: https://clang.llvm.org/
 [CMake]: https://cmake.org/
 [Git]: https://git-scm.com/
-[XCode]: https://apps.apple.com/it/app/xcode/id497799835
+[XCode]: https://apps.apple.com/it/app/xcode/id497799835s
