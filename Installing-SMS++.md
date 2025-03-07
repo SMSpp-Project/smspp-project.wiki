@@ -657,6 +657,7 @@ Then follow these steps.
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    # On Debian/Ubuntu
+   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
@@ -665,10 +666,11 @@ Then follow these steps.
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi${GUROBI_VERSION}" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
 
    # On macOS
+   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
    ./coinbrew build Osi --latest-release \
        --skip-dependencies \
        --prefix=/opt/coin-or \
@@ -678,7 +680,7 @@ Then follow these steps.
        --disable-cplex-libcheck \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi${GUROBI_VERSION}" \
        --disable-gurobi-libcheck \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
    ```
@@ -759,22 +761,24 @@ In case you need to build the libraries manually, follow these instructions.
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_DIR/*/include | tail -n1`
 
    # On Debian/Ubuntu
+   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi${GUROBI_VERSION}" \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
 
    # On macOS
+   GUROBI_VERSION=$(ls "${GUROBI_LIB_DIR}" | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
    ./configure --prefix=/opt/coin-or \
        --with-cplex \
        --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
        --with-cplex-incdir="$CPLEX_DIR/cplex/include/ilcplex" \
        --disable-cplex-libcheck \
        --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi100" \
+       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi${GUROBI_VERSION}" \
        --disable-gurobi-libcheck \
        --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
 
