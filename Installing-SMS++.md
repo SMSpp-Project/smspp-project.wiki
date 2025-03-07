@@ -443,7 +443,7 @@ It's recommended that you install it in the default directory, e.g.,
 > ```
 > Under macOS, if you install GUROBI elsewhere concerning the default location, i.e., `/Library/gurobi<ver>`, you will need to resign the library:
 > ```sh
-> GUROBI_HOME=<gurobi-dir>
+> GUROBI_HOME=<gurobi-dir> # env var
 > GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
 > GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
 > install_name_tool -id $GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
@@ -650,11 +650,11 @@ Then follow these steps.
 
    ```sh
    # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>/cplex
+   CPLEX_HOME=<cplex-studio-dir>/cplex # env var
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
 
    # Set here your main GUROBI directory
-   GUROBI_HOME=<gurobi-dir>
+   GUROBI_HOME=<gurobi-dir> # env var
    GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
 
@@ -754,11 +754,11 @@ In case you need to build the libraries manually, follow these instructions.
 
    ```sh
    # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>/cplex
+   CPLEX_HOME=<cplex-studio-dir>/cplex # env var
    CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
 
    # Set here your main GUROBI directory
-   GUROBI_HOME=<gurobi-dir>
+   GUROBI_HOME=<gurobi-dir> # env var
    GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
    GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
 
