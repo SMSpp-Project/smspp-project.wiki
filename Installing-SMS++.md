@@ -7,7 +7,7 @@ If you have not yet cloned the SMS++ repository, you can launch the script direc
 ```powershell
 # Windows (from a PowerShell as administrator)
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot=<your-custom-path>
+& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot <your-custom-path>
 ```
 
 or:
@@ -34,7 +34,7 @@ If you do not want to install some SMS++ dependency, you can run:
 ```powershell
 # Windows (from a PowerShell as administrator)
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot=<your-custom-path> -without<some-dependency>
+& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot <your-custom-path> -without<some-dependency>
 ```
 
 or:
