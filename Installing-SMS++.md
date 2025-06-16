@@ -26,8 +26,8 @@ curl -s https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -
 wget -qO- https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -s -- --install-root=<your-custom-path>
 ```
 
-if not specified, the default installation root path is `/opt` for Linux (or
-`$HOME` if the current user is not sudoer), and `/Library` for macOS.
+if not specified, the default installation root path is `/opt` for Linux, and `/Library` for macOS (or
+`$HOME` if the current user is not sudoer).
 
 If you do not want to install some SMS++ dependency, you can run:
 
