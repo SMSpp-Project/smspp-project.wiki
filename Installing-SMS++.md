@@ -168,7 +168,7 @@ has been installed to install some libs already present in the UNIX-based
 systems:
 
 ```sh
-vcpkg install zlib bzip2 pthreads getopt --triplet x64-windows
+vcpkg install pthreads getopt --triplet x64-windows
 ```
 
 MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting
@@ -530,9 +530,6 @@ cmake --install .
 ### COIN-OR CoinUtils
 
 On *macOS*, homebrew's repository includes an updated version of CoinUtils.
-This package has the following downside: it depends on OpenBLAS instead of
-using macOS's own BLAS implementation, so you will install an otherwise
-useless package.
 
 If you are fine with that, you can do:
 
@@ -562,21 +559,18 @@ The complexity is more or less the same.
 #### Coinbrew
 
 `coinbrew` in a helper script that will fetch, build, and install
-COIN-OR packages.
-By default, it would also build and install some requirements such as BLAS
-and LAPACK, but it's recommended to install them first with your package
-manager to save some time:
+COIN-OR packages:
 
 1. On *Debian/Ubuntu*, install the requirements with `apt`:
 
    ```sh
-   sudo apt install libbz2-dev liblapack-dev libopenblas-dev
+   sudo apt install libbz2-dev
    ```
 
    On *Windows*, install the requirements with `vcpkg`:
 
    ```sh
-   vcpkg install blas lapack --triplet x64-windows
+   vcpkg install bzip2 --triplet x64-windows
    ```
 
    macOS already has those requirements installed.
@@ -606,13 +600,13 @@ In case you need to build the libraries manually, follow these instructions.
 1. On *Debian/Ubuntu*, install the requirements with `apt`:
 
    ```sh
-   sudo apt install libbz2-dev liblapack-dev libopenblas-dev
+   sudo apt install libbz2-dev
    ```
 
    On *Windows*, install the requirements with `vcpkg`:
 
    ```sh
-   vcpkg install blas lapack --triplet x64-windows
+   vcpkg install bzip2 --triplet x64-windows
    ```
 
    macOS already has those requirements installed.
@@ -820,6 +814,12 @@ Otherwise, you will need to build and install from the source:
 
    ```sh
    sudo apt install zlib1g-dev libbz2-dev
+   ```
+
+   On *Windows*, install the requirements with `vcpkg`:
+
+   ```sh
+   vcpkg install zlib bzip2 --triplet x64-windows
    ```
 
    macOS already has those requirements installed.
