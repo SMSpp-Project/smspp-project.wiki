@@ -822,7 +822,11 @@ Otherwise, you will need to build and install from the source:
    vcpkg install zlib bzip2 --triplet x64-windows
    ```
 
-   macOS already has those requirements installed.
+   On *macOS*, install the requirements with `brew`:
+
+   ```sh
+   brew install zlib
+   ```
 
 3. Download the latest [StOpt] source code:
 
