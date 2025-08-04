@@ -462,10 +462,10 @@ Before installing the suite, you will need to install the requirements:
 
 ```sh
 # On Debian/Ubuntu
-sudo apt install gfortran libtbb-dev
+sudo apt install gfortran
 
 # On macOS
-brew install gcc tbb
+brew install gcc
 ```
 
 Once you have downloaded the installer for your OS, launch it:
