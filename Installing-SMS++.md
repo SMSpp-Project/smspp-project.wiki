@@ -262,7 +262,7 @@ you can install it with:
 sudo apt install libboost-dev
 
 # For StOpt (SDDPBlock) also do:
-sudo apt install libboost-system-dev libboost-timer-dev libboost-random-dev libboost-mpi-dev
+sudo apt install libboost-timer-dev libboost-random-dev libboost-mpi-dev
 ```
 
 On *Windows*, you can install it with:
