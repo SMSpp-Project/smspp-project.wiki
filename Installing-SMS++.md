@@ -61,7 +61,7 @@ according to the following options table:
 | `--without-gurobi` | `-withoutGurobi` | skip Gurobi installation  |
 | `--without-scip`   | `-withoutScip`   | skip SCIP installation    |
 | `--without-highs`  |      None        | skip HiGHS installation   |
-| `--without-stopt`  | `-withoutStOpt`  | skip StOpt installation   |
+| `--without-stopt`  |      None        | skip StOpt installation   |
 | `--without-coinor` |      None        | skip COIN-OR installation |
 | `--without-smspp`  | `-withoutSMSpp`  | skip SMS++ installation   |
 
