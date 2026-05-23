@@ -1,8 +1,17 @@
-If you are new to SMS++ and you are looking for a zero-waste way to install all
-dependencies in the default locations, we suggest using the ad-hoc INSTALL
-files.
+If you are new to SMS++ and you are looking for a zero-waste way to install
+all dependencies in the default locations, we suggest using the ad-hoc
+[INSTALL](#one-shot-install-scripts) files (Bash for Linux/macOS, PowerShell
+for Windows).
 
-If you have not yet cloned the SMS++ repository, you can launch the script directly:
+If you instead want to install SMS++ manually, step by step (e.g. to use
+existing pre-installed dependencies, customise paths, or just understand
+what the scripts do), follow this guide.
+
+[[_TOC_]]
+
+## One-shot install scripts
+
+### Without cloning the repository
 
 ```powershell
 # Windows (from a PowerShell as administrator)
@@ -10,70 +19,71 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 & ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot <your-custom-path>
 ```
 
-or:
-
 ```sh
-# Linux
-# using curl
+# Linux (curl)
 curl -s https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | sudo bash -s -- --install-root=<your-custom-path>
-# using  wget
+
+# Linux (wget)
 wget -qO- https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | sudo bash -s -- --install-root=<your-custom-path>
 
-# macOS
-# using curl
+# macOS (curl, no sudo)
 curl -s https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -s -- --install-root=<your-custom-path>
-# using  wget
+
+# macOS (wget, no sudo)
 wget -qO- https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -s -- --install-root=<your-custom-path>
 ```
 
-if not specified, the default installation root path is `/opt` for Linux, and `/Library` for macOS (or
-`$HOME` if the current user is not sudoer).
+If `<your-custom-path>` is not specified, the default installation root is
+`/opt` on Linux, `/Library` on macOS, and `C:\` on Windows. On macOS the
+script also falls back to `$HOME` if sudo is **not** available, the
+standard output is not a TTY, or the environment variable `CI` is set
+(e.g. when running in CI runners): in those cases an interactive sudo
+prompt would block, so the script picks a user-writable location instead.
 
-If you do not want to install some SMS++ dependency, you can run:
+### Skipping individual dependencies
 
-```powershell
-# Windows (from a PowerShell as administrator)
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.ps1'))) -installRoot <your-custom-path> -without<some-dependency>
-```
+To exclude one or more dependencies, append the matching flags from the
+table below:
 
-or:
+| Unix               | Windows           | Description                            |
+|--------------------|-------------------|----------------------------------------|
+| `--without-cplex`  | `-withoutCplex`   | skip CPLEX installation                |
+| `--without-gurobi` | `-withoutGurobi`  | skip Gurobi installation               |
+| `--without-scip`   | `-withoutSCIP`    | skip SCIP installation                 |
+| `--without-highs`  | *(via vcpkg)*     | skip HiGHS installation                |
+| `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                |
+| `--without-coinor` | *(via vcpkg)*     | skip COIN-OR installation              |
+| `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation      |
+| *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
+
+> On Windows, HiGHS, StOpt and COIN-OR are pulled in unconditionally by
+> vcpkg from the `vcpkg.json` manifest at configure time, so they don't
+> need (and don't have) a "skip" toggle. CPLEX, Gurobi and SCIP are
+> instead installed by `INSTALL.ps1` itself outside of vcpkg, hence the
+> per-solver opt-out flags above.
+>
+> `-updatevcpkg` rewrites the `"builtin-baseline"` field in `vcpkg.json`
+> to the current `git rev-parse HEAD` of `C:\vcpkg`. Use it when your
+> local vcpkg checkout has moved past the baseline pinned in the manifest
+> (e.g. after a `git pull` in `C:\vcpkg`) and you want SMS++'s manifest to
+> resolve packages against the new revisions.
+
+Example:
 
 ```sh
-# Linux
-# using curl
-curl -s https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | sudo bash -s -- --install-root=<your-custom-path> --without-<some-dependency>
-# using  wget
-wget -qO- https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | sudo bash -s -- --install-root=<your-custom-path> --without-<some-dependency>
-
-# macOS
-# using curl
-curl -s https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -s -- --install-root=<your-custom-path> --without-<some-dependency>
-# using  wget
-wget -qO- https://gitlab.com/smspp/smspp-project/-/raw/develop/INSTALL.sh | bash -s -- --install-root=<your-custom-path> --without-<some-dependency>
+sudo ./INSTALL.sh --install-root=<path> --without-cplex --without-gurobi
 ```
-
-according to the following options table:
-
-| Unix               | Windows          | Description               |
-|--------------------|------------------|---------------------------|
-| `--without-cplex`  | `-withoutCplex`  | skip CPLEX installation   |
-| `--without-gurobi` | `-withoutGurobi` | skip Gurobi installation  |
-| `--without-scip`   | `-withoutScip`   | skip SCIP installation    |
-| `--without-highs`  |      None        | skip HiGHS installation   |
-| `--without-stopt`  |      None        | skip StOpt installation   |
-| `--without-coinor` |      None        | skip COIN-OR installation |
-| `--without-smspp`  | `-withoutSMSpp`  | skip SMS++ installation   |
-
-Otherwise, if you are already inside the cloned repository, you can run the
-script via:
 
 ```powershell
-# Windows (from a PowerShell as administrator)
-.\INSTALL.ps1
+.\INSTALL.ps1 -installRoot <path> -withoutCplex -withoutGurobi
 ```
 
-or:
+### Inside an existing clone
+
+```powershell
+# Windows (PowerShell as administrator)
+.\INSTALL.ps1
+```
 
 ```sh
 # Linux
@@ -83,965 +93,834 @@ sudo ./INSTALL.sh
 ./INSTALL.sh
 ```
 
-using the same flag options according to the OS, if needed.
-
-If you need more detailed instructions about how to install the project's requirements, please refer to the following guide that contains detailed instructions to help you install the required tools and libraries needed to build SMS++.
-
-[[_TOC_]]
+If you need more detail on what those scripts do ? or you want to install
+SMS++ manually, hand-picking the requirements ? keep reading.
 
 ## Required tools
 
-Building SMS++ requires the following tools:
+Building SMS++ requires:
 
-- A C++17-compliant C++ compiler. At the moment, SMS++ works with either [GCC] or [Clang];
-- [CMake], suggested for SMS++ but required for building some requirements;
+- A C++17-compliant C++ compiler ([GCC] or [Clang]);
+- [CMake] (suggested for SMS++, required by several requirements);
 - [Git] and `make`.
 
-In most cases, tools and requirements can be installed using a common package
-managers like [`apt`](https://wiki.debian.org/Apt) for Debian-based
-distributions, [`vcpkg`](https://vcpkg.io/en/) for Windows, or
-[`homebrew`](https://brew.sh/) for macOS.
+Tools and requirements can be installed via common package managers:
+[`apt`](https://wiki.debian.org/Apt) on Debian-based distributions,
+[`vcpkg`](https://vcpkg.io/en/) on Windows,
+[`homebrew`](https://brew.sh/) on macOS.
 
 ### macOS
 
-Building stuff on *macOS* requires Apple's Command Line Tools. You can obtain
-them by either installing [XCode] and launching it once or by running in
-the terminal:
+Building on *macOS* requires Apple's Command Line Tools. Install them via
+[XCode] (launch it once after install) or via terminal:
 
 ```sh
 xcode-select --install
 ```
 
-CLT includes the [Clang] C/C++ compiler, [Git], and `make`.
+CLT ships [Clang], [Git], and `make`.
 
-We suggest using `homebrew` for the other tools and requirements. Install it with:
+We suggest `homebrew` for everything else:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install bash cmake git
 ```
 
-Use it to install CMake:
+> `INSTALL.sh` installs `bash` and `git` from homebrew even though they
+> ship with the OS / CLT ? newer versions are more predictable for the
+> rest of the script (e.g. `bash` 4+ syntax, `git` with the latest
+> protocol defaults).
+
+> **Apple Silicon vs Intel:** SMS++ supports both. The CPLEX installer is
+> different per arch (`x86-64_osx` vs `arm64_osx`); homebrew, NetCDF, Boost,
+> Eigen handle the arch transparently. `INSTALL.sh` autodetects via
+> `uname -m`.
+
+### Debian / Ubuntu
+
+Refresh the apt index first, then install the tools:
 
 ```sh
-brew install cmake
+sudo apt-get update
+sudo apt install build-essential clang cmake cmake-curses-gui git curl
 ```
 
-### Debian/Ubuntu
-
-The required tools can be installed using `apt`:
-
-```sh
-sudo apt install build-essential cmake git
-```
-
-`build-essential` includes [GCC] and `make`. If you prefer [Clang], run:
+`build-essential` includes [GCC] and `make`; `cmake-curses-gui` is needed
+to run `ccmake` interactively. If you prefer [Clang]:
 
 ```sh
-sudo apt install clang
 sudo update-alternatives --set cc /usr/bin/clang
 sudo update-alternatives --set c++ /usr/bin/clang++
 ```
 
 ### Other UNIX/Linux systems
 
-We do not actively support other UNIX and Linux systems, but you can
-probably adapt the following instructions to your OS with little effort.
+We don't actively support other distros, but you can usually adapt the
+Debian/Ubuntu instructions with little effort.
 
 ### Windows
 
-There are two different ways to build SMS++ under Windows.
+Two options:
 
-The first way is using the [WSL](https://learn.microsoft.com/en-us/windows/wsl/install),
-so in this case please follow the *Debian/Ubuntu* part of this guide.
+1. **WSL** ? install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+   then follow the *Debian/Ubuntu* part of this guide.
 
-The second one is a native way, does not use any virtualization, and
-needs:
-
-- the [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain,
-  please check on/off the last version of the MS build tools for the
-  command line and install it, notice that you will need admin rights.
-
-- the [vcpkg](https://vcpkg.io/en/getting-started.html) package manager for Windows, better if installed under `C:\`.
-
-The subsequent commands have to be executed in the directory where the vcpkg
-has been installed to install some libs already present in the UNIX-based
-systems:
-
-```sh
-vcpkg install pthreads getopt --triplet x64-windows
-```
-
-MSVC includes both [GCC] and [Clang] C/C++ compilers, and also a porting
-of the UNIX `make` tool.
-MSVC also includes [CMake], to install it check to on `C++ CMake for
-Windows` under the `Desktop Development with C++` tools list.
-Otherwise, manually install following the instructions [here](https://cmake.org/download/).
-
-To install [Git] follow the instructions [here](https://git-scm.com/download/win).
+2. **Native MSVC + vcpkg + Chocolatey** ? the path used by `INSTALL.ps1`:
+    - install the
+      [MSVC](https://visualstudio.microsoft.com/downloads/) toolchain with
+      the *Desktop Development with C++* workload (must include
+      `Microsoft.VisualStudio.Component.VC.Tools.x86.x64`);
+    - install [Chocolatey](https://chocolatey.org/install) and then:
+      ```powershell
+      choco install git wget cmake -y
+      ```
+      (`INSTALL.ps1` does this automatically; check `ADD_CMAKE_TO_PATH=System`);
+    - clone [vcpkg](https://vcpkg.io/en/getting-started.html) under `C:\vcpkg`
+      and bootstrap it:
+      ```powershell
+      git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+      C:\vcpkg\bootstrap-vcpkg.bat
+      ```
+    - SMS++ uses vcpkg in **manifest mode**, so individual packages are not
+      pulled by hand ? they are listed in `vcpkg.json` and pulled at
+      configure time. Set:
+      ```powershell
+      $env:VCPKG_FEATURE_FLAGS = 'manifests,registries'
+      $env:VCPKG_ROOT          = 'C:\vcpkg'
+      ```
 
 ## Getting started
 
-Before installing the required libraries you should assess which SMS++
-modules you need: different modules have different requirements, and
-by excluding some modules you might avoid installing unnecessary software.
+Before installing the dependencies, decide which SMS++ modules you actually
+need: different modules have different requirements, so excluding modules
+you don't need can save a lot of setup time.
 
-Depending on how many modules you need, you can proceed in two ways:
+You can proceed in two ways:
 
-- Use the [SMS++ project] (aka *umbrella*) and comment out the modules you
-  don't need from the `CMakeLists.txt` file.
-  This is the best solution if you want to install everything except maybe a
-  few modules.
-- Fetch, build, and install the modules individually, starting from the
-  [SMS++ core library].
-  This is the best approach if you need only the library and a few other modules.
-
-Once you decide which modules to install and how, you will need to install the
-required software.
+- Use the [SMS++ project] *umbrella* and comment out the modules you don't
+  need from its top-level `CMakeLists.txt`. Best if you want most modules.
+- Fetch, build and install modules individually starting from the
+  [SMS++ core library]. Best if you only need a few modules.
 
 ## Requirements
 
-> **Note:** requirements are also specified in each module's `README` file.
-> Moreover, the `CMakeLists.txt` file of the umbrella sums them up briefly.
+> **Note:** requirements are also listed in each module's `README`.
+> The umbrella `CMakeLists.txt` sums them up briefly.
 
-The [SMS++ core library] requires the following libraries
-([here](About-SMS++-requirements) is why they are needed):
+The [SMS++ core library] requires:
 
 - [Boost] (headers only, minimum version 1.72)
 - [NetCDF-C++]
 - [Eigen]
+- OpenMP (optional, but used by many submodules)
 
-So, you will need at least those. The other submodules add the following
-(nested) requirements:
+Submodules add the following (nested) requirements:
 
 - [BundleSolver]
-    - [NDOSolver/FiOracle]: it's included as a subproject of BundleSolver,
-      so it will be compiled with the umbrella by default.
-      If you are installing BundleSolver individually, you will need to
-      manually install this first.
-      This library requires these libraries:
-        - [CoinUtils], required by Clp and Osi;
-        - [Clp] and [Osi], optional for NDOSolver/FiOracle but needed by BundleSolver;
-        - [CPLEX] and/or [GUROBI], optional requirements for Osi, but needed by BundleSolver.
+    - [NDOSolver/FiOracle] ? included as a sub-project of BundleSolver,
+      built with the umbrella by default. If installing BundleSolver
+      individually, install this first. Itself requires:
+        - [CoinUtils] (required by Clp and Osi);
+        - [Clp], [Osi] (optional for NDOSolver/FiOracle, needed by BundleSolver);
+        - [CPLEX] and/or [GUROBI] (optional Osi backends, used by BundleSolver).
 
 - [MCFBlock]
-    - [MCFClass]: it's included as a subproject of MCFBlock, so it will be
-      compiled with the umbrella by default.
-      If you are installing MCFBlock individually, you will need to manually install this first.
-      Optionally, MCFClass requires [CPLEX].
+    - [MCFClass] ? sub-project of MCFBlock, built with the umbrella by
+      default. Optionally requires [CPLEX].
 
-- [MILPSolver]
-    - [CPLEX] (optional, minimum version 12.8.0)
-    - [GUROBI] (optional minimum version 10.0.0)
-    - [SCIP] (optional, minimum version 7.0.0)
-    - [HiGHS] (optional, minimum version 1.5.3)
-
-  Both requirements are optional, but you will need at least one of them to obtain a useful solver.
+- [MILPSolver] ? needs at least one of:
+    - [CPLEX] (minimum 12.8.0; INSTALL scripts pin **22.1.1**)
+    - [GUROBI] (minimum 10.0.0; INSTALL.sh pins **13.0.1**, INSTALL.ps1 pins **12.0.1**)
+    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.1**, INSTALL.ps1 pins **9.0.0**)
+      together with [PaPILO](https://github.com/scipopt/papilo) and TBB
+    - [HiGHS] (minimum 1.5.3; INSTALL scripts build the latest `develop`
+      commit with `FAST_BUILD=ON`).
 
 - [SDDPBlock]
-    - [StOpt]
-        - [Boost.system](https://www.boost.org/doc/libs/release/libs/system/),
-          [Boost.timer](https://www.boost.org/doc/libs/release/libs/timer/) and
-          [Boost.random](https://www.boost.org/doc/libs/release/libs/random/)
-        - [Eigen]
+    - [StOpt] which in turn requires
+      [Boost.system], [Boost.timer], [Boost.random], [Boost.mpi] and [Eigen]
+    - the [MPI] runtime corresponding to Boost.mpi (Open MPI on Linux/macOS,
+      Microsoft MPI 10.1.x on Windows).
 
-Below you will find the steps for each requirement.
+> **Note on MPI:** several SMS++ binaries (e.g. `InvestmentBlock_test`,
+> `investmentblock_solver`, `sddp_solver`) transitively link
+> `libboost_mpi`/`libmpi` through SDDPBlock. On systems where Open MPI / UCX
+> are installed but no transport is actually usable (no IB, missing UCX
+> vfs.sock, ...) `MPI_Init` may hang spinning on a futex/X11 socket.
+> SMS++ ships a tiny static initialiser in `tests/common_utils.cpp` and
+> `tools/common_utils.cpp` that pre-seeds `UCX_TLS=tcp,self`,
+> `OMPI_MCA_btl=tcp,self`, `OMPI_MCA_pml=ob1` via `setenv(..., 0)` (no
+> overwrite), so the binaries start cleanly out-of-the-box and HPC users
+> who already export their own values keep full control.
+
+The dedicated sections below cover each requirement.
 
 ### Boost
 
-On *macOS*, homebrew's repository includes an updated and working version:
+*macOS*:
 
 ```sh
 brew install boost
 ```
 
-On *Debian/Ubuntu*, if the repository has a supported version (at least 1.72)
-you can install it with:
+*Debian/Ubuntu*:
 
 ```sh
-# For the core library:
+# core library only:
 sudo apt install libboost-dev
 
-# For StOpt (SDDPBlock) also do:
+# for StOpt (SDDPBlock) also:
 sudo apt install libboost-timer-dev libboost-random-dev libboost-mpi-dev
 ```
 
-On *Windows*, you can install it with:
+*Windows* (manifest mode reads `vcpkg.json`; for manual install):
 
 ```sh
-# For the core library:
 vcpkg install boost --triplet x64-windows
-
-# For StOpt (SDDPBlock) also do:
+# for StOpt:
 vcpkg install boost-mpi --triplet x64-windows
 ```
 
-> **Note:** In case of failure of the second command, execute
-> `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the output error
-> message.
-
-Otherwise, you will need to build it from the source.
-Download the source from [here](https://www.boost.org/users/download/)
-and extract it, then navigate the extracted directory and run:
-
-```sh
-# If you only need SMS++ core library:
-./bootstrap.sh --with-libraries=headers
-sudo ./b2 install
-
-# If you also need Boost.system, Boost.timer, Boost.random, and Boost.mpi for SDDPBlock:
-./bootstrap.sh --with-libraries=headers,system,timer,random,mpi
-sudo ./b2 install
-```
-
-You can find more details on how to obtain and build Boost
-[here](https://www.boost.org/more/getting_started/unix-variants.html).
+> **Note:** if the second `vcpkg` command fails, run
+> `vcpkg\downloads\msmpisetup-<x.y.z>.exe` as suggested by the error
+> message (or let `INSTALL.ps1` handle MS-MPI version pinning, see
+> [MS-MPI](#ms-mpi-windows-only)).
 
 ### NetCDF-C++
 
-NetCDF-C++ is a wrapper library for NetCDF-C, so you will need both.
+NetCDF-C++ wraps NetCDF-C, so both are needed.
 
-On *macOS*, homebrew's repository includes a single, updated package that
-includes both NetCDF-C/C++:
+*macOS*:
 
 ```sh
 brew install hdf5 netcdf netcdf-cxx
 ```
 
-On *Windows* you can install them with:
-
-```sh
-vcpkg install netcdf-cxx4 --triplet x64-windows
-```
-
-On *Debian/Ubuntu* you can install them with:
+*Debian/Ubuntu*:
 
 ```sh
 sudo apt install libnetcdf-c++4-dev
 ```
 
-In some Debian and Ubuntu versions, we found that the packages provided in the repositories were missing the configuration file needed by CMake to find the library while building SMS++.
-If CMake can't find NetCDF-C/C++ while configuring SMS++, try following these instructions to build them manually.
+*Windows*:
 
-1. First install NetCDF's requirements:
-
-   ```sh
-   # On Debian/Ubuntu
-   sudo apt install libhdf5-dev libcurl4-openssl-dev
-   
-   # On macOS
-   brew install hdf5
-   ```
-
-2. Download the latest NetCDF-C release from
-   [here](https://github.com/Unidata/netcdf-c/releases) and extract it.
-
-3. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   mkdir build
-   cd build
-   cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_UTILITIES=OFF -DENABLE_TESTS=OFF ..
-   cmake --build .
-   cmake --install .
-   ```
-
-4. Download the latest NetCDF-C++ release from
-   [here](https://github.com/Unidata/netcdf-cxx4/releases) and extract it.
-
-5. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   export CPATH="/usr/include/hdf5/serial/"
-   mkdir build
-   cd build
-   cmake -DCMAKE_BUILD_TYPE=Release -DNCXX_ENABLE_TESTS=OFF ..
-   cmake --build .
-   cmake --install .
-   ```
-
-You can find more details on how to obtain and build NetCDF-C/C++
-[here](https://www.unidata.ucar.edu/software/netcdf/docs/).
+```sh
+vcpkg install netcdf-cxx4 --triplet x64-windows
+```
 
 ### Eigen
 
-On *macOS*, homebrew's repository includes an updated and working version:
-
 ```sh
+# macOS
 brew install eigen
-```
 
-On *Debian/Ubuntu*, the repository should contain an updated and working version:
-
-```sh
+# Debian/Ubuntu
 sudo apt install libeigen3-dev
-```
 
-On *Windows*, Microsoft's vcpkg repository should contain an updated and
-working version:
-
-```sh
+# Windows
 vcpkg install eigen3 --triplet x64-windows
 ```
 
-Otherwise, you will need to install it from the source.
+### OpenMP
 
-1. Download the latest Eigen release from
-   [here](https://gitlab.com/libeigen/eigen/-/releases) and extract it.
+OpenMP is used by several solvers (SCIP via TBB+OpenMP, BundleSolver
+internals, ...). Install it on Linux/macOS:
 
-2. In the extracted directory, configure and install the library with CMake:
+```sh
+# Debian/Ubuntu
+sudo apt install libomp-dev
 
-   ```sh
-   mkdir build
-   cd build
-   cmake ..
-   cmake --build .
-   cmake --install .
-   ```
+# macOS
+brew install libomp
+```
 
-You can find more details on how to obtain and install Eigen
-[here](https://eigen.tuxfamily.org/).
+On Windows the MSVC toolchain provides OpenMP natively.
 
 ### CPLEX
 
-Install CPLEX using the installer provided by IBM for your OS.
-It's recommended to install it in the default directory, e.g.,
-`/Applications/CPLEX_Studio<ver>` for macOS,
-`/opt/ibm/ILOG/CPLEX_Studio<ver>` on Linux, or
-`C:\Program Files\IBM\ILOG\CPLEX_Studio<ver>` for Windows.
+Install CPLEX using IBM's installer. Recommended default paths:
+- macOS: `/Applications/CPLEX_Studio<ver>` (the script moves it under
+  `${INSTALL_ROOT}/CPLEX_Studio`);
+- Linux: `/opt/ibm/ILOG/CPLEX_Studio<ver>`;
+- Windows: `C:\IBM\ILOG\CPLEX_Studio<ver>` (space-free path **strongly
+  recommended** to avoid linking problems in the COIN-OR Osi
+  installation phase).
 
-For Windows, it's highly recommended to choose a space-free path,
-i.e., `C:\IBM\ILOG\CPLEX_Studio<ver>`, to avoid resource path
-linking problems in the Coin-OR Osi installation phase.
-
-> **Note:** Under Windows, the CPLEX main lib is called `cplex<ver>.lib`, but
-> the Makefiles assumes that is just called `cplex.lib`, so to build SMS++
-> using them, it's necessary to define the following symlink using a cmd with
-> admin rights from the CPLEX installation lib folder:
+> **Windows note:** the IBM installer defaults to
+> `C:\Program Files\IBM\...`. `INSTALL.ps1` moves the install under
+> `C:\IBM\ILOG\CPLEX_Studio` (space-free) and then walks every system
+> environment variable rewriting any reference to the old path via
+> `Update-EnvironmentVariables`. When installing manually, do the same
+> rename + update `PATH` so that the COIN-OR Osi build and SMS++ at
+> runtime can locate `cplex<ver>.dll`.
+>
+> **macOS note:** the CPLEX `.app` shipped inside the official zip is not
+> notarized for Gatekeeper, so on Apple-silicon machines it gets a
+> `com.apple.quarantine` extended attribute on download. Strip it before
+> launching the installer:
 > ```sh
-> cd C:\Program Files\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda (or C:\IBM\ILOG\CPLEX_Studio1210\cplex\lib\x64_windows_msvc14\stat_mda)
-> mklink cplex.lib cplex<ver>.lib
+> sudo xattr -r -d com.apple.quarantine "/path/to/cplex_studio<ver>-osx.app"
 > ```
 >
-> Under Linux, CPLEX might not be found at runtime, in that case, run:
+> **Linux note:** if CPLEX is not found at runtime, register its lib
+> directory:
 > ```sh
-> sh -c "echo '/opt/ibm/ILOG/CPLEX_Studio/cplex/lib/x86-64_linux' > /etc/ld.so.conf.d/cplex.conf"
+> sudo sh -c "echo '/opt/ibm/ILOG/CPLEX_Studio/cplex/lib/x86-64_linux/static_pic' > /etc/ld.so.conf.d/cplex.conf"
 > sudo ldconfig
 > ```
+> `INSTALL.sh` writes this file automatically when run with sudo.
 
 ### GUROBI
 
-Install GUROBI using the installer you can find [here](https://www.gurobi.com/downloads/gurobi-software/).
-It's recommended that you install it in the default directory, e.g.,
-`/Library/gurobi<ver>` for macOS, `/opt/gurobi<ver>` for Linux, or
-`C:\gurobi<ver>` for Windows.
+Install GUROBI from <https://www.gurobi.com/downloads/gurobi-software/>.
+Recommended default paths:
+- macOS: `/Library/gurobi<ver>` (renamed to `${INSTALL_ROOT}/gurobi` by
+  the script);
+- Linux: `/opt/gurobi<ver>` (renamed to `/opt/gurobi`);
+- Windows: `C:\gurobi<ver>` (renamed to `C:\gurobi`).
 
-> **Note:** Under Linux, GUROBI might not be found at runtime, in that case,
-> run:
+> **Linux note:** if GUROBI is not found at runtime:
 > ```sh
-> sudo sh -c "echo '/opt/gurobi<ver>/linux64/lib' > /etc/ld.so.conf.d/gurobi.conf"
+> sudo sh -c "echo '/opt/gurobi/linux64/lib' > /etc/ld.so.conf.d/gurobi.conf"
 > sudo ldconfig
 > ```
-> Under macOS, if you install GUROBI elsewhere concerning the default location, i.e., `/Library/gurobi<ver>`, you will need to resign the library:
+> `INSTALL.sh` writes this file automatically when run with sudo.
+>
+> **Windows note:** as for CPLEX, `INSTALL.ps1` renames the installed
+> folder to a version-less path (`C:\gurobi`) and patches every system
+> environment variable that referenced the old version-suffixed one
+> (`Update-EnvironmentVariables`). When installing manually, do the same.
+>
+> **macOS note:** if you install GUROBI somewhere other than `/Library/gurobi<ver>`,
+> the dylib's install name and signature must be patched:
 > ```sh
-> GUROBI_HOME=<gurobi-dir> # env var
-> GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
-> GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
-> install_name_tool -id $GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
-> codesign -s - -f "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
+> GUROBI_HOME=<gurobi-dir>
+> GUROBI_LIB_DIR=$(ls -bd1 $GUROBI_HOME/lib | tail -n1)
+> GUROBI_VERSION=$(ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' \
+>                  | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+> install_name_tool -id "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib" \
+>                       "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
+> codesign -s - -f "$GUROBI_LIB_DIR/libgurobi$GUROBI_VERSION.dylib"
 > ```
 
-### SCIP
+### SCIP (and PaPILO)
 
-It's recommended to install the SCIP Optimization Suite using the installers
-you can find [here](https://www.scipopt.org/index.php#download).
-It's recommended to install it in the default directory, e.g.,
-`/Library/scip` for macOS, `/opt/scip` for Linux, or
-`C:\Program Files\SCIPOptSuite <ver>` for Windows.
+Install the SCIP Optimization Suite from <https://www.scipopt.org/index.php#download>.
+Recommended default paths:
+- macOS: `/Library/scip`;
+- Linux: `/opt/scip`;
+- Windows: `C:\Program Files\SCIPOptSuite <ver>` (renamed to
+  `C:\Program Files\SCIPOptSuite` by `INSTALL.ps1`).
 
-Before installing the suite, you will need to install the requirements:
+SCIP requires the TBB threading runtime and (used internally for
+presolving) [PaPILO](https://github.com/scipopt/papilo):
 
 ```sh
-# On Debian/Ubuntu
+# Debian/Ubuntu
 sudo apt install gfortran libtbb-dev
 
-# On macOS
+# macOS
 brew install gcc tbb
 ```
 
-Once you have downloaded the installer for your OS, launch it:
+Then either launch the official installer:
 
 ```sh
 chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 ./SCIPOptSuite-<ver>-<OS>.sh --prefix=/opt/scip --exclude-subdir --skip-license
 ```
 
-> **Note:** Under Linux, SCIP might not be found at runtime, in that case, run:
+or build SCIP from source with PaPILO (this is what `INSTALL.sh` does):
+
+```sh
+# build PaPILO first
+git clone https://github.com/scipopt/papilo.git
+cmake -S papilo -B papilo/build -DCMAKE_INSTALL_PREFIX=/opt/scip/papilo
+cmake --build papilo/build -j$(nproc)
+sudo cmake --install papilo/build
+
+# then SCIP with TBB + OpenMP enabled, pointing at PaPILO
+cmake -S scip-<ver> -B scip-<ver>/build \
+      -DCMAKE_INSTALL_PREFIX=/opt/scip \
+      -DAUTOBUILD=ON -DZIMPL=OFF \
+      -DPAPILO_DIR=/opt/scip/papilo \
+      -DTBB=ON -DOPENMP=ON -Wno-dev
+cmake --build scip-<ver>/build -j$(nproc)
+sudo cmake --install scip-<ver>/build
+```
+
+> **Linux note:** if SCIP is not found at runtime:
 > ```sh
 > sudo sh -c "echo '/opt/scip/lib' > /etc/ld.so.conf.d/scip.conf"
 > sudo ldconfig
 > ```
+> `INSTALL.sh` writes this file automatically when run with sudo.
+>
+> **Windows note:** `INSTALL.ps1` renames `C:\Program Files\SCIPOptSuite <ver>`
+> to `C:\Program Files\SCIPOptSuite` (no version suffix) and rewrites any
+> environment variable that referred to the old path.
 
 ### HiGHS
 
-To install HiGHS you will need to build sources.
-It's recommended to install it in the default directory, e.g.,
-`/Library/HiGHS` for macOS, `/opt/HiGHS` for Linux, or
-`C:\HiGHS` for Windows.
-
-So, after placing in one of these folders, download the sources:
+Build from source. Recommended default paths:
+- macOS: `/Library/HiGHS`;
+- Linux: `/opt/HiGHS`;
+- Windows: `C:\HiGHS`.
 
 ```sh
 git clone https://github.com/ERGO-Code/HiGHS.git
-```
-
-then configure them:
-
-```sh
 cd HiGHS
-mkdir build
-cd build
-# On Debian/Ubuntu
-cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS ..
-# On Windows
-cmake -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS ..
+
+# Linux / macOS
+cmake -S . -B build -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=/opt/HiGHS
+cmake --build build -j$(nproc)
+sudo cmake --install build
+
+# Windows
+cmake -S . -B build -DFAST_BUILD=ON -DCMAKE_INSTALL_PREFIX=C:/HiGHS
+cmake --build build --config Release
+cmake --install build
 ```
 
-finally, build:
-
-```sh
-# On Debian/Ubuntu
-cmake --build .
-# On Windows
-cmake --build . --config Release
-```
-
-and, optionally, install:
-
-```sh
-cmake --install .
-```
-
-> **Note:** Under Linux, HiGHS might not be found at runtime, in that case, run:
+> **Linux note:** if HiGHS is not found at runtime:
 > ```sh
 > sudo sh -c "echo '/opt/HiGHS/lib' > /etc/ld.so.conf.d/highs.conf"
 > sudo ldconfig
 > ```
+> `INSTALL.sh` writes this file automatically when run with sudo.
 
 ### COIN-OR CoinUtils
 
-On *macOS*, homebrew's repository includes an updated version of CoinUtils.
-
-If you are fine with that, you can do:
+`INSTALL.sh` builds CoinUtils from source via `coinbrew` (the bzip2
+prerequisite goes through the system package manager):
 
 ```sh
-brew install coinutils
+# 1) prerequisite
+sudo apt install libbz2-dev                 # Debian/Ubuntu
+vcpkg install bzip2 --triplet x64-windows   # Windows
+# macOS provides bzip2 via the CLT
+
+# 2) coinbrew
+curl -O https://raw.githubusercontent.com/coin-or/coinbrew/master/coinbrew
+chmod u+x coinbrew
+./coinbrew build CoinUtils --latest-release \
+    --skip-dependencies --prefix=/opt/coin-or --tests=none
 ```
 
-On *Debian/Ubuntu*, so you can do:
+### COIN-OR Osi / Clp (with CPLEX and Gurobi)
+
+The pre-compiled Osi packages do **not** ship CPLEX support, which is
+required by BundleSolver; Clp packages depend on Osi, so they cannot be
+used either. You must build Osi (and consequently Clp) against your CPLEX
+and/or GUROBI install. Two options:
+
+- `coinbrew` (recommended);
+- manual build.
+
+#### coinbrew (Linux/macOS)
 
 ```sh
-sudo apt install coinor-libcoinutils-dev
+# point at your CPLEX install
+CPLEX_HOME=<cplex-studio-dir>/cplex
+CPLEX_LIB_DIR=$(ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1)
+
+# point at your GUROBI install
+GUROBI_HOME=<gurobi-dir>
+GUROBI_LIB_DIR=$(ls -bd1 $GUROBI_HOME/lib | tail -n1)
+GUROBI_INCLUDE_DIR=$(ls -bd1 $GUROBI_HOME/*/include | tail -n1)
+
+# Linux
+GUROBI_VERSION=$(ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.so$' \
+                 | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
+./coinbrew build Osi --latest-release --skip-dependencies \
+    --prefix=/opt/coin-or --tests=none \
+    --with-cplex \
+    --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
+    --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
+    --with-gurobi \
+    --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
+    --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+
+# macOS (add --disable-cplex-libcheck / --disable-gurobi-libcheck)
+GUROBI_VERSION=$(ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' \
+                 | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
+./coinbrew build Osi --latest-release --skip-dependencies \
+    --prefix=/opt/coin-or --tests=none \
+    --with-cplex \
+    --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" --disable-cplex-libcheck \
+    --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
+    --with-gurobi \
+    --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" --disable-gurobi-libcheck \
+    --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
+
+# then Clp
+./coinbrew build Clp --latest-release --skip-dependencies \
+    --prefix=/opt/coin-or --tests=none
 ```
 
-On *Windows*, in the `vcpkg` installation folder, you can do:
+> **Note (macOS):** the `configure` script may not be able to validate the
+> CPLEX library through the `CPXgetstat()` symbol. If the `--with-cplex-lib`
+> / `--with-gurobi-lib` flags are correct, suppress the check with
+> `--disable-cplex-libcheck` / `--disable-gurobi-libcheck`.
 
-```sh
-vcpkg install coinutils pybind11 --triplet x64-windows
-```
+#### vcpkg (Windows)
 
-Otherwise, you have two choices for installing it from the source:
+`INSTALL.ps1` enables the CPLEX/Gurobi interfaces by generating an
+**overlay port** for `coin-or-osi`, patching its `portfile.cmake` to
+swap `--without-cplex`/`--without-gurobi` with the matching
+`--with-cplex`/`--with-gurobi` blocks (pointing at
+`C:\IBM\ILOG\CPLEX_Studio` and `C:\gurobi`), then runs `vcpkg install`
+through the overlay:
 
-- Use [coinbrew], COIN-OR's own installation helper
-- Fetch and build the libraries manually
-
-The complexity is more or less the same.
-
-#### Coinbrew
-
-`coinbrew` in a helper script that will fetch, build, and install
-COIN-OR packages:
-
-1. On *Debian/Ubuntu*, install the requirements with `apt`:
-
-   ```sh
-   sudo apt install libbz2-dev
-   ```
-
-   On *Windows*, install the requirements with `vcpkg`:
-
-   ```sh
-   vcpkg install bzip2 --triplet x64-windows
-   ```
-
-   macOS already has those requirements installed.
-
-2. Get the `coinbrew` script with:
-
-   ```sh
-   curl -O https://raw.githubusercontent.com/coin-or/coinbrew/master/coinbrew
-   chmod u+x coinbrew
-   ```
-
-3. Run `coinbrew` with the following parameters:
-
-   ```sh
-   ./coinbrew build CoinUtils --latest-release \
-       --skip-dependencies \
-       --prefix=/opt/coin-or \
-       --tests=none
-   ```
-
-See the [coinbrew] page for further details.
-
-#### Manual install
-
-In case you need to build the libraries manually, follow these instructions.
-
-1. On *Debian/Ubuntu*, install the requirements with `apt`:
-
-   ```sh
-   sudo apt install libbz2-dev
-   ```
-
-   On *Windows*, install the requirements with `vcpkg`:
-
-   ```sh
-   vcpkg install bzip2 --triplet x64-windows
-   ```
-
-   macOS already has those requirements installed.
-
-2. Download the latest CoinUtils release from
-   [here](https://github.com/coin-or/CoinUtils/releases) and extract it.
-
-3. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   ./configure --prefix=/opt/coin-or
-   cmake --build .
-   cmake --install .
-   ```
-
-### COIN-OR Osi/Clp
-
-The pre-compiled packages of these libraries have the following downside:
-Osi packages do not come with CPLEX support, which is required by BundleSolver;
-and since Clp packages depend on Osi ones, they cannot be used, either.
-
-For installing Osi and Clp with CPLEX support you have two choices:
-
-- Use [coinbrew], COIN-OR's own installation helper
-- Fetch and build the libraries manually
-
-The complexity is more or less the same.
-
-#### Coinbrew
-
-See above how to get `coinbrew` and install CoinUtils.
-Then follow these steps.
-
-1. Fetch and install Osi:
-
-   ```sh
-   # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>/cplex # env var
-   CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
-
-   # Set here your main GUROBI directory
-   GUROBI_HOME=<gurobi-dir> # env var
-   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
-   GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
-
-   # On Debian/Ubuntu
-   GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1`
-   ./coinbrew build Osi --latest-release \
-       --skip-dependencies \
-       --prefix=/opt/coin-or \
-       --tests=none \
-       --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
-       --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-       --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
-       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-
-   # On macOS
-   GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
-   ./coinbrew build Osi --latest-release \
-       --skip-dependencies \
-       --prefix=/opt/coin-or \
-       --tests=none \
-       --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
-       --disable-cplex-libcheck \
-       --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-       --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
-       --disable-gurobi-libcheck \
-       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-   ```
-
-   > **Note:** On macOS, the configuration script may not be able to properly check the CPLEX library via the `CPXgetstat()` symbol.
-   > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
-   > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
-
-2. Fetch and install Clp:
-
-   ```sh
-   ./coinbrew build Clp --latest-release \
-       --skip-dependencies \
-       --prefix=/opt/coin-or \
-       --tests=none
-   ```
-
-See the [coinbrew] page for further details.
-
-#### Manual install
-
-On *Windows*, to be able to install the package `coin-or-osi` with the
-interfaces to [CPLEX] and/or [GUROBI], we will need to modify its vcpkg
-configuration file, so go to `vcpkg\ports\coin-or-osi\portfile.cmake` and
-substitute:
-
-```sh
---without-cplex
---without-gurobi
-```
-
-with something like this:
-
-```sh
---with-cplex
---with-cplex-lib=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
---with-cplex-incdir=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
---with-cplex-cflags=-IC:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/include\/ilcplex
---with-cplex-lflags=C:\/IBM\/ILOG\/CPLEX_Studio<ver>\/cplex\/lib\/x64_windows_msvc<ver>\/stat_mda\/cplex<ver>.lib
-```
-
-and this:
-
-```sh
---with-gurobi
---with-gurobi-lib=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
---with-gurobi-incdir=C:\/gurobi<ver>\/win64\/include
---with-gurobi-cflags=-IC:\/gurobi<ver>\/win64\/include
---with-gurobi-lflags=C:\/gurobi<ver>\/win64\/lib\/gurobi<ver>.lib
-```
-
-respectively, with your paths to the same resources.
-
-> **Note:** It may be needed to not have any white spaces in the paths for this to work properly.
-> Also, notice that the `\/` for Windows path specification is not optional.
-
-Then, from the `vcpkg` installation folder, you can finally install the packages:
-
-```sh
+```powershell
+$env:VCPKG_OVERLAY_PORTS = 'C:\vcpkg\overlays\ports'
 vcpkg install coin-or-osi coin-or-clp glpk pybind11 --triplet x64-windows
 ```
 
-In case you need to build the libraries manually, follow these instructions.
-
-1. Download the latest Osi release from
-   [here](https://github.com/coin-or/Osi/releases) and extract it.
-
-2. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   # Set here your main CPLEX Studio directory
-   CPLEX_HOME=<cplex-studio-dir>/cplex # env var
-   CPLEX_LIB_DIR=`ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1`
-
-   # Set here your main GUROBI directory
-   GUROBI_HOME=<gurobi-dir> # env var
-   GUROBI_LIB_DIR=`ls -bd1 $GUROBI_HOME/lib | tail -n1`
-   GUROBI_INCLUDE_DIR=`ls -bd1 $GUROBI_HOME/*/include | tail -n1`
-
-   # On Debian/Ubuntu
-   GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.so$' | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1`
-   ./configure --prefix=/opt/coin-or \
-       --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
-       --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-       --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
-       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-
-   # On macOS
-   GUROBI_VERSION=`ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1`
-   ./configure --prefix=/opt/coin-or \
-       --with-cplex \
-       --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" \
-       --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-       --disable-cplex-libcheck \
-       --with-gurobi \
-       --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
-       --disable-gurobi-libcheck \
-       --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-
-   cmake --build .
-   cmake --install .
-   ```
-
-   > **Note:** On macOS, the configuration script may not be able to properly check the CPLEX library via the `CPXgetstat()` symbol.
-   > If you think that your `--with-cplex-lib` (or `--with-gurobi-lib`) flag is correct,
-   > you can suppress the check with the `--disable-cplex-libcheck` (or `--disable-gurobi-libcheck`) flag.
-
-3. Download the latest Clp release from
-   [here](https://github.com/coin-or/Clp/releases) and extract it.
-
-4. In the extracted directory, configure and build the library with CMake:
-
-   ```sh
-   ./configure --prefix=/opt/coin-or
-   cmake --build .
-   cmake --install .
-   ```
+The overlay path keeps the upstream `C:\vcpkg\ports\coin-or-osi` clean
+(immune to `git pull`). See the function block around `coin-or-osi` in
+`INSTALL.ps1` for the exact patching logic.
 
 ### StOpt
 
-On the most recent *Debian/Ubuntu* distributions, the Stochastic Control
-library is available with `apt`:
+The Stochastic Control library is built from source by `INSTALL.sh`:
 
 ```sh
-sudo apt install libstopt5 libstopt-dev
+# 1) prerequisites
+# Debian/Ubuntu
+sudo apt install zlib1g-dev libbz2-dev libboost-timer-dev libboost-random-dev libboost-mpi-dev
+# macOS
+brew install zlib boost-mpi
+# Windows
+vcpkg install zlib bzip2 --triplet x64-windows
+
+# 2) build
+git clone https://gitlab.com/stochastic-control/StOpt
+cd StOpt
+cmake -S . -B build -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF \
+      -DCMAKE_INSTALL_PREFIX=/opt/StOpt
+cmake --build build -j$(nproc)
+sudo cmake --install build
 ```
 
-Otherwise, you will need to build and install from the source:
+> **Linux note:** if StOpt is not found at runtime:
+> ```sh
+> sudo sh -c "echo '/opt/StOpt/lib' > /etc/ld.so.conf.d/stopt.conf"
+> sudo ldconfig
+> ```
+> `INSTALL.sh` writes this file automatically when run with sudo.
 
-1. Install Eigen, Boost.system, Boost.timer, and Boost.random (see above).
-
-2. On *Debian/Ubuntu*, install the requirements with `apt`:
-
-   ```sh
-   sudo apt install zlib1g-dev libbz2-dev
-   ```
-
-   On *Windows*, install the requirements with `vcpkg`:
-
-   ```sh
-   vcpkg install zlib bzip2 --triplet x64-windows
-   ```
-
-   On *macOS*, install the requirements with `brew`:
-
-   ```sh
-   brew install zlib
-   ```
-
-3. Download the latest [StOpt] source code:
-
-   ```sh
-   git clone https://gitlab.com/stochastic-control/StOpt
-   ```
-
-4. Then configure and build the library with CMake:
-
-   ```sh
-   cd StOpt
-   mkdir build
-   cd build
-   cmake -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF ..
-   cmake --build .
-   cmake --install . --prefix /opt/stopt
-   ```
-
-On *Windows*, to install the [StOpt] package we will need to install it before its
-vcpkg registry since it is not available on the public Microsoft `vcpkg`
-repository, so download:
+On *Windows*, StOpt is not on the public Microsoft vcpkg repository: add
+the upstream vcpkg registry as an overlay-port:
 
 ```sh
-git clone https://gitlab.com/stochastic-control/vcpkg-registry
+git clone https://gitlab.com/stochastic-control/vcpkg-registry C:\vcpkg-registry
+cd C:\vcpkg
+vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-windows
 ```
 
-and then, back to the `vcpkg` installation folder, and run:
+### MS-MPI (Windows only)
 
-```sh
-vcpkg install stopt --overlay-ports=C:/vcpkg/vcpkg-registry/ports/stopt --triplet x64-windows
+SDDPBlock+StOpt require an MPI runtime. On Windows that's
+[Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=100593).
+`INSTALL.ps1` pins it to **10.1.12498.52** and uninstalls any other
+version automatically (see `Ensure-MsMpiVersion`).
+
+Manually:
+
+```powershell
+# pick up the installer that vcpkg/boost-mpi already downloaded
+$installer = "C:\vcpkg\downloads\msmpisetup-10.1.12498.52.exe"
+Start-Process -FilePath $installer -ArgumentList "-unattend","-force" -Wait
 ```
-
-making attention to substitute the right vcpkg path with yours.
 
 ## SMS++
 
-You can proceed in two ways, depending on how many modules you need:
+Two paths, depending on how many modules you need:
 
-- Use the umbrella to fetch multiple modules at once;
-- Fetch, build and install the modules individually.
-
-If you prefer, you can use the instructions in the `README` files of the
-individual projects.
+- use the **umbrella** to fetch multiple modules at once;
+- fetch, build and install modules **individually**.
 
 ### Using the umbrella
 
-1. Fetch the [SMS++ project] and all its modules at once, with the command:
+1. Clone the umbrella and (optionally) its submodules:
 
    ```sh
-   git clone -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git # see note below
+   # everything in one go
+   git clone -b develop --recurse-submodules https://gitlab.com/smspp/smspp-project.git
    cd smspp-project
-   ```
+   git submodule sync --recursive
+   git submodule update --init --recursive
 
-   Alternatively, you can save some time by fetching only the modules you need:
-
-   ```sh
-   git clone -b develop https://gitlab.com/smspp/smspp-project.git # see note below
+   # or pick the modules you need
+   git clone -b develop https://gitlab.com/smspp/smspp-project.git
    cd smspp-project
-   git submodule update --init SMS++ UCBlock tools # ...
+   git submodule update --init SMS++ UCBlock tools   # etc.
    ```
 
-   > **Note:** It is highly recommended to clone the develop branch directly,
-   > i.e., `-b develop`, if any, without passing from the master one, since the
-   > development of the SMS++ library is rapid, and the master branch quickly
-   > becomes stale.
-
-[//]: # (2. **Optional:** for the latest, unreleased code check out the develop branches:)
-
-[//]: # ()
-[//]: # (   ```sh)
-
-[//]: # (   git submodule foreach --recursive "git checkout develop || git checkout master")
-
-[//]: # (   ```)
-
-2. **Optional:** edit the `CMakeLists.txt` file and comment the lines referring to the
-   modules you don't need.
-
-3. Use CMake to configure and build the project:
+   If the umbrella is already on disk, refresh it with:
 
    ```sh
-   # On Unix
-   mkdir build
+   git pull --recurse-submodules
+   git submodule sync --recursive
+   git submodule update --init --recursive
+   ```
+
+   > **Note:** SMS++ is developed rapidly, the `develop` branch is the
+   > canonical entry point. The `master` branch lags significantly behind.
+   > `git submodule sync --recursive` is recommended after every pull
+   > because submodule URLs may have moved.
+
+2. *Optional:* edit the top-level `CMakeLists.txt` and comment out
+   modules you don't need (e.g. `BUILD_SDDPBlock`, `BUILD_BundleSolver`,
+   ...).
+
+3. *Optional, makefile-based builds:* if you installed the requirements
+   to non-default paths, override them in `extlib/makefile-paths` (this
+   file is `.gitignore`-d). Same for `BundleSolver/NdoFiOracle/extlib/makefile-paths`
+   and `MCFBlock/MCFClass/extlib/makefile-paths`. `INSTALL.sh` generates
+   these automatically when `--install-root` is non-default. Example:
+
+   ```make
+   CPLEX_ROOT     = /opt/ibm/ILOG/CPLEX_Studio
+   GUROBI_ROOT    = /opt/gurobi
+   SCIP_ROOT      = /opt/scip
+   HiGHS_ROOT     = /opt/HiGHS
+   StOpt_ROOT     = /opt/StOpt
+   CoinUtils_ROOT = /opt/coin-or
+   Osi_ROOT       = /opt/coin-or
+   Clp_ROOT       = /opt/coin-or
+   ```
+
+4. Configure with CMake:
+
+   ```sh
+   # Linux / macOS
+   cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$SMSPP_ROOT" -Wno-dev
+
+   # Windows (manifest-mode vcpkg)
+   cmake -S . -B build -G "Visual Studio 17 2022" `
+         -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake `
+         -DCMAKE_INSTALL_PREFIX=C:\smspp-project -Wno-dev
+   ```
+
+   `$SMSPP_ROOT` is the directory you want SMS++ installed to
+   (e.g. `/opt/smspp-project` on Linux, `/Library/smspp-project` or
+   `$HOME/smspp-project` on macOS). `-Wno-dev` silences CMake warnings
+   that are meant for project developers, not users.
+
+   For more options see [Customize-the-configuration](Customize-the-configuration).
+
+5. If you want to enable/disable individual `BUILD_*` flags interactively,
+   run `ccmake` (Linux/macOS) or `cmake-gui` (Windows) on the build dir:
+
+   ```sh
    cd build
-   cmake ..
-
-   # On Windows
-   mkdir build
-   cd build
-   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
+   ccmake ..        # Linux/macOS
+   cmake-gui .      # Windows
    ```
 
-   paying attention to substitute the right vcpkg path with yours.
+   `INSTALL.sh`/`INSTALL.ps1` do this automatically if a TTY is attached
+   and `cmake-gui` is available.
 
-   You can specify some configuration options in the `cmake` command
-   (see [here](Customize-the-configuration)).
-
-   > **Note:** Consider using the CMake flag `-Wno-dev` to suppress warnings that are
-   > intended for the developers of the CMake project and not the users.
-
-4. Build and install the project with:
+6. Build and install:
 
    ```sh
-   cmake --build . --config Release
-   cmake --install . --config Release # optional
+   # Linux / macOS
+   cmake --build build -j$(nproc)
+   sudo cmake --install build         # optional
+
+   # Windows
+   cmake --build build --config Release -j $env:NUMBER_OF_PROCESSORS
+   cmake --install build --config Release
    ```
 
-Alternatively, you can build the project without using CMake.
-See the *Build and install with makefiles* section in the `README` file of
-the project.
+Alternatively you can build with the makefiles bundled with each module.
+See *Build and install with makefiles* in the umbrella `README`.
 
-### Build the individual modules
+### Build modules individually
 
-Repeat the following steps for each module you want to build (as an example, the steps apply to the [SMS++ core library]).
+Repeat the following for each module (example: the [SMS++ core library]):
 
-1. Fetch the module with the command:
+```sh
+git clone -b develop https://gitlab.com/smspp/smspp.git
+cd smspp
+cmake -S . -B build
+cmake --build build -j$(nproc)
+sudo cmake --install build           # required for other modules to find it
+```
 
-   ```sh
-   git clone -b develop https://gitlab.com/smspp/smspp.git # see note below
-   cd smspp
-   ```
+> **Note:** the install step is required so other modules can locate the
+> library through `find_package`. The alternative is CMake's
+> [User Package Registry](Customize-the-configuration).
 
-   > **Note:** It is highly recommended to clone the develop branch directly,
-   > i.e., `-b develop`, if any, without passing from the master one, since the
-   > development of the SMS++ library is rapid, and the master branch quickly
-   > becomes stale.
+> **Parallel jobs:** the snippets above use `-j$(nproc)`, which only works
+> on Linux. `INSTALL.sh` autodetects the number of jobs across platforms:
+> ```sh
+> if command -v nproc >/dev/null 2>&1; then       # Linux
+>   MAX_JOBS=$(nproc)
+> elif [ "$(uname)" = "Darwin" ]; then            # macOS
+>   MAX_JOBS=$(sysctl -n hw.ncpu)
+> else
+>   MAX_JOBS=1
+> fi
+> cmake --build build -j "$MAX_JOBS"
+> ```
+> On Windows, `$env:NUMBER_OF_PROCESSORS` plays the same role.
 
-[//]: # (2. **Optional:** for the latest, unreleased code check out the develop branch:)
+## Post-install actions
 
-[//]: # ()
-[//]: # (   ```sh)
+Once SMS++ and its requirements are in place, the installer scripts also
+take care of a few "make it work everywhere" steps. If you installed
+things manually, replicate them or your shell / runtime loader will not
+find the binaries and shared libraries.
 
-[//]: # (   git checkout develop)
+### Updating the dynamic linker (Linux only)
 
-[//]: # (   ```)
+When run as root, `INSTALL.sh` registers each requirement's lib directory
+under `/etc/ld.so.conf.d/<name>.conf` and reloads the cache:
 
-3. Use CMake to configure the module:
+```sh
+sudo sh -c "echo '${CPLEX_HOME}/lib/x86-64_linux/static_pic' > /etc/ld.so.conf.d/cplex.conf"
+sudo sh -c "echo '${GUROBI_HOME}/lib'                        > /etc/ld.so.conf.d/gurobi.conf"
+sudo sh -c "echo '${SCIP_ROOT}/lib'                          > /etc/ld.so.conf.d/scip.conf"
+sudo sh -c "echo '${HiGHS_ROOT}/lib'                         > /etc/ld.so.conf.d/highs.conf"
+sudo sh -c "echo '${CoinOr_ROOT}/lib'                        > /etc/ld.so.conf.d/coin-or.conf"
+sudo sh -c "echo '${StOpt_ROOT}/lib'                         > /etc/ld.so.conf.d/stopt.conf"
+sudo sh -c "echo '${SMSPP_ROOT}/lib'                         > /etc/ld.so.conf.d/smspp.conf"
+sudo ldconfig
+```
 
-   ```sh
-   # On Unix
-   mkdir build
-   cd build
-   cmake ..
+If you are installing without sudo (e.g. `INSTALL_ROOT=$HOME`), skip this
+step and use the per-shell `LD_LIBRARY_PATH` updates of the next section
+instead.
 
-   # On Windows
-   mkdir build
-   cd build
-   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake .. # see note below
-   ```
+### Per-shell PATH / LD_LIBRARY_PATH (Linux / macOS)
 
-   paying attention to substitute the right vcpkg path with yours.
+`INSTALL.sh` appends two lines to the *current user's* shell rc file
+(`~/.zshrc` if `$SHELL` ends in `zsh`, `~/.bashrc` otherwise) so that
+new shells pick up the SMS++ executables and shared libs:
 
-   You can specify some configuration options in the `cmake` command
-   (see [here](Customize-the-configuration)).
+```sh
+# Linux
+echo "export PATH=\"\$SMSPP_ROOT/bin:\$PATH\""                       >> ~/.bashrc
+echo "export LD_LIBRARY_PATH=\"\$SMSPP_ROOT/lib:\$LD_LIBRARY_PATH\"" >> ~/.bashrc
 
-   > **Note:** Consider using the CMake flag `-Wno-dev` to suppress warnings that are
-   > intended for the developers of the CMake project and not the users.
+# macOS (Mach-O loader uses DYLD_LIBRARY_PATH, not LD_LIBRARY_PATH)
+echo "export PATH=\"\$SMSPP_ROOT/bin:\$PATH\""                            >> ~/.zshrc
+echo "export DYLD_LIBRARY_PATH=\"\$SMSPP_ROOT/lib:\$DYLD_LIBRARY_PATH\""  >> ~/.zshrc
+```
 
-4. Build and install the project with:
+The script also wipes any older `SMSPP_BIN` / `SMSPP_LIB` line in the
+same file before appending the new ones, so re-running the installer
+against a different `--install-root` cleanly updates the environment.
 
-   ```sh
-   cmake --build . --config Release
-   cmake --install . --config Release # see note below
-   ```
+To activate the change in the **current** shell, either re-`source` the
+rc file or open a new shell:
 
-   > **Note:** Installation is required for other modules to find the library.
-   > As an alternative, you can use CMake's *User Package Registry*, see the relevant
-   > section in the [customization guide](Customize-the-configuration).
+```sh
+source ~/.bashrc   # or ~/.zshrc
+```
+
+### System PATH and env vars (Windows)
+
+`INSTALL.ps1` uses two helpers:
+
+- `Add-ToSystemPath` adds `$SMSPP_ROOT\bin` and the vcpkg `bin` folder
+  (`$SMSPP_ROOT\build\vcpkg_installed\$TRIPLET\bin`) to the system `PATH`
+  (HKLM), idempotently;
+- `Update-EnvironmentVariables` walks every machine-scope env var and
+  rewrites any reference to the original installer paths
+  (`C:\Program Files\IBM\...`, `C:\gurobi<ver>`, `C:\Program Files\SCIPOptSuite <ver>`)
+  with the version-less destination paths (`C:\IBM\...`, `C:\gurobi`,
+  `C:\Program Files\SCIPOptSuite`).
+
+To refresh the current PowerShell session without logging out, the
+script calls `refreshenv` (provided by Chocolatey). When installing
+manually:
+
+```powershell
+refreshenv          # or: open a new PowerShell
+```
+
+### MPI / UCX safe defaults
+
+Several SMS++ binaries (anything that pulls in `SDDPBlock` transitively:
+`InvestmentBlock_test`, `investmentblock_solver`, `sddp_solver`, ...) link
+`libboost_mpi`/`libmpi` even when they don't actually call `MPI_Init`.
+On a fresh Linux/macOS install where Open MPI / UCX are present but no
+real transport is available, that can cause the binary to hang at
+startup spinning on futex / X11 sockets.
+
+SMS++ ships a static initializer (in `tests/common_utils.cpp` and
+`tools/common_utils.cpp`) that pre-seeds three safe defaults before
+`main()`:
+
+```sh
+UCX_TLS=tcp,self
+OMPI_MCA_btl=tcp,self
+OMPI_MCA_pml=ob1
+```
+
+They use `setenv(name, value, 0)`, i.e. the third argument is "do not
+overwrite": HPC users who already export their own `UCX_TLS=mlx5_0:1` or
+similar keep full control. **You don't need to do anything**, but if a
+binary should ever still hang on startup, exporting the three variables
+manually is a safe override:
+
+```sh
+export UCX_TLS=tcp,self OMPI_MCA_btl=tcp,self OMPI_MCA_pml=ob1
+```
 
 ## The test environment
 
-You can find a good example of the above steps for the installation of SMS++
-and its requirements in our [Test Environment].
-
-You can either use the environment *as-is* or use its scripts as a reference for
-installing SMS++ on your machine.
-In particular, `smsbuild` script allows to building SMS++ in the two methods
-described above (with or without the umbrella) and provides several customization options.
+A reference setup of SMS++ and all its requirements is provided in our
+[Test Environment]. You can either use it as-is or read its scripts for
+inspiration ? `smsbuild` can drive either the umbrella or the individual
+modules and offers several knobs.
 
 ## Issues and troubleshooting
 
-If you need support, you want to submit bugs or propose a new feature for an
-individual module, see the *Getting help* section of the `README` for that module.
+For support on a single module, see the *Getting help* section of its
+`README`.
 
-If you need support on the project installation that is not covered by
-the [troubleshooting page](Troubleshooting), or want to propose a new module,
-you can [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
+For project-level installation issues not covered by the
+[troubleshooting page](Troubleshooting), or to propose a new module,
+[open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 
 
-[SMS++ project]: https://gitlab.com/smspp/smspp-project
-[SMS++ core library]: https://gitlab.com/smspp/smspp
-[BundleSolver]: https://gitlab.com/smspp/bundlesolver
-[MCFBlock]: https://gitlab.com/smspp/mcfblock
-[SDDPBlock]: https://gitlab.com/smspp/sddpblock
-[MILPSolver]: https://gitlab.com/smspp/milpsolver
-[Test Environment]: https://gitlab.com/smspp/test-env
-[MCFClass]: https://github.com/frangio68/Min-Cost-Flow-Class
+[SMS++ project]:       https://gitlab.com/smspp/smspp-project
+[SMS++ core library]:  https://gitlab.com/smspp/smspp
+[BundleSolver]:        https://gitlab.com/smspp/bundlesolver
+[MCFBlock]:            https://gitlab.com/smspp/mcfblock
+[SDDPBlock]:           https://gitlab.com/smspp/sddpblock
+[MILPSolver]:          https://gitlab.com/smspp/milpsolver
+[Test Environment]:    https://gitlab.com/smspp/test-env
+[MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
 
-[NDOSolver/FiOracle]: https://gitlab.com/frangio68/ndosolver_fioracle_project
-[coinbrew]: https://coin-or.github.io/coinbrew/
-[Osi]: https://github.com/coin-or/Osi
-[Clp]: https://github.com/coin-or/Clp
-[CoinUtils]: https://github.com/coin-or/CoinUtils
-[StOpt]: https://gitlab.com/stochastic-control/StOpt
+[NDOSolver/FiOracle]:  https://gitlab.com/frangio68/ndosolver_fioracle_project
+[coinbrew]:            https://coin-or.github.io/coinbrew/
+[Osi]:                 https://github.com/coin-or/Osi
+[Clp]:                 https://github.com/coin-or/Clp
+[CoinUtils]:           https://github.com/coin-or/CoinUtils
+[StOpt]:               https://gitlab.com/stochastic-control/StOpt
 
-[Boost]: https://www.boost.org/
-[NetCDF-C++]: https://www.unidata.ucar.edu/software/netcdf
-[Eigen]: http://eigen.tuxfamily.org
-[CPLEX]: https://www.ibm.com/products/ilog-cplex-optimization-studio
-[GUROBI]: https://www.gurobi.com/
-[SCIP]: https://scipopt.org/index.php
-[HiGHS]: https://highs.dev/
+[Boost]:               https://www.boost.org/
+[Boost.system]:        https://www.boost.org/doc/libs/release/libs/system/
+[Boost.timer]:         https://www.boost.org/doc/libs/release/libs/timer/
+[Boost.random]:        https://www.boost.org/doc/libs/release/libs/random/
+[Boost.mpi]:           https://www.boost.org/doc/libs/release/libs/mpi/
+[MPI]:                 https://www.mpi-forum.org/
+[NetCDF-C++]:          https://www.unidata.ucar.edu/software/netcdf
+[Eigen]:               http://eigen.tuxfamily.org
+[CPLEX]:               https://www.ibm.com/products/ilog-cplex-optimization-studio
+[GUROBI]:              https://www.gurobi.com/
+[SCIP]:                https://scipopt.org/index.php
+[HiGHS]:               https://highs.dev/
 
-[GCC]: https://gcc.gnu.org/
-[Clang]: https://clang.llvm.org/
-[CMake]: https://cmake.org/
-[Git]: https://git-scm.com/
-[XCode]: https://apps.apple.com/it/app/xcode/id497799835
+[GCC]:                 https://gcc.gnu.org/
+[Clang]:               https://clang.llvm.org/
+[CMake]:               https://cmake.org/
+[Git]:                 https://git-scm.com/
+[XCode]:               https://apps.apple.com/it/app/xcode/id497799835
