@@ -636,33 +636,33 @@ vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
 BundleSolverML, which BundleSolver builds automatically when Torch is
-found. The INSTALL scripts pin the **2.5.1** CPU distribution.
+found. The INSTALL scripts pin the **2.12.0** CPU distribution.
 Recommended default paths (the archive unpacks as `libtorch`, renamed
 to the version-less `torch` by the scripts):
-- macOS: `/Library/torch`;
+- macOS: `/Library/torch` (Apple Silicon only, see below);
 - Linux: `/opt/torch`;
 - Windows: `C:\torch`.
 
 ```sh
 # Linux
-curl -O https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-2.5.1%2Bcpu.zip
-sudo unzip -q libtorch-cxx11-abi-shared-with-deps-2.5.1%2Bcpu.zip -d /opt
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-2.12.0%2Bcpu.zip
+sudo unzip -q libtorch-cxx11-abi-shared-with-deps-2.12.0%2Bcpu.zip -d /opt
 sudo mv /opt/libtorch /opt/torch
 
-# macOS (Intel)
-curl -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-x86_64-2.5.1.zip
-unzip -q libtorch-macos-x86_64-2.5.1.zip -d /Library
-mv /Library/libtorch /Library/torch
-
 # macOS (Apple Silicon)
-curl -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.5.1.zip
-unzip -q libtorch-macos-arm64-2.5.1.zip -d /Library
-mv /Library/libtorch /Library/torch
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.12.0.zip
+sudo unzip -q libtorch-macos-arm64-2.12.0.zip -d /Library
+sudo mv /Library/libtorch /Library/torch
 ```
+
+> **macOS Intel (x86_64):** PyTorch stopped publishing prebuilt libtorch
+> for macOS x86_64 after **2.2.2**, so there is no `libtorch-macos-x86_64`
+> archive for recent versions. On Intel Macs either skip BSML (Torch is
+> optional) or build libtorch from source.
 
 ```powershell
 # Windows
-Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.5.1%2Bcpu.zip" -OutFile "C:\torch.zip"
+Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.12.0%2Bcpu.zip" -OutFile "C:\torch.zip"
 Expand-Archive -Path "C:\torch.zip" -DestinationPath "C:\" -Force
 Remove-Item "C:\torch.zip"
 Move-Item -Path "C:\libtorch" -Destination "C:\torch"
