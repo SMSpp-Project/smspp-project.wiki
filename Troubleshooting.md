@@ -1,6 +1,6 @@
 This page collects solutions to the most common problems encountered while
 building and running SMS++. For how to point CMake at libraries installed in
-non-standard locations, see [Customize the configuration](Customize-the-configuration);
+non-standard locations, see [Customize the configuration](Customize-the-Configuration);
 for the full setup, see the [installation guide](Installing-SMS++).
 
 [[_TOC_]]
@@ -26,7 +26,7 @@ for the full setup, see the [installation guide](Installing-SMS++).
 
   The same pattern works for the other dependencies (`Eigen3_ROOT`,
   `netCDF_ROOT`, `netCDFCxx_ROOT`, …); see
-  [Customize the configuration](Customize-the-configuration#location-of-external-libraries).
+  [Customize the configuration](Customize-the-Configuration#location-of-external-libraries).
 
 - **A required package (Eigen3, netCDF, …) is not found.**
 
@@ -52,7 +52,7 @@ for the full setup, see the [installation guide](Installing-SMS++).
   ```
 
   In the umbrella project this is already on by default. See
-  [Customize the configuration](Customize-the-configuration#using-the-user-package-registry).
+  [Customize the configuration](Customize-the-Configuration#using-the-user-package-registry).
 
 - **A submodule directory is empty / a `BUILD_*` flag seems ignored.**
 

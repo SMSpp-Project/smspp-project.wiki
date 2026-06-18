@@ -254,7 +254,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 ## See also
 
 - [Installation guide](Installing-SMS++) — install SMS++ and its dependencies.
-- [Getting started](Getting-started-with-SMS++) — your first SMS++ program.
+- [Getting started](Getting-Started-with-SMS++) — your first SMS++ program.
 - [Troubleshooting](Troubleshooting) — solutions to common build and configuration problems.
 
 [CMake]:               https://cmake.org/

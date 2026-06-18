@@ -41,5 +41,5 @@ SMS++'s structure-exploiting algorithms.
 - Start from **pypsa2smspp** if you already describe your energy system in PyPSA
   and want SMS++ to solve it.
 
-Once you are comfortable, the [Getting started](Getting-started-with-SMS++)
+Once you are comfortable, the [Getting started](Getting-Started-with-SMS++)
 guide shows the same concepts from the C++ side.

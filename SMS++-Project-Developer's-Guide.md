@@ -5,7 +5,7 @@ ties everything together, and how to contribute.
 
 If you just want to install and use SMS++, follow the
 [Installation guide](Installing-SMS++) and the
-[Getting started](Getting-started-with-SMS++) tutorial first. The complete API
+[Getting started](Getting-Started-with-SMS++) tutorial first. The complete API
 is documented in the [SMS++ API reference](https://smspp.gitlab.io/smspp-project),
 whose narrative design rationale lives in
 [`doxygen/mainpage.md`](https://gitlab.com/smspp/smspp-project/-/blob/develop/doxygen/mainpage.md).
@@ -42,7 +42,7 @@ Each Block/Solver submodule follows the same internal layout: `include/`,
 > **Note:** the canonical list of submodules and their repository URLs is the
 > umbrella's [`.gitmodules`](https://gitlab.com/smspp/smspp-project/-/blob/develop/.gitmodules)
 > file. The top-level `CMakeLists.txt` exposes one `BUILD_*` flag per optional
-> module (see [Customize the configuration](Customize-the-configuration)).
+> module (see [Customize the configuration](Customize-the-Configuration)).
 
 ## The Block-tree, Modification and Solver model
 
@@ -140,7 +140,7 @@ cmake -DBUILD_UCBlock=ON -DBUILD_MILPSolver=ON -DBUILD_tests=ON ..
 ```
 
 For the full set of `BUILD_*` flags, build-type/shared-library options, compiler
-flags and output directories, see [Customize the configuration](Customize-the-configuration).
+flags and output directories, see [Customize the configuration](Customize-the-Configuration).
 For dependencies and the one-shot `INSTALL` scripts, see the
 [Installation guide](Installing-SMS++).
 
@@ -213,7 +213,7 @@ Please read the full [CONTRIBUTING.md](https://gitlab.com/smspp/smspp-project/-/
 
 SMS++ runs its builds and tests through GitLab CI/CD. For how the pipelines are
 configured, the runners involved, and how to work with them, see the
-[GitLab CI/CD](SMS++-GitLab-guide) guide.
+[GitLab CI/CD](SMS++-GitLab-Guide) guide.
 
 ## Getting help
 

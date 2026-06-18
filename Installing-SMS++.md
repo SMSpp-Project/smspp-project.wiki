@@ -956,7 +956,7 @@ modules and offers several knobs.
 
 The [Troubleshooting](Troubleshooting) page collects solutions to the most
 common build and configuration problems; for build options (build type, module
-flags, library paths) see [Customize the configuration](Customize-the-configuration).
+flags, library paths) see [Customize the configuration](Customize-the-Configuration).
 
 For support on a single module, see the *Getting help* section of its
 `README`.

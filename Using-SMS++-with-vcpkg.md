@@ -7,7 +7,7 @@ of its transitive dependencies.
 This guide explains how to set up a project that depends on SMS++ via the
 registry. If you instead want to build and install SMS++ itself from source,
 see the [Installation guide](Installing-SMS++); for a first program against an
-already-installed SMS++, see [Getting started](Getting-started-with-SMS++).
+already-installed SMS++, see [Getting started](Getting-Started-with-SMS++).
 
 [[_TOC_]]
 
@@ -184,7 +184,7 @@ int main()
 ```
 
 > **Note:** The exported target name `SMS++::SMS++` and the `find_package(SMS++)`
-> call are the same ones used in [Getting started](Getting-started-with-SMS++);
+> call are the same ones used in [Getting started](Getting-Started-with-SMS++);
 > nothing about how you reference SMS++ in CMake changes when it comes from
 > vcpkg. Other SMS++ modules are exported under the same `SMS++::` namespace by
 > their respective CMake configs (e.g. `find_package(MILPSolver)` →
@@ -231,7 +231,7 @@ AbstractBlock with:
 ```
 
 From here, populate the Block and attach a Solver as in
-[Getting started](Getting-started-with-SMS++): everything you build against an
+[Getting started](Getting-Started-with-SMS++): everything you build against an
 installed SMS++ works unchanged when SMS++ comes from the vcpkg registry. To
 pull in a solver too, add its module to `find_package` / `target_link_libraries`
 (e.g. `find_package(MILPSolver)` and `SMS++::MILPSolver`); the `smspp` port
@@ -279,6 +279,6 @@ and `stopt` to the SMS++ registry described above.
 
 * [Installation guide](Installing-SMS++) — building and installing SMS++ from
   source.
-* [Getting started](Getting-started-with-SMS++) — your first program with SMS++.
+* [Getting started](Getting-Started-with-SMS++) — your first program with SMS++.
 * [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry) — the registry
   repository and its README.
