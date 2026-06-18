@@ -13,17 +13,19 @@ In your working directory, create a new C++ source file named `tutorial.cpp`
 with the following content:
 
 ```cpp
-#include <SMS++/SMSpp>
+#include <iostream>
+
+#include <SMS++/AbstractBlock.h>
 
 using namespace SMSpp_di_unipi_it;
 
-int main( int argc, char ** argv ) {
-    
-    AbstractBlock b;
-    std::cout << b;
-    
-    return 0;
-}
+int main( int argc , char ** argv )
+{
+ AbstractBlock b;
+ std::cout << b;
+
+ return( 0 );
+ }
 ```
 
 The above code creates an AbstractBlock and prints its content on the standard
@@ -74,6 +76,17 @@ The following section shows how to add stuff to the AbstractBlock we created.
 Note that there are quicker ways to create and populate Blocks, but this code
 can help you understand the fundamentals.
 
+The objects we are going to create live in a few more headers, so add the
+following includes at the top of `tutorial.cpp`:
+
+```cpp
+#include <SMS++/ColVariable.h>
+#include <SMS++/LinearFunction.h>
+#include <SMS++/FRealObjective.h>
+#include <SMS++/FRowConstraint.h>
+#include <SMS++/OneVarConstraint.h>
+```
+
 Let's populate our Block so that it models the following LP problem:
 
 ```math
@@ -93,75 +106,75 @@ auto x0 = new ColVariable();
 auto x1 = new ColVariable();
 ```
 
-There is a reason we are using the dynamic memory allocation: since models
-can become very complex, with thousands of interdependent variables, constraints and bounds,
-SMS++ has mechanisms to keep internal consistency.
+There is a reason we are using dynamic memory allocation: since models
+can become very complex, with thousands of interdependent variables, constraints
+and bounds, SMS++ has mechanisms to keep internal consistency.
 When we create new elements from outside the Blocks and then add them to a Block,
 we hand it over the responsibility to manage them.
 
-However, end users won't have to worry using elements as they are.
-As we said, there are better ways to populate Blocks.
+However, end users won't have to worry about using elements as they are:
+as we said, there are better ways to populate Blocks.
 
 Then, we create two linear functions, and add our variables to them with their
 respective coefficients:
 
 ```cpp
-// f0: -5 * x0 -2 * x1
+// f0: -5 * x0 - 2 * x1
 auto f0 = new LinearFunction();
-f0->add_variable(x0, -5);
-f0->add_variable(x1, -2);
+f0->add_variable( x0 , -5 );
+f0->add_variable( x1 , -2 );
 
-// f1: 2 * x0 +1 * x1
+// f1: 2 * x0 + 1 * x1
 auto f1 = new LinearFunction();
-f1->add_variable(x0, 2);
-f1->add_variable(x1, 1);
+f1->add_variable( x0 , 2 );
+f1->add_variable( x1 , 1 );
 ```
 
-The functions haven't a "purpose" yet.
-Let's use one of them as an objective, and give it a sense:
+The functions don't have a "purpose" yet.
+Let's use one of them as an objective, and give it a meaning:
 
 ```cpp
-// An objective that uses f0, to be minimized
-auto * obj = new FRealObjective();
-obj->set_function(f0);
+// an objective that uses f0, to be minimized
+auto obj = new FRealObjective();
+obj->set_function( f0 );
 // eMin is actually the default value
-obj->set_sense(Objective::eMin);
+obj->set_sense( Objective::eMin );
 ```
 
 We will use the second one as a constraint, and set the LHS and RHS:
 
 ```cpp
-// A constraint that uses f1, with -inf <= f1 <= 9
+// a constraint that uses f1, with -inf <= f1 <= 9
 auto con = new FRowConstraint();
-con->set_function(f1);
-// For FRowConstraints, LHS and RHS are 0 by default
-con->set_lhs(-Inf<double>());
-con->set_rhs(9);
+con->set_function( f1 );
+// for FRowConstraints, LHS and RHS are 0 by default
+con->set_lhs( -Inf< double >() );
+con->set_rhs( 9 );
 ```
 
 Bounds are treated as a special kind of constraint.
 The following code adds upper bounds to the variables:
 
 ```cpp
-// For BoxConstraints, LHS are 0 by default
+// for BoxConstraints, LHS is 0 by default
 auto bc0 = new BoxConstraint();
-bc0->set_variable(x0);
-bc0->set_rhs(4);
+bc0->set_variable( x0 );
+bc0->set_rhs( 4 );
 
 auto bc1 = new BoxConstraint();
-bc1->set_variable(x1);
-bc1->set_rhs(7);
+bc1->set_variable( x1 );
+bc1->set_rhs( 7 );
 ```
 
 Let's now add the elements to the AbstractBlock:
 
 ```cpp
-b.add_static_variable(*x0);
-b.add_static_variable(*x1);
-b.add_static_constraint(*con);
-b.add_static_constraint(*bc0);
-b.add_static_constraint(*bc1);
-b.set_objective(obj);
+b.add_static_variable( *x0 );
+b.add_static_variable( *x1 );
+b.add_static_constraint( *con );
+b.add_static_constraint( *bc0 );
+b.add_static_constraint( *bc1 );
+b.set_objective( obj );
 ```
 
 As we said, the Block will take care of the elements from now on,
@@ -171,24 +184,24 @@ will now be:
 ```sh
 ./tutorial
 
-AbstractBlock with: 
-2 types of static Variables, 0 types of dynamic Variables, 
-3 types of static Constraints, 0 types of dynamic Constraints, 
+AbstractBlock with:
+2 types of static Variables, 0 types of dynamic Variables,
+3 types of static Constraints, 0 types of dynamic Constraints,
 0 inner Blocks
 ```
 
 The code above can actually be simplified in several ways:
 
 ```cpp
-// Variable/coefficient pairs added immediately to functions
-auto f0 = new LinearFunction({{x0, -5}, {x1, -2}});
-auto f1 = new LinearFunction({{x0, 2}, {x1, 1}});
+// variable/coefficient pairs added immediately to the functions
+auto f0 = new LinearFunction( { { x0 , -5 } , { x1 , -2 } } );
+auto f1 = new LinearFunction( { { x0 , 2 } , { x1 , 1 } } );
 
-// One-line initializations for objective, constraint and bounds
-auto obj = new FRealObjective(nullptr, f0);
-auto con = new FRowConstraint(nullptr, -Inf<double>(), 9, f1);
-auto bc0 = new BoxConstraint(nullptr, x0, 0, 4);
-auto bc1 = new BoxConstraint(nullptr, x1, 0, 7);
+// one-line initializations for objective, constraint and bounds
+auto obj = new FRealObjective( nullptr , f0 );
+auto con = new FRowConstraint( nullptr , -Inf< double >() , 9 , f1 );
+auto bc0 = new BoxConstraint( nullptr , x0 , 0 , 4 );
+auto bc1 = new BoxConstraint( nullptr , x1 , 0 , 7 );
 ```
 
 We have now a Block modeling a simple LP problem.
@@ -199,9 +212,7 @@ The next step is to add a Solver that can solve the problem.
 To solve the problem we modelled in the previous step, we need the
 [MILPSolver](https://gitlab.com/smspp/milpsolver) module.
 MILPSolver can solve any Block whose abstract representation is a
-MILP/MIQP problem, by using external optimization tools such as
-[CPLEX®](https://www.ibm.com/products/ilog-cplex-optimization-studio) and
-[SCIP](https://scipopt.org).
+MILP/MIQP problem, by interfacing external optimization tools.
 
 > Some Blocks can have both an abstract and a physical representation, and can
 > therefore be solved by Solvers that can read either one or the other.
@@ -210,32 +221,42 @@ MILP/MIQP problem, by using external optimization tools such as
 > either by MILPSolver through its abstract representation or by
 > ThermalUnitDPSolver through its physical representation.
 
+The MILPSolver module ships several interchangeable back-ends; you just
+swap the class name to switch solver:
+
+- `HiGHSMILPSolver` — [HiGHS](https://highs.dev), open source;
+- `SCIPMILPSolver` — [SCIP](https://scipopt.org), open source;
+- `CPXMILPSolver` — [IBM ILOG CPLEX](https://www.ibm.com/products/ilog-cplex-optimization-studio), commercial;
+- `GRBMILPSolver` — [Gurobi](https://www.gurobi.com), commercial.
+
+In this tutorial we use **HiGHS** via the `HiGHSMILPSolver` class, since it is
+open source and fast; to use any of the others, just replace the class name
+(and its header) below.
+
 First, add the MILPSolver library in the `CMakeLists.txt`:
 
 ```cmake
 cmake_minimum_required(VERSION 3.10)
 project(Tutorial)
 
-# The SMS++ library is automatically retrieved by MILPSolver
+# the SMS++ library is automatically retrieved by MILPSolver
 find_package(MILPSolver)
 
 add_executable(tutorial tutorial.cpp)
 target_link_libraries(tutorial PRIVATE SMS++::MILPSolver)
 ```
 
-From now on, we will use SCIP via the `SCIPMILPSolver` class.
-If you want to use CPLEX, use the `CPXMILPSolver` class in the same way.
-
-In the `tutorial.cpp` file, add the following code to create a solver
-and register it to the Block:
+In the `tutorial.cpp` file, include the solver header:
 
 ```cpp
-#include <SMS++/SCIPMILPSolver.h>
+#include <SMS++/HiGHSMILPSolver.h>
 ```
 
+then create a solver and register it to the Block:
+
 ```cpp
-SCIPMILPSolver s;
-b.register_Solver(&s);
+HiGHSMILPSolver s;
+b.register_Solver( & s );
 ```
 
 When the `register_Solver()` method is called, the Solver is initialized
@@ -246,7 +267,8 @@ The next step is to let the Solver solve the problem:
 s.compute();
 ```
 
-Once the Solver is done, we can use the `get_var_value()` method to see the value of the solution:
+Once the Solver is done, we can use the `get_var_value()` method to see the
+value of the solution:
 
 ```cpp
 std::cout << s.get_var_value() << std::endl;
@@ -280,7 +302,7 @@ std::cout << f0->get_value() << std::endl; // -22
 The code we wrote till now allowed us to model and solve a simple LP problem.
 You can download the source files [here](tutorial/tutorial1.tar.bz2).
 
-The method we used is fine when the problem is simple, but 
+The method we used is fine when the problem is simple, but
 building the Blocks and registering the Solvers manually can
 become tedious as the problem gets more complex.
 In the next sections we will see how we can speed up the process.
@@ -289,15 +311,22 @@ In the next sections we will see how we can speed up the process.
 
 Since we are dealing with an LP problem, it is good to know that the
 AbstractBlock can read a problem from an MPS file.
+The `load()` method reads a model from an input stream (MPS by default;
+pass `'L'` as the second argument for the CPLEX LP format).
 If we have a `tutorial.mps` describing the above problem,
 we can simplify our code as follows:
 
 ```cpp
-AbstractBlock b;
-b.read("tutorial.mps");
+#include <fstream>
+```
 
-SCIPMILPSolver s;
-b.register_Solver(&s);
+```cpp
+AbstractBlock b;
+std::ifstream file( "tutorial.mps" );
+b.load( file );
+
+HiGHSMILPSolver s;
+b.register_Solver( & s );
 s.compute();
 
 std::cout << s.get_var_value() << std::endl;
