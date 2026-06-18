@@ -42,11 +42,11 @@ cmake_minimum_required(VERSION 3.10)
 project(Tutorial)
 
 # Find SMS++ in the system
-find_package(SMSpp)
+find_package(SMS++)
 
 # Add our executable and link SMS++ to it
 add_executable(tutorial tutorial.cpp)
-target_link_libraries(tutorial PRIVATE SMS++::SMSpp)
+target_link_libraries(tutorial PRIVATE SMS++::SMS++)
 ```
 
 Now you can configure and build the project with:

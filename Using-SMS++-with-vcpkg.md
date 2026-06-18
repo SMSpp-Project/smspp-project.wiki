@@ -9,9 +9,6 @@ registry. If you instead want to build and install SMS++ itself from source,
 see the [Installation guide](Installing-SMS++); for a first program against an
 already-installed SMS++, see [Getting started](Getting-started-with-SMS++).
 
-> **Note:** Conan is no longer supported. The vcpkg registry described here is
-> now the recommended way to consume SMS++ as a dependency.
-
 [[_TOC_]]
 
 ## What the registry provides
@@ -154,19 +151,19 @@ and `versions/s-/*.json` maps and builds each port from `ports/<port>/`.
 
 ## Step 3 — Write a minimal `CMakeLists.txt`
 
-SMS++ exports its core library as the imported target **`SMS++::SMSpp`**, found
-via `find_package(SMSpp)`. Link against it exactly as you would for a
+SMS++ exports its core library as the imported target **`SMS++::SMS++`**, found
+via `find_package(SMS++)`. Link against it exactly as you would for a
 system-installed SMS++:
 
 ```cmake
 cmake_minimum_required(VERSION 3.21)
 project(my-project CXX)
 
-# Provided by the smspp vcpkg port
-find_package(SMSpp CONFIG REQUIRED)
+# provided by the smspp vcpkg port
+find_package(SMS++ CONFIG REQUIRED)
 
 add_executable(my-app main.cpp)
-target_link_libraries(my-app PRIVATE SMS++::SMSpp)
+target_link_libraries(my-app PRIVATE SMS++::SMS++)
 ```
 
 A minimal `main.cpp` to verify the link works:
@@ -186,11 +183,12 @@ int main()
 }
 ```
 
-> **Note:** The exported target name `SMS++::SMSpp` and the `find_package(SMSpp)`
+> **Note:** The exported target name `SMS++::SMS++` and the `find_package(SMS++)`
 > call are the same ones used in [Getting started](Getting-started-with-SMS++);
 > nothing about how you reference SMS++ in CMake changes when it comes from
-> vcpkg. Other SMS++ modules (Blocks/Solvers) are exported under the same
-> `SMS++::` namespace by their respective CMake configs.
+> vcpkg. Other SMS++ modules are exported under the same `SMS++::` namespace by
+> their respective CMake configs (e.g. `find_package(MILPSolver)` →
+> `SMS++::MILPSolver`).
 
 ## Step 4 — Configure with the vcpkg toolchain
 
@@ -213,6 +211,31 @@ On Windows the toolchain path is typically
 > **Note:** The first configure compiles SMS++ and its full dependency tree from
 > source; this can take a long time and a fair amount of disk space. Subsequent
 > configures reuse the vcpkg binary cache.
+
+## Step 5 — Run it
+
+Run the resulting executable to confirm the dependency is wired up correctly:
+
+```sh
+./build/my-app
+```
+
+With the `main.cpp` above it prints an empty Block, which tells you SMS++ was
+found, linked and is usable from your project:
+
+```
+AbstractBlock with:
+0 types of static Variables, 0 types of dynamic Variables,
+0 types of static Constraints, 0 types of dynamic Constraints,
+0 inner Blocks
+```
+
+From here, populate the Block and attach a Solver as in
+[Getting started](Getting-started-with-SMS++): everything you build against an
+installed SMS++ works unchanged when SMS++ comes from the vcpkg registry. To
+pull in a solver too, add its module to `find_package` / `target_link_libraries`
+(e.g. `find_package(MILPSolver)` and `SMS++::MILPSolver`); the `smspp` port
+already builds the modules, so no extra `dependencies` entry is needed.
 
 ## Updating baselines
 
