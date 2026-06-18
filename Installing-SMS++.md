@@ -783,8 +783,6 @@ Two paths, depending on how many modules you need:
    `$HOME/smspp-project` on macOS). `-Wno-dev` silences CMake warnings
    that are meant for project developers, not users.
 
-   For more options see [Customize-the-configuration](Customize-the-configuration).
-
 5. If you want to enable/disable individual `BUILD_*` flags interactively,
    run `ccmake` (Linux/macOS) or `cmake-gui` (Windows) on the build dir:
 
@@ -826,7 +824,7 @@ sudo cmake --install build           # required for other modules to find it
 
 > **Note:** the install step is required so other modules can locate the
 > library through `find_package`. The alternative is CMake's
-> [User Package Registry](Customize-the-configuration).
+> [User Package Registry](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#user-package-registry).
 
 > **Parallel jobs:** the snippets above use `-j$(nproc)`, which only works
 > on Linux. `INSTALL.sh` autodetects the number of jobs across platforms:
@@ -959,8 +957,7 @@ modules and offers several knobs.
 For support on a single module, see the *Getting help* section of its
 `README`.
 
-For project-level installation issues not covered by the
-[troubleshooting page](Troubleshooting), or to propose a new module,
+For project-level installation issues, or to propose a new module,
 [open a new issue](https://gitlab.com/smspp/smspp-project/-/issues/new).
 
 
