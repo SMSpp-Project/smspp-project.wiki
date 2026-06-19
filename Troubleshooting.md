@@ -78,6 +78,35 @@ for the full setup, see the [installation guide](Installing-SMS++).
   Dependencies are resolved from the `vcpkg.json` manifest in *manifest mode*.
   See the [installation guide](Installing-SMS++#windows).
 
+- **`Cannot copy output executable ... Permission denied` or `file INSTALL cannot find ... .exe: File exists`.**
+
+  Typical offenders are `getarch_2nd.exe` (while building OpenBLAS) and tool
+  executables such as `bkbench.exe` (at install time). This is not a vcpkg or
+  SMS++ bug: an antivirus flags a freshly built, unsigned executable in the
+  build tree as suspicious and locks or quarantines it, so CMake then cannot
+  copy it. The `: File exists` part is a misleading leftover error; the real
+  cause is that the file was made inaccessible.
+
+  The fix is to exclude the whole build tree from your antivirus, namely
+  `C:\vcpkg` and your SMS++ directory (e.g. `C:\smspp-project`). On **Windows
+  Defender**, from a PowerShell **as administrator**:
+
+  ```powershell
+  Add-MpPreference -ExclusionPath "C:\vcpkg"
+  Add-MpPreference -ExclusionPath "C:\smspp-project"
+  ```
+
+  `INSTALL.ps1` does this automatically (skip it with `-withoutDefenderExclusions`).
+  With a **third-party antivirus** (Avast, AVG, Norton, …) `Add-MpPreference`
+  fails with `0x800106ba`, because Defender is in passive mode and does not
+  control the scanner. In that case add the same two paths to the exclusion list
+  of your own antivirus, or disable its real-time protection for the duration of
+  the build. After excluding, delete the half-built artifacts
+  (`C:\vcpkg\buildtrees\openblas`, `C:\vcpkg\packages\openblas_x64-windows`, your
+  `build` directory), restore any quarantined `.exe`, and reconfigure. Building
+  from a clean *x64 Native Tools* prompt with any conda environment deactivated
+  also avoids unrelated toolchain interference.
+
 ## Still stuck?
 
 Check the *Getting help* section of the relevant module's `README`, and search
