@@ -83,17 +83,20 @@ The available flags are:
 | `BUILD_CapacitatedFacilityLocationBlock`   | Capacitated Facility Location |
 | `BUILD_InvestmentBlock`                    | Investment problem |
 | `BUILD_TwoStageStochasticBlock`            | Two-stage stochastic wrapper |
+| `BUILD_MultiStageStochasticBlock`          | Multi-stage stochastic aggregation |
 
 **Solvers**
 
-| Flag                          | Module |
-| ----------------------------- | ------ |
-| `BUILD_MILPSolver`            | MILP/MIQP via HiGHS, SCIP, CPLEX, Gurobi |
-| `BUILD_BranchAndXSolver`      | Branch-and-X solver |
-| `BUILD_BundleSolver`          | Bundle / nondifferentiable optimization |
-| `BUILD_LagrangianDualSolver`  | Lagrangian dual |
-| `BUILD_MCFClassSolver`        | MCFSolver, wraps MCFClass |
-| `BUILD_MCFLemonSolver`        | MCF via LEMON |
+| Flag                               | Module |
+| ---------------------------------- | ------ |
+| `BUILD_MILPSolver`                 | MILP/MIQP via HiGHS, SCIP, CPLEX, Gurobi |
+| `BUILD_BranchAndXSolver`           | Branch-and-X solver |
+| `BUILD_BendersDecompositionSolver` | Benders decomposition |
+| `BUILD_BundleSolver`               | Bundle / nondifferentiable optimization |
+| `BUILD_LagrangianDualSolver`       | Lagrangian dual |
+| `BUILD_FrankWolfeSolver`           | Frank-Wolfe / Dantzig-Wolfe decomposition |
+| `BUILD_MCFClassSolver`             | MCFSolver, wraps MCFClass |
+| `BUILD_MCFLemonSolver`             | MCF via LEMON |
 
 **Tools and tests**
 
@@ -123,6 +126,7 @@ Each module flag automatically pulls in the modules it depends on, so you never 
 - `BUILD_MMCFBlock` → `BUILD_MCFBlock`, `BUILD_BinaryKnapsackBlock`
 - `BUILD_InvestmentBlock` → `BUILD_SDDPBlock`, `BUILD_UCBlock`
 - `BUILD_TwoStageStochasticBlock` → `BUILD_StochasticBlock`
+- `BUILD_MultiStageStochasticBlock` → `BUILD_TwoStageStochasticBlock`
 - `BUILD_SDDPBlock` → `BUILD_StochasticBlock`
 - `BUILD_StochasticBlock` → `BUILD_CapacitatedFacilityLocationBlock`
 - `BUILD_CapacitatedFacilityLocationBlock` → `BUILD_MCFBlock`, `BUILD_BinaryKnapsackBlock`

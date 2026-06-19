@@ -29,10 +29,12 @@ The submodules fall into a few groups:
 - **Blocks** — problem-specific models, e.g. `BinaryKnapsackBlock`, `UCBlock`,
   `MCFBlock`, `MMCFBlock`, `LukFiBlock`, `StochasticBlock`, `SDDPBlock`,
   `CapacitatedFacilityLocationBlock`, `InvestmentBlock`,
-  `TwoStageStochasticBlock`, `PolyhedralFunctionBlock`.
+  `TwoStageStochasticBlock`, `MultiStageStochasticBlock`,
+  `PolyhedralFunctionBlock`.
 - **Solvers** — algorithm implementations, e.g. `MILPSolver` (wrapping CPLEX,
   Gurobi, SCIP and HiGHS), `BundleSolver`, `LagrangianDualSolver`,
-  `MCFClassSolver`, `MCFLemonSolver`, `BranchAndXSolver`.
+  `FrankWolfeSolver`, `BendersDecompositionSolver`, `MCFClassSolver`,
+  `MCFLemonSolver`, `BranchAndXSolver`.
 - **Support** — `tools/` (command-line utilities), `tests/` (system tests),
   `vcpkg-registry/` (Windows packaging) and the `pySMSpp` Python interface.
 
