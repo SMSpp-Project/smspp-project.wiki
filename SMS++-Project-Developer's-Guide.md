@@ -178,6 +178,16 @@ Some suites also provide a `./batch` script for comprehensive runs. See the
 [`tests/README.md`](https://gitlab.com/smspp/tests/-/blob/develop/README.md)
 for a description of every suite.
 
+## Creating a new module
+
+New `Block`/`Solver` repositories are not written from scratch: the
+[ModuleTemplate](https://gitlab.com/smspp/moduletemplate) repository is a
+complete, compilable module skeleton (builds, CI, tests and boilerplate in
+the standard SMS++ layout) whose `init.sh` script renames everything after
+your module, wires its dependencies and registers it in the umbrella
+project. See [Creating a new module](Creating-a-new-module) for the
+walkthrough.
+
 ## Contributing
 
 Work belongs in the relevant **submodule** repository: the umbrella only records
