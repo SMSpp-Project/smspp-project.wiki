@@ -227,7 +227,9 @@ swap the class name to switch solver:
 - `HiGHSMILPSolver` — [HiGHS](https://highs.dev), open source;
 - `SCIPMILPSolver` — [SCIP](https://scipopt.org), open source;
 - `CPXMILPSolver` — [IBM ILOG CPLEX](https://www.ibm.com/products/ilog-cplex-optimization-studio), commercial;
-- `GRBMILPSolver` — [Gurobi](https://www.gurobi.com), commercial.
+- `GRBMILPSolver` — [Gurobi](https://www.gurobi.com), commercial;
+- `PIPSMILPSolver` — [PIPS-IPM++](https://gitlab.com/pips-ipmpp/pips-ipmpp),
+  open source (LP problems only, Linux only).
 
 In this tutorial we use **HiGHS** via the `HiGHSMILPSolver` class, since it is
 open source and fast; to use any of the others, just replace the class name

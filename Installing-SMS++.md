@@ -55,6 +55,7 @@ table below:
 | `--without-gurobi` | `-withoutGurobi`  | skip Gurobi installation                 |
 | `--without-scip`   | `-withoutSCIP`    | skip SCIP installation                   |
 | `--without-highs`  | *(via vcpkg)*     | skip HiGHS installation                  |
+| `--without-pips`   | *(not supported)* | skip PIPS-IPM++ installation (Linux only)|
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
@@ -253,6 +254,11 @@ Submodules add the following (nested) requirements:
       solver, the only HiGHS solver able to handle convex QPs reliably;
       INSTALL scripts build the latest `develop` commit with
       `FAST_BUILD=ON` and `HIPO=ON`).
+
+  Optionally, [PIPS-IPM++] provides the additional `PIPSMILPSolver`
+  back-end (LP problems only, Linux only): an MPI-parallel interior-point
+  solver for block-structured LPs, fully open-source when built with
+  MUMPS as inner linear solver.
 
 - [SDDPBlock]
     - [StOpt] which in turn requires
@@ -515,6 +521,26 @@ cmake --install build
 > ```
 > `INSTALL.sh` writes this file automatically when run with sudo.
 
+### PIPS-IPM++
+
+Optional back-end for `PIPSMILPSolver` (LP problems only), supported on
+Linux only. PIPS-IPM++ is consumed from its build tree, so there is no
+install step; recommended default path: `/opt/pips-ipmpp`. The fully
+open-source build uses MUMPS as inner linear solver (other backends,
+PanuaPardiso and MA57, are subject to licensing).
+
+```sh
+sudo apt install libopenmpi-dev gfortran liblapack-dev libmetis-dev libmumps-dev
+git clone --recurse-submodules https://gitlab.com/pips-ipmpp/pips-ipmpp.git /opt/pips-ipmpp
+cmake -S /opt/pips-ipmpp -B /opt/pips-ipmpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build /opt/pips-ipmpp/build -j$(nproc)
+```
+
+`INSTALL.sh` performs these steps automatically (skip with
+`--without-pips`). If the checkout lives elsewhere, point the build at it
+with `PIPSIPMPP_ROOT` (CMake cache variable or environment variable, and
+`extlib/makefile-paths` for the makefile-based builds).
+
 ### COIN-OR CoinUtils
 
 `INSTALL.sh` builds CoinUtils from source via `coinbrew` (the bzip2
@@ -759,6 +785,7 @@ Two paths, depending on how many modules you need:
    GUROBI_ROOT    = /opt/gurobi
    SCIP_ROOT      = /opt/scip
    HiGHS_ROOT     = /opt/HiGHS
+   PIPSIPMPP_ROOT = /opt/pips-ipmpp
    StOpt_ROOT     = /opt/StOpt
    CoinUtils_ROOT = /opt/coin-or
    Osi_ROOT       = /opt/coin-or
@@ -994,6 +1021,7 @@ For project-level installation issues, or to propose a new module,
 [GUROBI]:              https://www.gurobi.com/
 [SCIP]:                https://scipopt.org/index.php
 [HiGHS]:               https://highs.dev/
+[PIPS-IPM++]:          https://gitlab.com/pips-ipmpp/pips-ipmpp
 [Torch]:               https://pytorch.org/get-started/locally/
 
 [GCC]:                 https://gcc.gnu.org/

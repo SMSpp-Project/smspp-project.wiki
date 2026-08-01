@@ -36,9 +36,11 @@ for the full setup, see the [installation guide](Installing-SMS++).
 
 - **No MILP solver is available / a Block cannot be solved.**
 
-  `MILPSolver` needs at least one back-end among HiGHS, SCIP, CPLEX and Gurobi.
-  Install one (HiGHS and SCIP are open source) and, if needed, point CMake at it
-  with `HiGHS_ROOT` / `SCIP_ROOT` / `CPLEX_ROOT` / `GUROBI_ROOT`.
+  `MILPSolver` needs at least one back-end among HiGHS, SCIP, CPLEX, Gurobi
+  and PIPS-IPM++ (the latter Linux-only and limited to LP problems).
+  Install one (HiGHS and SCIP are open source) and, if needed, point CMake at
+  it with `HiGHS_ROOT` / `SCIP_ROOT` / `CPLEX_ROOT` / `GUROBI_ROOT` /
+  `PIPSIPMPP_ROOT`.
 
 ## Build errors
 
