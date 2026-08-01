@@ -523,22 +523,32 @@ cmake --install build
 
 ### PIPS-IPM++
 
-Optional back-end for `PIPSMILPSolver` (LP problems only), supported on
-Linux only. PIPS-IPM++ is consumed from its build tree, so there is no
-install step; recommended default path: `/opt/pips-ipmpp`. The fully
-open-source build uses MUMPS as inner linear solver (other backends,
-PanuaPardiso and MA57, are subject to licensing).
+Build from source: <https://gitlab.com/pips-ipmpp/pips-ipmpp>.
+Recommended default paths:
+- Linux: `/opt/pips-ipmpp` (Linux only, not available on macOS/Windows).
+
+PIPS-IPM++ is the optional back-end of `PIPSMILPSolver` (LP problems
+only) and is consumed from its build tree, so there is no install step.
+The fully open-source build uses MUMPS as inner linear solver (other
+backends, PanuaPardiso and MA57, are subject to licensing) and requires
+MPI, a Fortran compiler, LAPACK and METIS:
 
 ```sh
+# Debian/Ubuntu
 sudo apt install libopenmpi-dev gfortran liblapack-dev libmetis-dev libmumps-dev
+```
+
+Then build from source (this is what `INSTALL.sh` does; skip with
+`--without-pips`):
+
+```sh
 git clone --recurse-submodules https://gitlab.com/pips-ipmpp/pips-ipmpp.git /opt/pips-ipmpp
 cmake -S /opt/pips-ipmpp -B /opt/pips-ipmpp/build -DCMAKE_BUILD_TYPE=Release
 cmake --build /opt/pips-ipmpp/build -j$(nproc)
 ```
 
-`INSTALL.sh` performs these steps automatically (skip with
-`--without-pips`). If the checkout lives elsewhere, point the build at it
-with `PIPSIPMPP_ROOT` (CMake cache variable or environment variable, and
+If the checkout lives elsewhere, point the build at it with
+`PIPSIPMPP_ROOT` (CMake cache or environment variable, and
 `extlib/makefile-paths` for the makefile-based builds).
 
 ### COIN-OR CoinUtils
