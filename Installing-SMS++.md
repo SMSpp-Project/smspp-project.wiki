@@ -59,6 +59,7 @@ table below:
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
+| `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
 | `--without-coinor` | *(via vcpkg)*     | skip COIN-OR installation                |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
@@ -259,6 +260,11 @@ Submodules add the following (nested) requirements:
   back-end (LP problems only, Linux only): an MPI-parallel interior-point
   solver for block-structured LPs, fully open-source when built with
   MUMPS as inner linear solver.
+
+- [SVMBlock]
+    - [LIBSVM] — optional, and only needed by its LIBSVMSolver, which is
+      built when LIBSVM is found; everything else in the module, the SMO
+      Solver included, needs nothing beyond the core.
 
 - [SDDPBlock]
     - [StOpt] which in turn requires
@@ -681,6 +687,34 @@ cd C:\vcpkg
 vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-windows
 ```
 
+### LIBSVM
+
+[LIBSVM] is required by (and only by) the `LIBSVMSolver` of SVMBlock, which
+hands the training problem over to it; the module is built anyway when LIBSVM
+is not found, only without that Solver. Any version from **3.0** on does.
+
+*macOS*:
+
+```sh
+brew install libsvm
+```
+
+*Debian/Ubuntu*:
+
+```sh
+sudo apt install libsvm-dev
+```
+
+*Windows* (manifest mode reads `vcpkg.json`; for manual install):
+
+```sh
+vcpkg install libsvm --triplet x64-windows
+```
+
+> `svm.h` is included as `<libsvm/svm.h>`, which is where all of the three
+> put it. If yours is elsewhere, point `LIBSVM_ROOT` at the prefix, i.e., at
+> the directory whose `include` holds the `libsvm` one.
+
 ### Torch
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
@@ -1008,6 +1042,7 @@ For project-level installation issues, or to propose a new module,
 [MCFBlock]:            https://gitlab.com/smspp/mcfblock
 [MCFClassSolver]:      https://gitlab.com/smspp/mcfclasssolver
 [SDDPBlock]:           https://gitlab.com/smspp/sddpblock
+[SVMBlock]:            https://gitlab.com/smspp/svmblock
 [MILPSolver]:          https://gitlab.com/smspp/milpsolver
 [Test Environment]:    https://gitlab.com/smspp/test-env
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
@@ -1033,6 +1068,7 @@ For project-level installation issues, or to propose a new module,
 [HiGHS]:               https://highs.dev/
 [PIPS-IPM++]:          https://gitlab.com/pips-ipmpp/pips-ipmpp
 [Torch]:               https://pytorch.org/get-started/locally/
+[LIBSVM]:              https://www.csie.ntu.edu.tw/~cjlin/libsvm/
 
 [GCC]:                 https://gcc.gnu.org/
 [Clang]:               https://clang.llvm.org/
