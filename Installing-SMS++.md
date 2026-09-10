@@ -60,6 +60,7 @@ table below:
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
 | `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
+| `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
 | `--without-coinor` | *(via vcpkg)*     | skip COIN-OR installation                |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
@@ -265,6 +266,8 @@ Submodules add the following (nested) requirements:
     - [LIBSVM] — optional, and only needed by its LIBSVMSolver, which is
       built when LIBSVM is found; everything else in the module, the SMO
       Solver included, needs nothing beyond the core.
+    - [LIBLINEAR] — optional, and only needed by its LIBLINEARSolver, which
+      is built when LIBLINEAR is found.
 
 - [SDDPBlock]
     - [StOpt] which in turn requires
@@ -715,6 +718,35 @@ vcpkg install libsvm --triplet x64-windows
 > put it. If yours is elsewhere, point `LIBSVM_ROOT` at the prefix, i.e., at
 > the directory whose `include` holds the `libsvm` one.
 
+### LIBLINEAR
+
+[LIBLINEAR] is required by (and only by) the `LIBLINEARSolver` of SVMBlock,
+which hands the training problem over to it; the module is built anyway when
+LIBLINEAR is not found, only without that Solver. Any version from **2.0** on
+does.
+
+*macOS*:
+
+```sh
+brew install liblinear
+```
+
+*Debian/Ubuntu*:
+
+```sh
+sudo apt install liblinear-dev
+```
+
+*Windows* (manifest mode reads `vcpkg.json`; for manual install):
+
+```sh
+vcpkg install liblinear --triplet x64-windows
+```
+
+> `linear.h` is included as `<linear.h>`: the Debian package puts it straight
+> into `/usr/include`, the others into a directory of their own, and both are
+> searched. If yours is elsewhere, point `LIBLINEAR_ROOT` at the prefix.
+
 ### Torch
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
@@ -1069,6 +1101,7 @@ For project-level installation issues, or to propose a new module,
 [PIPS-IPM++]:          https://gitlab.com/pips-ipmpp/pips-ipmpp
 [Torch]:               https://pytorch.org/get-started/locally/
 [LIBSVM]:              https://www.csie.ntu.edu.tw/~cjlin/libsvm/
+[LIBLINEAR]:           https://www.csie.ntu.edu.tw/~cjlin/liblinear/
 
 [GCC]:                 https://gcc.gnu.org/
 [Clang]:               https://clang.llvm.org/
