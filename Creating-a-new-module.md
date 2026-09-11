@@ -45,6 +45,29 @@ any new source file in `CMakeLists.txt` (`target_sources`) and in the
   public when they mature; ask the maintainers to create the repository and
   to hand you the permissions.
 
+## Going public
+
+A module incubated in the development group is registered in the project
+proper only once it is moved to the public group. What has to be updated,
+beyond the `git submodule add` and the `BUILD_<module>` option that
+`init.sh --umbrella` writes:
+
+- the umbrella `README.md`, in the list of Blocks or of Solvers;
+- `doxygen/Doxyfile`, adding `<module>/include` to `INPUT`, so that the
+  classes reach the API documentation;
+- the `BUILD_*` table in [Customize the configuration](Customize-the-Configuration)
+  and the module lists in the [Developer's Guide](SMS++-Project-Developer's-Guide);
+- [Installing SMS++](Installing-SMS++), but only if the module brings in an
+  external dependency of its own;
+- the test suite in `tests/`, with its entry in `tests/CMakeLists.txt`, its
+  label in `tests/cmake/TestLabels.cmake` and its description in
+  `tests/README.md`;
+- the GitHub mirror: a public repository under the mirror organization and a
+  push mirror on the GitLab side, with `develop` and `master` protected on
+  both;
+- the project-level CI/CD variables, without which the pipeline stops before
+  it compiles anything.
+
 Once the module exists, the day-to-day workflow (feature branches, merge
 requests, changelog and versioning) is the standard one described in the
 [Developer's Guide](SMS++-Project-Developer's-Guide) and in

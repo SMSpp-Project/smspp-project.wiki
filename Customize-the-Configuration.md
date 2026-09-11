@@ -84,6 +84,8 @@ The available flags are:
 | `BUILD_InvestmentBlock`                    | Investment problem |
 | `BUILD_TwoStageStochasticBlock`            | Two-stage stochastic wrapper |
 | `BUILD_MultiStageStochasticBlock`          | Multi-stage stochastic aggregation |
+| `BUILD_SVMBlock`                           | Support Vector Machine training |
+| `BUILD_SingleFlowDCRBlock`                 | Delay-Constrained Routing |
 
 **Solvers**
 
@@ -97,6 +99,7 @@ The available flags are:
 | `BUILD_FrankWolfeSolver`           | Frank-Wolfe / Dantzig-Wolfe decomposition |
 | `BUILD_MCFClassSolver`             | MCFSolver, wraps MCFClass |
 | `BUILD_MCFLemonSolver`             | MCF via LEMON |
+| `BUILD_ScenarioReductionSolver`    | Scenario reduction |
 
 **Tools and tests**
 

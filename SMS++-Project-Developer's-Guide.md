@@ -30,11 +30,11 @@ The submodules fall into a few groups:
   `MCFBlock`, `MMCFBlock`, `LukFiBlock`, `StochasticBlock`, `SDDPBlock`,
   `CapacitatedFacilityLocationBlock`, `InvestmentBlock`,
   `TwoStageStochasticBlock`, `MultiStageStochasticBlock`,
-  `PolyhedralFunctionBlock`.
+  `PolyhedralFunctionBlock`, `SVMBlock`, `SingleFlowDCRBlock`.
 - **Solvers** — algorithm implementations, e.g. `MILPSolver` (wrapping CPLEX,
   Gurobi, SCIP and HiGHS), `BundleSolver`, `LagrangianDualSolver`,
   `FrankWolfeSolver`, `BendersDecompositionSolver`, `MCFClassSolver`,
-  `MCFLemonSolver`, `BranchAndXSolver`.
+  `MCFLemonSolver`, `BranchAndXSolver`, `ScenarioReductionSolver`.
 - **Support** — `tools/` (command-line utilities), `tests/` (system tests),
   `vcpkg-registry/` (Windows packaging) and the `pySMSpp` Python interface.
 
