@@ -19,7 +19,7 @@ that exposes two ports:
 
 | Port    | Version | Upstream                                      |
 |---------|---------|-----------------------------------------------|
-| `smspp` | 0.5.1   | <https://gitlab.com/smspp/smspp-project>      |
+| `smspp` | 0.6.0   | <https://gitlab.com/smspp/smspp-project>      |
 | `stopt` | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
 
 `stopt` (StOpt) is a dependency of `smspp` that is **not** available in the
@@ -32,7 +32,7 @@ The registry has the standard vcpkg layout:
 ```
 ports/
   smspp/
-    portfile.cmake      # clones smspp-project 0.5.1 (with submodules) and builds it
+    portfile.cmake      # downloads the smspp-project release and builds it
     vcpkg.json          # port manifest + dependencies
   stopt/
     portfile.cmake      # fetches StOpt v6.3 and builds it
@@ -51,11 +51,53 @@ Boost (including `boost-mpi`), `bzip2`, the COIN-OR libraries (`coin-or-clp`,
 (on Windows), `netcdf-cxx4`, `pthreads`, `stopt` and `zlib`. You do not need to
 list any of these yourself.
 
-> **Note:** `smspp-project` is an umbrella of git submodules. The release source
-> archive does not include submodule contents, so the `smspp` port clones the
-> repository recursively at the pinned release tag instead of using a plain
-> source archive (see the comment in
+> **Note:** `smspp-project` is an umbrella of git submodules, so the archive
+> GitLab generates for a tag would carry none of their content. The release
+> pipeline therefore publishes a tarball of the whole tree, submodules
+> included, in the package registry of the project, and that is what the port
+> downloads (see
 > [`ports/smspp/portfile.cmake`](https://gitlab.com/smspp/vcpkg-registry/-/blob/master/ports/smspp/portfile.cmake)).
+> Each new tag of the umbrella updates the port by itself: the release pipeline
+> triggers the one of the registry, which sets the version, its SHA512 and the
+> version database.
+
+## One feature per module
+
+The port has **a feature per module**, named after its acronym, so a project
+builds only the modules it uses:
+
+| Feature | Module | Feature | Module |
+|---------|--------|---------|--------|
+| `ucblock` | UCBlock | `milp` | MILPSolver |
+| `mcf` | MCFBlock | `bundle` | BundleSolver |
+| `bkb` | BinaryKnapsackBlock | `lds` | LagrangianDualSolver |
+| `mmcf` | MMCFBlock | `frankwolfe` | FrankWolfeSolver |
+| `cflb` | CapacitatedFacilityLocationBlock | `bnx` | BranchAndXSolver |
+| `lukfi` | LukFiBlock | `bds` | BendersDecompositionSolver |
+| `stochastic` | StochasticBlock | `mcfclass` | MCFClassSolver |
+| `tssb` | TwoStageStochasticBlock | `mcflemon` | MCFLemonSolver |
+| `mssb` | MultiStageStochasticBlock | `srs` | ScenarioReductionSolver |
+| `sddp` | SDDPBlock | `svm` | SVMBlock |
+| `investment` | InvestmentBlock | `sfdcr` | SingleFlowDCRBlock |
+
+A feature brings in the features of the modules it needs, e.g. `investment`
+those of `sddp`, `tssb` and `ucblock`. The extra feature `tools` builds the
+command-line tools of the modules that are enabled (`ucblock_solver`,
+`sddp_solver`, `mcfblock_solver`, …) under `tools/smspp` in the vcpkg tree,
+together with their configuration files and example instances.
+
+Every feature is a default one, so `"smspp"` alone builds the whole project.
+To pick a few, turn the default features off:
+
+```json
+{
+  "name": "smspp",
+  "default-features": false,
+  "features": [ "ucblock", "milp" ]
+}
+```
+
+or, in classic mode, `vcpkg install "smspp[core,ucblock,milp,tools]"`.
 
 ## Prerequisites
 
@@ -115,7 +157,9 @@ In the root of your project, create a `vcpkg.json` that:
 Key points:
 
 * **`dependencies`** — you only need to list `smspp`. Its transitive
-  dependencies (including `stopt`) are declared by the port itself.
+  dependencies (including `stopt`) are declared by the port itself. To build
+  only some of the modules, replace the `"smspp"` string with the object form
+  above, which turns the default features off and lists the ones you want.
 * **`configuration.registries`** — the `git` registry entry tells vcpkg that the
   named `packages` must be resolved from the SMS++ registry instead of the
   default vcpkg registry. `stopt` **must** appear in this `packages` list

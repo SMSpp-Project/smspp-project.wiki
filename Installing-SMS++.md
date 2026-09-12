@@ -9,6 +9,29 @@ what the scripts do), follow this guide.
 
 [[_TOC_]]
 
+## Installing a package instead of building
+
+SMS++ is also distributed as ready-made packages, which is the quickest way
+to *use* it, as opposed to developing it:
+
+| Where | What it gives | How |
+|-------|---------------|-----|
+| [conda-forge](https://anaconda.org/conda-forge/smspp-project) | the libraries and the command-line tools, on Linux, macOS and Windows | `conda install -c conda-forge smspp-project` |
+| [SMS++ vcpkg registry](Using-SMS++-with-vcpkg) | the libraries as a vcpkg port, one feature per module, for a project that consumes them | `vcpkg install "smspp[core,ucblock,milp]"` |
+
+Every package carries the version of its module, which is the git tag of its
+repository: a release of the umbrella tags every module, publishes the source
+tarball and updates the vcpkg port by itself.
+
+> **Note:** the conda-forge package is being split into one package per module
+> and per tool, so that a project can install only what it uses:
+> `libsmspp` and `libsmspp-<acronym>` for the libraries, `smspp-<acronym>` for
+> the tools (see
+> [smspp-project-feedstock#26](https://github.com/conda-forge/smspp-project-feedstock/pull/26)).
+> `smspp-project` keeps installing everything.
+
+If you want to build SMS++ yourself, keep reading.
+
 ## One-shot install scripts
 
 ### Without cloning the repository
