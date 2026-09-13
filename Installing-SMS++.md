@@ -16,19 +16,46 @@ to *use* it, as opposed to developing it:
 
 | Where | What it gives | How |
 |-------|---------------|-----|
+| [PPA of the project](https://launchpad.net/~smspp/+archive/ubuntu/ppa) | one package per module and per tool, on Ubuntu | `sudo add-apt-repository ppa:smspp/ppa` and then `sudo apt install smspp-project` |
 | [conda-forge](https://anaconda.org/conda-forge/smspp-project) | the libraries and the command-line tools, on Linux, macOS and Windows | `conda install -c conda-forge smspp-project` |
+| [tap of the project](https://github.com/SMSpp-Project/homebrew-smspp) | the whole framework in one keg, on macOS and on Linux | `brew tap SMSpp-Project/smspp` and then `brew install smspp` |
 | [SMS++ vcpkg registry](Using-SMS++-with-vcpkg) | the libraries as a vcpkg port, one feature per module, for a project that consumes them | `vcpkg install "smspp[core,ucblock,milp]"` |
 
 Every package carries the version of its module, which is the git tag of its
 repository: a release of the umbrella tags every module, publishes the source
 tarball and updates the vcpkg port by itself.
 
-> **Note:** the conda-forge package is being split into one package per module
-> and per tool, so that a project can install only what it uses:
-> `libsmspp` and `libsmspp-<acronym>` for the libraries, `smspp-<acronym>` for
-> the tools (see
-> [smspp-project-feedstock#26](https://github.com/conda-forge/smspp-project-feedstock/pull/26)).
-> `smspp-project` keeps installing everything.
+### One package per module
+
+On the PPA, and on conda-forge once
+[smspp-project-feedstock#26](https://github.com/conda-forge/smspp-project-feedstock/pull/26)
+lands, the framework is not one package but one per module and one per tool,
+so that a project installs only what it uses:
+
+```sh
+sudo apt install smspp-project      # everything, libraries, headers and tools
+sudo apt install smspp-ucblock      # the Unit Commitment tool alone
+sudo apt install libsmspp-mcf-dev   # the headers of MCFBlock and its CMake
+```
+
+`libsmspp` and `libsmspp-<acronym>` hold the shared library of the core and of
+each module, with its SONAME in the name of the package;
+`libsmspp-<acronym>-dev` the headers and the CMake configuration that
+`find_package()` finds; `smspp-<acronym>` each command with its configuration
+files, its examples and its man page; and `smspp-project` installs them all.
+The acronyms are the short names of the modules: `ucblock`, `mcf`, `milp`,
+`bundle`, `sddp`, `svm`, and so on.
+
+A tool of a package finds its configuration files next to its own executable,
+so `ucblock_solver` and its fellows work out of the box, with no `-S` or `-B`:
+
+```sh
+ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
+```
+
+> **Note:** CPLEX, Gurobi and SCIP are not redistributable, so in every one of
+> these packages the MILP Solvers carry the HiGHS backend alone; a build
+> against the others is still the one of the sources.
 
 If you want to build SMS++ yourself, keep reading.
 
