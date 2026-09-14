@@ -21,6 +21,20 @@ to *use* it, as opposed to developing it:
 | [tap of the project](https://github.com/SMSpp-Project/homebrew-smspp) | the whole framework in one keg, on macOS and on Linux | `brew tap SMSpp-Project/smspp` and then `brew install smspp` |
 | [SMS++ vcpkg registry](Using-SMS++-with-vcpkg) | the libraries as a vcpkg port, one feature per module, for a project that consumes them | `vcpkg install "smspp[core,ucblock,milp]"` |
 
+In one glance:
+
+```sh
+sudo add-apt-repository ppa:smspp-project/smspp   # Ubuntu
+sudo apt install smspp-project                    # or smspp-ucblock, libsmspp-mcf-dev, ...
+
+conda install -c conda-forge smspp-project        # Linux, macOS, Windows
+
+brew tap SMSpp-Project/smspp                      # macOS, Linux
+brew install smspp
+
+vcpkg install "smspp[core,ucblock,milp]"          # from the sources, one feature per module
+```
+
 Every package carries the version of its module, which is the git tag of its
 repository: a release of the umbrella tags every module, publishes the source
 tarball and updates the vcpkg port by itself.
