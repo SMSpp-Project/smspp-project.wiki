@@ -16,7 +16,7 @@ to *use* it, as opposed to developing it:
 
 | Where | What it gives | How |
 |-------|---------------|-----|
-| [PPA of the project](https://launchpad.net/~smspp/+archive/ubuntu/ppa) | one package per module and per tool, on Ubuntu | `sudo add-apt-repository ppa:smspp/ppa` and then `sudo apt install smspp-project` |
+| [PPA of the project](https://launchpad.net/~smspp-project/+archive/ubuntu/smspp) | one package per module and per tool, on Ubuntu | `sudo add-apt-repository ppa:smspp-project/smspp` and then `sudo apt install smspp-project` |
 | [conda-forge](https://anaconda.org/conda-forge/smspp-project) | the libraries and the command-line tools, on Linux, macOS and Windows | `conda install -c conda-forge smspp-project` |
 | [tap of the project](https://github.com/SMSpp-Project/homebrew-smspp) | the whole framework in one keg, on macOS and on Linux | `brew tap SMSpp-Project/smspp` and then `brew install smspp` |
 | [SMS++ vcpkg registry](Using-SMS++-with-vcpkg) | the libraries as a vcpkg port, one feature per module, for a project that consumes them | `vcpkg install "smspp[core,ucblock,milp]"` |
