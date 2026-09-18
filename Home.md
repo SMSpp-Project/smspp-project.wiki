@@ -33,7 +33,7 @@ for a complete, narrative guide.
   architecture, how to build for development and how to contribute.
 - **[Creating a new module](Creating-a-new-module)** — bootstrap a new
   `Block`/`Solver` repository in the standard SMS++ layout from the
-  [ModuleTemplate](https://gitlab.com/smspp/moduletemplate) skeleton.
+  [ModuleTemplate](https://gitlab.com/smspp-develop/ModuleTemplate) skeleton.
 - **[GitLab CI/CD guide](SMS++-GitLab-Guide)** — how the pipelines, the GitLab
   Pages docs and the GitHub mirror are organized.
 

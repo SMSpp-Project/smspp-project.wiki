@@ -181,7 +181,7 @@ for a description of every suite.
 ## Creating a new module
 
 New `Block`/`Solver` repositories are not written from scratch: the
-[ModuleTemplate](https://gitlab.com/smspp/moduletemplate) repository is a
+[ModuleTemplate](https://gitlab.com/smspp-develop/ModuleTemplate) repository is a
 complete, compilable module skeleton (builds, CI, tests and boilerplate in
 the standard SMS++ layout) whose `init.sh` script renames everything after
 your module, wires its dependencies and registers it in the umbrella

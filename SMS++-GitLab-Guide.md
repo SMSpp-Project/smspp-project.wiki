@@ -21,7 +21,7 @@ Cloning the private build image and the umbrella uses the `SMSPP_DEPLOY_KEY`
 CI/CD variable (an SSH deploy key).
 
 New modules do not write this file by hand: the
-[ModuleTemplate](https://gitlab.com/smspp/moduletemplate) skeleton ships it
+[ModuleTemplate](https://gitlab.com/smspp-develop/ModuleTemplate) skeleton ships it
 ready-made, with the `-DBUILD_*` flags line as the only per-module bit (see
 [Creating a new module](Creating-a-new-module)).
 

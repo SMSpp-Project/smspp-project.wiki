@@ -6,13 +6,14 @@ wired into CTest, the GitLab and GitHub CI files, and the standard
 boilerplate (`LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.gitignore`).
 
 You do not have to reproduce any of this by hand: start from the
-**[ModuleTemplate](https://gitlab.com/smspp/moduletemplate)** repository,
-which is a complete, compilable module skeleton with a bootstrap script.
+**[ModuleTemplate](https://gitlab.com/smspp-develop/ModuleTemplate)** repository,
+which is a complete, compilable module skeleton with a bootstrap script; it
+is kept in the private `smspp-develop` group of the SMS++ developers.
 
 ## Usage
 
 ```sh
-git clone https://gitlab.com/smspp/moduletemplate.git MyNewBlock
+git clone https://gitlab.com/smspp-develop/ModuleTemplate.git MyNewBlock
 cd MyNewBlock
 ./init.sh --name MyNewBlock --author "Jane Doe"
 ```
