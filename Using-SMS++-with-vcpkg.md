@@ -46,8 +46,7 @@ versions/
 
 The complete dependency set that vcpkg pulls in for `smspp` is declared in
 [`ports/smspp/vcpkg.json`](https://gitlab.com/smspp/vcpkg-registry/-/blob/master/ports/smspp/vcpkg.json):
-Boost (including `boost-mpi`), `bzip2`, the COIN-OR libraries (`coin-or-clp`,
-`coin-or-osi`, `coinutils`), `eigen3`, `getopt`, `highs`, `liblemon`, `msmpi`
+Boost (including `boost-mpi`), `bzip2`, `eigen3`, `getopt`, `highs`, `liblemon`, `msmpi`
 (on Windows), `netcdf-cxx4`, `pthreads`, `stopt` and `zlib`. You do not need to
 list any of these yourself.
 
@@ -313,7 +312,7 @@ For comparison, the SMS++ umbrella consumes its own dependencies through vcpkg
 with the manifest at the repository root
 ([`vcpkg.json`](https://gitlab.com/smspp/smspp-project/-/blob/develop/vcpkg.json)).
 Note that the umbrella's manifest lists every dependency explicitly (Boost,
-COIN-OR, HiGHS, LEMON, netCDF, `stopt`, …) because it *builds* SMS++ rather than
+HiGHS, LEMON, netCDF, `stopt`, …) because it *builds* SMS++ rather than
 *consuming* the `smspp` port; when you consume the `smspp` port instead, listing
 `smspp` alone is enough. The umbrella routes only `stopt` to a registry (a
 StOpt-specific one), whereas a consumer of the `smspp` port routes both `smspp`

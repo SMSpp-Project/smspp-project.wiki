@@ -196,9 +196,6 @@ If a library is installed somewhere non-standard, point CMake at it with the mat
 | `HiGHS_ROOT`     | HiGHS root directory             |
 | `PIPSIPMPP_ROOT` | PIPS-IPM++ checkout root         |
 | `StOpt_ROOT`     | StOpt root directory             |
-| `CoinUtils_ROOT` | COIN-OR CoinUtils root directory |
-| `Osi_ROOT`       | COIN-OR Osi root directory       |
-| `Clp_ROOT`       | COIN-OR Clp root directory       |
 | `FastFlow_ROOT`  | FastFlow root directory          |
 | `Torch_ROOT`     | Torch (PyTorch C++ API) root directory |
 
@@ -226,15 +223,12 @@ SCIP_ROOT      = /opt/scip
 HiGHS_ROOT     = /opt/HiGHS
 PIPSIPMPP_ROOT = /opt/pips-ipmpp
 StOpt_ROOT     = /opt/StOpt
-CoinUtils_ROOT = /opt/coin-or
-Osi_ROOT       = /opt/coin-or
-Clp_ROOT       = /opt/coin-or
 Torch_ROOT     = /opt/torch
 ```
 
-The same override mechanism applies to the makefile-only sub-projects shipped inside some modules, namely `BundleSolver/NdoFiOracle/extlib/makefile-paths` and `MCFClassSolver/MCFClass/extlib/makefile-paths`. The [INSTALL scripts](Installing-SMS++#one-shot-install-scripts) generate all of these automatically when run with a non-default `--install-root`.
+The same override mechanism applies to the makefile-only sub-projects shipped inside some modules, namely `MCFClassSolver/MCFClass/extlib/makefile-paths`. The [INSTALL scripts](Installing-SMS++#one-shot-install-scripts) generate all of these automatically when run with a non-default `--install-root`.
 
-> **Windows / vcpkg:** on Windows the dependencies listed in the `vcpkg.json` manifest (Boost, HiGHS, StOpt, LEMON, the COIN-OR libraries, netCDF-C++, MS-MPI, …) are resolved by vcpkg in *manifest mode* at configure time. Point CMake at the vcpkg toolchain with `-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake`; the `*_ROOT` defaults in `makefile-default-paths-win` then point inside `C:/vcpkg/installed/x64-windows`. See the [installation guide](Installing-SMS++#windows) for the full Windows setup.
+> **Windows / vcpkg:** on Windows the dependencies listed in the `vcpkg.json` manifest (Boost, HiGHS, StOpt, LEMON, netCDF-C++, MS-MPI, …) are resolved by vcpkg in *manifest mode* at configure time. Point CMake at the vcpkg toolchain with `-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake`; the `*_ROOT` defaults in `makefile-default-paths-win` then point inside `C:/vcpkg/installed/x64-windows`. See the [installation guide](Installing-SMS++#windows) for the full Windows setup.
 
 ## Using the User Package Registry
 

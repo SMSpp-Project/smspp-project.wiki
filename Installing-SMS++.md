@@ -125,7 +125,6 @@ table below:
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
 | `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
 | `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
-| `--without-coinor` | *(via vcpkg)*     | skip COIN-OR installation                |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
@@ -134,7 +133,7 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 `-cplexInstaller <path>` on Windows. If no installer is provided, CPLEX is
 skipped and the build proceeds with the other solvers.
 
-> On Windows, HiGHS, StOpt and COIN-OR are pulled in unconditionally by
+> On Windows, HiGHS and StOpt are pulled in unconditionally by
 > vcpkg from the `vcpkg.json` manifest at configure time, so they don't
 > need (and don't have) a "skip" toggle. CPLEX, Gurobi, SCIP and Torch
 > are instead installed by `INSTALL.ps1` itself outside of vcpkg, hence
@@ -296,12 +295,6 @@ The [SMS++ core library] requires:
 Submodules add the following (nested) requirements:
 
 - [BundleSolver]
-    - [NDOSolver/FiOracle] — included as a sub-project of BundleSolver,
-      built with the umbrella by default. If installing BundleSolver
-      individually, install this first. Itself requires:
-        - [CoinUtils] (required by Clp and Osi);
-        - [Clp], [Osi] (optional for NDOSolver/FiOracle, needed by BundleSolver);
-        - [CPLEX] and/or [GUROBI] (optional Osi backends, used by BundleSolver).
     - [Torch] (the PyTorch C++ API) — optional, required by (and only
       by) BundleSolverML, which is built automatically when Torch is found.
 
@@ -442,15 +435,14 @@ scripts can run it for you when pointed at it with `--cplex-installer=<path>`
   `${INSTALL_ROOT}/CPLEX_Studio`);
 - Linux: `/opt/ibm/ILOG/CPLEX_Studio<ver>`;
 - Windows: `C:\IBM\ILOG\CPLEX_Studio<ver>` (space-free path **strongly
-  recommended** to avoid linking problems in the COIN-OR Osi
-  installation phase).
+  recommended**).
 
 > **Windows note:** the IBM installer defaults to
 > `C:\Program Files\IBM\...`. `INSTALL.ps1` moves the install under
 > `C:\IBM\ILOG\CPLEX_Studio` (space-free) and then walks every system
 > environment variable rewriting any reference to the old path via
 > `Update-EnvironmentVariables`. When installing manually, do the same
-> rename + update `PATH` so that the COIN-OR Osi build and SMS++ at
+> rename + update `PATH` so that SMS++ at
 > runtime can locate `cplex<ver>.dll`.
 >
 > **macOS note:** the CPLEX `.app` shipped inside the official zip is not
@@ -623,98 +615,6 @@ cmake --build /opt/pips-ipmpp/build -j$(nproc)
 If the checkout lives elsewhere, point the build at it with
 `PIPSIPMPP_ROOT` (CMake cache or environment variable, and
 `extlib/makefile-paths` for the makefile-based builds).
-
-### COIN-OR CoinUtils
-
-`INSTALL.sh` builds CoinUtils from source via `coinbrew` (the bzip2
-prerequisite goes through the system package manager):
-
-```sh
-# 1) prerequisite
-sudo apt install libbz2-dev                 # Debian/Ubuntu
-vcpkg install bzip2 --triplet x64-windows   # Windows
-# macOS provides bzip2 via the CLT
-
-# 2) coinbrew
-curl -O https://raw.githubusercontent.com/coin-or/coinbrew/master/coinbrew
-chmod u+x coinbrew
-./coinbrew build CoinUtils --latest-release \
-    --skip-dependencies --prefix=/opt/coin-or --tests=none
-```
-
-### COIN-OR Osi / Clp (with CPLEX and Gurobi)
-
-The pre-compiled Osi packages do **not** ship CPLEX support, which is
-required by BundleSolver; Clp packages depend on Osi, so they cannot be
-used either. You must build Osi (and consequently Clp) against your CPLEX
-and/or GUROBI install. Two options:
-
-- `coinbrew` (recommended);
-- manual build.
-
-#### coinbrew (Linux/macOS)
-
-```sh
-# point at your CPLEX install
-CPLEX_HOME=<cplex-studio-dir>/cplex
-CPLEX_LIB_DIR=$(ls -bd1 $CPLEX_HOME/lib/*/static_pic | tail -n1)
-
-# point at your GUROBI install
-GUROBI_HOME=<gurobi-dir>
-GUROBI_LIB_DIR=$(ls -bd1 $GUROBI_HOME/lib | tail -n1)
-GUROBI_INCLUDE_DIR=$(ls -bd1 $GUROBI_HOME/*/include | tail -n1)
-
-# Linux
-GUROBI_VERSION=$(ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.so$' \
-                 | sed -E 's/^libgurobi([0-9]+)\.so$/\1/' | head -n1)
-./coinbrew build Osi --latest-release --skip-dependencies \
-    --prefix=/opt/coin-or --tests=none \
-    --with-cplex \
-    --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lpthread -lm" \
-    --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-    --with-gurobi \
-    --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" \
-    --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-
-# macOS (add --disable-cplex-libcheck / --disable-gurobi-libcheck)
-GUROBI_VERSION=$(ls $GUROBI_LIB_DIR | grep -E '^libgurobi[0-9]+\.dylib$' \
-                 | sed -E 's/^libgurobi([0-9]+)\.dylib$/\1/' | head -n1)
-./coinbrew build Osi --latest-release --skip-dependencies \
-    --prefix=/opt/coin-or --tests=none \
-    --with-cplex \
-    --with-cplex-lib="-L$CPLEX_LIB_DIR -lcplex -lm" --disable-cplex-libcheck \
-    --with-cplex-incdir="$CPLEX_HOME/include/ilcplex" \
-    --with-gurobi \
-    --with-gurobi-lib="-L$GUROBI_LIB_DIR -lgurobi$GUROBI_VERSION" --disable-gurobi-libcheck \
-    --with-gurobi-incdir="$GUROBI_INCLUDE_DIR"
-
-# then Clp
-./coinbrew build Clp --latest-release --skip-dependencies \
-    --prefix=/opt/coin-or --tests=none
-```
-
-> **Note (macOS):** the `configure` script may not be able to validate the
-> CPLEX library through the `CPXgetstat()` symbol. If the `--with-cplex-lib`
-> / `--with-gurobi-lib` flags are correct, suppress the check with
-> `--disable-cplex-libcheck` / `--disable-gurobi-libcheck`.
-
-#### vcpkg (Windows)
-
-`INSTALL.ps1` enables the CPLEX/Gurobi interfaces by generating an
-**overlay port** for `coin-or-osi`, patching its `portfile.cmake` to
-swap `--without-cplex`/`--without-gurobi` with the matching
-`--with-cplex`/`--with-gurobi` blocks (pointing at
-`C:\IBM\ILOG\CPLEX_Studio` and `C:\gurobi`), then runs `vcpkg install`
-through the overlay:
-
-```powershell
-$env:VCPKG_OVERLAY_PORTS = 'C:\vcpkg\overlays\ports'
-vcpkg install coin-or-osi coin-or-clp glpk pybind11 --triplet x64-windows
-```
-
-The overlay path keeps the upstream `C:\vcpkg\ports\coin-or-osi` clean
-(immune to `git pull`). See the function block around `coin-or-osi` in
-`INSTALL.ps1` for the exact patching logic.
 
 ### StOpt
 
@@ -916,8 +816,8 @@ Two paths, depending on how many modules you need:
 
 3. *Optional, makefile-based builds:* if you installed the requirements
    to non-default paths, override them in `extlib/makefile-paths` (this
-   file is `.gitignore`-d). Same for `BundleSolver/NdoFiOracle/extlib/makefile-paths`
-   and `MCFClassSolver/MCFClass/extlib/makefile-paths`. `INSTALL.sh` generates
+   file is `.gitignore`-d). Same for
+   `MCFClassSolver/MCFClass/extlib/makefile-paths`. `INSTALL.sh` generates
    these automatically when `--install-root` is non-default. Example:
 
    ```make
@@ -927,9 +827,6 @@ Two paths, depending on how many modules you need:
    HiGHS_ROOT     = /opt/HiGHS
    PIPSIPMPP_ROOT = /opt/pips-ipmpp
    StOpt_ROOT     = /opt/StOpt
-   CoinUtils_ROOT = /opt/coin-or
-   Osi_ROOT       = /opt/coin-or
-   Clp_ROOT       = /opt/coin-or
    Torch_ROOT     = /opt/torch
    ```
 
@@ -1024,7 +921,6 @@ sudo sh -c "echo '${CPLEX_HOME}/lib/x86-64_linux/static_pic' > /etc/ld.so.conf.d
 sudo sh -c "echo '${GUROBI_HOME}/lib'                        > /etc/ld.so.conf.d/gurobi.conf"
 sudo sh -c "echo '${SCIP_ROOT}/lib'                          > /etc/ld.so.conf.d/scip.conf"
 sudo sh -c "echo '${HiGHS_ROOT}/lib'                         > /etc/ld.so.conf.d/highs.conf"
-sudo sh -c "echo '${CoinOr_ROOT}/lib'                        > /etc/ld.so.conf.d/coin-or.conf"
 sudo sh -c "echo '${StOpt_ROOT}/lib'                         > /etc/ld.so.conf.d/stopt.conf"
 sudo sh -c "echo '${Torch_ROOT}/lib'                         > /etc/ld.so.conf.d/torch.conf"
 sudo sh -c "echo '${SMSPP_ROOT}/lib'                         > /etc/ld.so.conf.d/smspp.conf"
@@ -1143,11 +1039,6 @@ For project-level installation issues, or to propose a new module,
 [Test Environment]:    https://gitlab.com/smspp/test-env
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
 
-[NDOSolver/FiOracle]:  https://gitlab.com/frangio68/ndosolver_fioracle_project
-[coinbrew]:            https://coin-or.github.io/coinbrew/
-[Osi]:                 https://github.com/coin-or/Osi
-[Clp]:                 https://github.com/coin-or/Clp
-[CoinUtils]:           https://github.com/coin-or/CoinUtils
 [StOpt]:               https://gitlab.com/stochastic-control/StOpt
 
 [Boost]:               https://www.boost.org/
