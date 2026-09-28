@@ -86,6 +86,7 @@ The available flags are:
 | `BUILD_MultiStageStochasticBlock`          | Multi-stage stochastic aggregation |
 | `BUILD_SVMBlock`                           | Support Vector Machine training |
 | `BUILD_SingleFlowDCRBlock`                 | Delay-Constrained Routing |
+| `BUILD_SATBlock`                           | Satisfiability and weighted MaxSAT |
 
 **Solvers**
 

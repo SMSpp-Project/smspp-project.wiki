@@ -30,7 +30,7 @@ The submodules fall into a few groups:
   `MCFBlock`, `MMCFBlock`, `LukFiBlock`, `StochasticBlock`, `SDDPBlock`,
   `CapacitatedFacilityLocationBlock`, `InvestmentBlock`,
   `TwoStageStochasticBlock`, `MultiStageStochasticBlock`,
-  `PolyhedralFunctionBlock`, `SVMBlock`, `SingleFlowDCRBlock`.
+  `PolyhedralFunctionBlock`, `SVMBlock`, `SingleFlowDCRBlock`, `SATBlock`.
 - **Solvers** — algorithm implementations, e.g. `MILPSolver` (wrapping CPLEX,
   Gurobi, SCIP and HiGHS), `BundleSolver`, `LagrangianDualSolver`,
   `FrankWolfeSolver`, `BendersDecompositionSolver`, `MCFClassSolver`,

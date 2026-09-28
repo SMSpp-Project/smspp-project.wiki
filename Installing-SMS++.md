@@ -125,6 +125,8 @@ table below:
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
 | `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
 | `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
+| `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
+| `--without-minisat` | *(not supported)* | skip MiniSat installation               |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
@@ -325,6 +327,16 @@ Submodules add the following (nested) requirements:
       Solver included, needs nothing beyond the core.
     - [LIBLINEAR] — optional, and only needed by its LIBLINEARSolver, which
       is built when LIBLINEAR is found.
+
+- [SATBlock]
+    - [CaDiCaL] — optional, and only needed by its CaDiCaLSATSolver, which is
+      built when CaDiCaL is found.
+    - [MiniSat] — optional, and only needed by its MiniSATSolver, which is
+      built when MiniSat is found.
+
+  Everything else in the module, SATSolver and the weighted MaxSAT by OLL
+  included, needs nothing beyond the core, but it has nothing to solve with
+  unless at least one of the two is there.
 
 - [SDDPBlock]
     - [StOpt] which in turn requires
@@ -711,6 +723,72 @@ vcpkg install liblinear --triplet x64-windows
 > into `/usr/include`, the others into a directory of their own, and both are
 > searched. If yours is elsewhere, point `LIBLINEAR_ROOT` at the prefix.
 
+### CaDiCaL
+
+[CaDiCaL] is required by (and only by) the `CaDiCaLSATSolver` of SATBlock;
+the module is built anyway when CaDiCaL is not found, only without that
+Solver. `INSTALL.sh` takes it from the package manager where there is a
+package, and otherwise builds release **3.0.1** from its source.
+
+*macOS*:
+
+```sh
+brew install cadical
+```
+
+*Debian/Ubuntu* (the package is there from Debian 13 and Ubuntu 25.04 on):
+
+```sh
+sudo apt install libcadical-dev
+```
+
+*From its source*, anywhere else (Windows excepted, where CaDiCaL does not
+build):
+
+```sh
+git clone --branch rel-3.0.1 https://github.com/arminbiere/cadical.git
+cd cadical
+./configure -fPIC
+make -j
+```
+
+> CaDiCaL installs nothing: its source tree, with `src/cadical.hpp` and
+> `build/libcadical.a`, is found as it is, as an installed CaDiCaL
+> (`include/cadical.hpp` and `lib/libcadical`) is. Point `CADICAL_ROOT` at the
+> one you have. `-fPIC` lets the library be linked into a shared SATBlock.
+
+### MiniSat
+
+[MiniSat] is required by (and only by) the `MiniSATSolver` of SATBlock; the
+module is built anyway when MiniSat is not found, only without that Solver.
+No distribution packages its library but Homebrew, hence `INSTALL.sh` builds
+it from its source on Linux.
+
+*macOS*:
+
+```sh
+brew install minisat
+```
+
+*From its source*, anywhere else:
+
+```sh
+git clone --branch releases/2.2.1 https://github.com/stp/minisat.git
+cd minisat
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      -DCMAKE_INSTALL_PREFIX=/opt/minisat
+cmake --build build -j
+sudo cmake --install build
+```
+
+> The `stp/minisat` fork, the one Homebrew packages, compiles with the recent
+> compilers as it is; `CMAKE_POLICY_VERSION_MINIMUM` lets CMake 4 accept the
+> 2.6 its `CMakeLists.txt` asks for. A MiniSat of the original repository is
+> found too: its `minisat/core/SolverTypes.h`, which the recent compilers
+> reject, is corrected by SATBlock in a private copy. Point `MINISAT_ROOT` at
+> the prefix if it is not `/opt/minisat`.
+
 ### Torch
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
@@ -828,6 +906,8 @@ Two paths, depending on how many modules you need:
    PIPSIPMPP_ROOT = /opt/pips-ipmpp
    StOpt_ROOT     = /opt/StOpt
    Torch_ROOT     = /opt/torch
+   CADICAL_ROOT   = /usr
+   MINISAT_ROOT   = /opt/minisat
    ```
 
 4. Configure with CMake:
@@ -923,6 +1003,7 @@ sudo sh -c "echo '${SCIP_ROOT}/lib'                          > /etc/ld.so.conf.d
 sudo sh -c "echo '${HiGHS_ROOT}/lib'                         > /etc/ld.so.conf.d/highs.conf"
 sudo sh -c "echo '${StOpt_ROOT}/lib'                         > /etc/ld.so.conf.d/stopt.conf"
 sudo sh -c "echo '${Torch_ROOT}/lib'                         > /etc/ld.so.conf.d/torch.conf"
+sudo sh -c "echo '${MINISAT_ROOT}/lib'                       > /etc/ld.so.conf.d/minisat.conf"
 sudo sh -c "echo '${SMSPP_ROOT}/lib'                         > /etc/ld.so.conf.d/smspp.conf"
 sudo ldconfig
 ```
@@ -1035,6 +1116,7 @@ For project-level installation issues, or to propose a new module,
 [MCFClassSolver]:      https://gitlab.com/smspp/mcfclasssolver
 [SDDPBlock]:           https://gitlab.com/smspp/sddpblock
 [SVMBlock]:            https://gitlab.com/smspp/svmblock
+[SATBlock]:            https://gitlab.com/smspp/satblock
 [MILPSolver]:          https://gitlab.com/smspp/milpsolver
 [Test Environment]:    https://gitlab.com/smspp/test-env
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
@@ -1057,6 +1139,8 @@ For project-level installation issues, or to propose a new module,
 [Torch]:               https://pytorch.org/get-started/locally/
 [LIBSVM]:              https://www.csie.ntu.edu.tw/~cjlin/libsvm/
 [LIBLINEAR]:           https://www.csie.ntu.edu.tw/~cjlin/liblinear/
+[CaDiCaL]:             https://github.com/arminbiere/cadical
+[MiniSat]:             https://github.com/stp/minisat
 
 [GCC]:                 https://gcc.gnu.org/
 [Clang]:               https://clang.llvm.org/

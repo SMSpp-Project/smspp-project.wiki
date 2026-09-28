@@ -21,11 +21,14 @@ that exposes two ports:
 |---------|---------|-----------------------------------------------|
 | `smspp` | 0.6.0   | <https://gitlab.com/smspp/smspp-project>      |
 | `stopt` | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
+| `cadical` | 3.0.1 | <https://github.com/arminbiere/cadical>       |
 
-`stopt` (StOpt) is a dependency of `smspp` that is **not** available in the
-default vcpkg registry, so it is hosted here too. This means a project depending
-on `smspp` routes **both** packages to this single registry and needs no other
-custom registry for SMS++.
+`stopt` (StOpt) and `cadical` (CaDiCaL, the SAT solver of the `sat` feature)
+are dependencies of `smspp` that are **not** available in the default vcpkg
+registry, so they are hosted here too. This means a project depending on
+`smspp` routes these packages to this single registry and needs no other
+custom registry for SMS++. `cadical` is built as a static library, and not on
+Windows, where CaDiCaL does not build: there SATBlock has no SAT solver.
 
 The registry has the standard vcpkg layout:
 
@@ -78,6 +81,7 @@ builds only the modules it uses:
 | `mssb` | MultiStageStochasticBlock | `srs` | ScenarioReductionSolver |
 | `sddp` | SDDPBlock | `svm` | SVMBlock |
 | `investment` | InvestmentBlock | `sfdcr` | SingleFlowDCRBlock |
+| `sat` | SATBlock | | |
 
 A feature brings in the features of the modules it needs, e.g. `investment`
 those of `sddp`, `tssb` and `ucblock`. The extra feature `tools` builds the
@@ -145,7 +149,8 @@ In the root of your project, create a `vcpkg.json` that:
         "baseline": "<commit-SHA-of-the-registry>",
         "packages": [
           "smspp",
-          "stopt"
+          "stopt",
+          "cadical"
         ]
       }
     ]
@@ -161,9 +166,10 @@ Key points:
   above, which turns the default features off and lists the ones you want.
 * **`configuration.registries`** — the `git` registry entry tells vcpkg that the
   named `packages` must be resolved from the SMS++ registry instead of the
-  default vcpkg registry. `stopt` **must** appear in this `packages` list
-  alongside `smspp`, because it is not in the default registry; if you omit it,
-  vcpkg will fail to find `stopt` when resolving `smspp`'s dependencies.
+  default vcpkg registry. `stopt` and `cadical` **must** appear in this
+  `packages` list alongside `smspp`, because they are not in the default
+  registry; if you omit them, vcpkg will fail to find them when resolving
+  `smspp`'s dependencies.
 * **`baseline`** (inside the registry entry) — the **full commit SHA** of the
   SMS++ registry repository to pin to (see [Step 2](#step-2--pick-the-registry-baseline)).
 * **`builtin-baseline`** — the commit SHA of *your vcpkg checkout* used to pin
