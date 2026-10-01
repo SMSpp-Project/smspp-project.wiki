@@ -28,7 +28,8 @@ Install it with `pip install pysmspp` and follow the docs above.
 [PyPSA](https://pypsa.org) — the widely used energy-system modelling
 framework — and SMS++: it converts a PyPSA network into the corresponding
 SMS++ instance, so you can model an energy system in PyPSA and solve it with
-SMS++'s structure-exploiting algorithms.
+SMS++'s structure-exploiting algorithms. It is also shipped as the
+[`pypsa2smspp`](https://gitlab.com/smspp/smspp-project) submodule of this project.
 
 - 📖 Documentation: <https://pypsa2smspp.readthedocs.io>
 - 🧩 A worked capacity-expansion example built from a PyPSA network:

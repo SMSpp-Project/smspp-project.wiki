@@ -37,7 +37,8 @@ The submodules fall into a few groups:
   `FrankWolfeSolver`, `BendersDecompositionSolver`, `MCFClassSolver`,
   `MCFLemonSolver`, `BranchAndXSolver`, `ScenarioReductionSolver`.
 - **Support** — `tools/` (command-line utilities), `tests/` (system tests),
-  `vcpkg-registry/` (Windows packaging) and the `pySMSpp` Python interface.
+  `vcpkg-registry/` (Windows packaging), the `pySMSpp` Python interface and
+  `pypsa2smspp`, the translator of PyPSA networks into SMS++ models.
 
 Each Block/Solver submodule follows the same internal layout: `include/`,
 `src/`, `lib/`, `test/`, `tools/`, a `CMakeLists.txt` and makefiles.
@@ -108,7 +109,15 @@ git submodule update --init SMS++ MILPSolver tools   # etc.
 > **Note:** each submodule is checked out at the commit pinned by the umbrella,
 > which leaves it in a *detached HEAD* state. Before committing inside a
 > submodule, `cd` into it and check out its `develop` branch so your work lands
-> on a branch rather than on a detached commit.
+> on a branch rather than on a detached commit. The two Python submodules,
+> `pySMSpp` and `pypsa2smspp`, live on GitHub and their branch is `main`
+> rather than `develop`, so that a checkout of the branches of all the
+> submodules at once reads
+>
+> ```sh
+> git submodule foreach --recursive "git checkout develop || git checkout master || git checkout main"
+> git submodule foreach --recursive "git pull"
+> ```
 
 To pull the latest tracked commits later:
 

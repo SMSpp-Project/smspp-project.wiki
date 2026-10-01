@@ -52,8 +52,8 @@ The mirror is implemented entirely in CI, with two complementary mechanisms:
 - a **`mirror_all`** orchestrator job in the umbrella that mirrors *every*
   submodule first and the umbrella last, so a `--recurse-submodules` clone of
   the GitHub mirror is always consistent. It runs on a schedule or manually, and
-  skips repositories that are not hosted on GitLab (e.g. the `pySMSpp` submodule,
-  which lives on GitHub) and the wiki.
+  skips repositories that are not hosted on GitLab (the `pySMSpp` and
+  `pypsa2smspp` submodules, which live on GitHub) and the wiki.
 
 Both jobs are guarded by `if: '$GITHUB_MIRROR_TOKEN && …'`, so they only run when
 the **group-level** CI/CD variable `GITHUB_MIRROR_TOKEN` (a GitHub token with
