@@ -87,6 +87,7 @@ The available flags are:
 | `BUILD_SVMBlock`                           | Support Vector Machine training |
 | `BUILD_SingleFlowDCRBlock`                 | Delay-Constrained Routing |
 | `BUILD_SATBlock`                           | Satisfiability and weighted MaxSAT |
+| `BUILD_SatellitesBlock`                    | Satellite Constellation Design |
 
 **Solvers**
 

@@ -81,7 +81,7 @@ builds only the modules it uses:
 | `mssb` | MultiStageStochasticBlock | `srs` | ScenarioReductionSolver |
 | `sddp` | SDDPBlock | `svm` | SVMBlock |
 | `investment` | InvestmentBlock | `sfdcr` | SingleFlowDCRBlock |
-| `sat` | SATBlock | | |
+| `sat` | SATBlock | `satellites` | SatellitesBlock |
 
 A feature brings in the features of the modules it needs, e.g. `investment`
 those of `sddp`, `tssb` and `ucblock`. The extra feature `tools` builds the
