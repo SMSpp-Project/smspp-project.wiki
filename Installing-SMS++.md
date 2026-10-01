@@ -127,6 +127,7 @@ table below:
 | `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
 | `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
 | `--without-minisat` | *(not supported)* | skip MiniSat installation               |
+| `--without-record` | *(not supported)* | skip RECORD installation                 |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
@@ -295,6 +296,16 @@ The [SMS++ core library] requires:
 - OpenMP (optional, but used by many submodules)
 
 Submodules add the following (nested) requirements:
+
+- [BinaryKnapsackBlock]
+    - [RECORD] — optional, and only needed by its RECORDBinaryKnapsackSolver,
+      which is built when the source of RECORD is found.
+    - [COMBO] — optional, and only needed by its COMBOBinaryKnapsackSolver,
+      which is built when the source of COMBO is found; it is for academic or
+      non-commercial use only, and no script installs it.
+
+  Everything else in the module, CoreDPBinaryKnapsackSolver included, needs
+  nothing beyond the core.
 
 - [BundleSolver]
     - [Torch] (the PyTorch C++ API) — optional, required by (and only
@@ -789,6 +800,35 @@ sudo cmake --install build
 > reject, is corrected by SATBlock in a private copy. Point `MINISAT_ROOT` at
 > the prefix if it is not `/opt/minisat`.
 
+### RECORD
+
+[RECORD] is required by (and only by) the `RECORDBinaryKnapsackSolver` of
+BinaryKnapsackBlock; the module is built anyway when RECORD is not found, only
+without that Solver. RECORD is a single source file, which BinaryKnapsackBlock
+compiles itself: nothing has to be built or installed, and only the `source/`
+directory of its repository is needed (the repository also holds a large set
+of benchmark data). `INSTALL.sh` checks it out in `/opt/record` on Linux and in
+`/Library/record` on macOS; anywhere else:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://gitlab.com/renanfernandofranco/record.git /opt/record
+git -C /opt/record sparse-checkout set source
+```
+
+> RECORD is found in `RECORD_ROOT`, in the environment variable of the same
+> name, or in the default path above. It uses POSIX clocks, hence it is not
+> available with MSVC.
+
+### COMBO
+
+[COMBO] is required by (and only by) the `COMBOBinaryKnapsackSolver` of
+BinaryKnapsackBlock. Its authors distribute it as `combo.c` and `combo.h` for
+academic or non-commercial use only, hence no script installs it: whoever may
+use it downloads the two files into a directory and points `COMBO_ROOT` at it
+(or puts them in `/opt/combo`, or `/Library/combo` on macOS). The module uses
+them as they are, but for the type of the products of profits and weights,
+which a private copy widens to a 128-bit integer (not available with MSVC).
+
 ### Torch
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
@@ -1111,6 +1151,7 @@ For project-level installation issues, or to propose a new module,
 
 [SMS++ project]:       https://gitlab.com/smspp/smspp-project
 [SMS++ core library]:  https://gitlab.com/smspp/smspp
+[BinaryKnapsackBlock]: https://gitlab.com/smspp/binaryknapsackblock
 [BundleSolver]:        https://gitlab.com/smspp/bundlesolver
 [MCFBlock]:            https://gitlab.com/smspp/mcfblock
 [MCFClassSolver]:      https://gitlab.com/smspp/mcfclasssolver
@@ -1141,6 +1182,8 @@ For project-level installation issues, or to propose a new module,
 [LIBLINEAR]:           https://www.csie.ntu.edu.tw/~cjlin/liblinear/
 [CaDiCaL]:             https://github.com/arminbiere/cadical
 [MiniSat]:             https://github.com/stp/minisat
+[RECORD]:              https://gitlab.com/renanfernandofranco/record
+[COMBO]:               https://hjemmesider.diku.dk/~pisinger/codes.html
 
 [GCC]:                 https://gcc.gnu.org/
 [Clang]:               https://clang.llvm.org/
