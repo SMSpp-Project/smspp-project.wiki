@@ -93,7 +93,7 @@ The available flags are:
 
 | Flag                               | Module |
 | ---------------------------------- | ------ |
-| `BUILD_MILPSolver`                 | MILP/MIQP via HiGHS, SCIP, CPLEX, Gurobi, PIPS-IPM++ |
+| `BUILD_MILPSolver`                 | MILP/MIQP via HiGHS, SCIP, CPLEX, Gurobi, PIPS-IPM++, DAQP |
 | `BUILD_BranchAndXSolver`           | Branch-and-X solver |
 | `BUILD_BendersDecompositionSolver` | Benders decomposition |
 | `BUILD_BundleSolver`               | Bundle / nondifferentiable optimization |
@@ -141,7 +141,7 @@ Each module flag automatically pulls in the modules it depends on, so you never 
 
 Whenever any module is enabled, the [SMS++ core library] is built as well, since every module depends on it.
 
-> **MILP back-ends:** enabling `BUILD_MILPSolver` builds whichever of the interchangeable solver back-ends are found on your system — `HiGHSMILPSolver` ([HiGHS](https://highs.dev)), `SCIPMILPSolver` ([SCIP](https://scipopt.org)), `CPXMILPSolver` ([CPLEX](https://www.ibm.com/products/ilog-cplex-optimization-studio)), `GRBMILPSolver` ([Gurobi](https://www.gurobi.com)) and, on Linux only, `PIPSMILPSolver` ([PIPS-IPM++](https://gitlab.com/pips-ipmpp/pips-ipmpp), LP problems only). At least one of them must be installed; see the [installation guide](Installing-SMS++#cplex) for how to install them.
+> **MILP back-ends:** enabling `BUILD_MILPSolver` builds whichever of the interchangeable solver back-ends are found on your system — `HiGHSMILPSolver` ([HiGHS](https://highs.dev)), `SCIPMILPSolver` ([SCIP](https://scipopt.org)), `CPXMILPSolver` ([CPLEX](https://www.ibm.com/products/ilog-cplex-optimization-studio)), `GRBMILPSolver` ([Gurobi](https://www.gurobi.com)), `DAQPMILPSolver` ([DAQP](https://github.com/darnstrom/daqp), convex QP and LP problems with linear constraints, dense) and, on Linux only, `PIPSMILPSolver` ([PIPS-IPM++](https://gitlab.com/pips-ipmpp/pips-ipmpp), LP problems only). At least one of them must be installed; see the [installation guide](Installing-SMS++#cplex) for how to install them.
 
 ## Build the system tests
 
@@ -197,6 +197,7 @@ If a library is installed somewhere non-standard, point CMake at it with the mat
 | `SCIP_ROOT`      | SCIP root directory              |
 | `HiGHS_ROOT`     | HiGHS root directory             |
 | `PIPSIPMPP_ROOT` | PIPS-IPM++ checkout root         |
+| `DAQP_ROOT`      | DAQP root directory              |
 | `StOpt_ROOT`     | StOpt root directory             |
 | `FastFlow_ROOT`  | FastFlow root directory          |
 | `Torch_ROOT`     | Torch (PyTorch C++ API) root directory |
@@ -224,6 +225,7 @@ GUROBI_ROOT    = /opt/gurobi
 SCIP_ROOT      = /opt/scip
 HiGHS_ROOT     = /opt/HiGHS
 PIPSIPMPP_ROOT = /opt/pips-ipmpp
+DAQP_ROOT      = /opt/daqp
 StOpt_ROOT     = /opt/StOpt
 Torch_ROOT     = /opt/torch
 ```

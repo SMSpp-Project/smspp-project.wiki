@@ -68,8 +68,8 @@ ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
 ```
 
 > **Note:** CPLEX, Gurobi and SCIP are not redistributable, so in every one of
-> these packages the MILP Solvers carry the HiGHS backend alone; a build
-> against the others is still the one of the sources.
+> these packages the MILP Solvers carry the HiGHS and DAQP backends alone; a
+> build against the others is still the one of the sources.
 
 If you want to build SMS++ yourself, keep reading.
 
@@ -120,6 +120,7 @@ table below:
 | `--without-scip`   | `-withoutSCIP`    | skip SCIP installation                   |
 | `--without-highs`  | *(via vcpkg)*     | skip HiGHS installation                  |
 | `--without-pips`   | *(not supported)* | skip PIPS-IPM++ installation (Linux only)|
+| `--without-daqp`   | *(via vcpkg)*     | skip DAQP installation                   |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
@@ -136,11 +137,13 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 `-cplexInstaller <path>` on Windows. If no installer is provided, CPLEX is
 skipped and the build proceeds with the other solvers.
 
-> On Windows, HiGHS and StOpt are pulled in unconditionally by
+> On Windows, HiGHS, DAQP and StOpt are pulled in unconditionally by
 > vcpkg from the `vcpkg.json` manifest at configure time, so they don't
-> need (and don't have) a "skip" toggle. CPLEX, Gurobi, SCIP and Torch
-> are instead installed by `INSTALL.ps1` itself outside of vcpkg, hence
-> the per-dependency opt-out flags above.
+> need (and don't have) a "skip" toggle; DAQP, which the default registry
+> of vcpkg does not carry, comes from the
+> [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
+> Gurobi, SCIP and Torch are instead installed by `INSTALL.ps1` itself
+> outside of vcpkg, hence the per-dependency opt-out flags above.
 >
 > `-updatevcpkg` rewrites the `"builtin-baseline"` field in `vcpkg.json`
 > to the current `git rev-parse HEAD` of `C:\vcpkg`. Use it when your
@@ -331,6 +334,11 @@ Submodules add the following (nested) requirements:
   back-end (LP problems only, Linux only): an MPI-parallel interior-point
   solver for block-structured LPs, fully open-source when built with
   MUMPS as inner linear solver.
+
+  Optionally, [DAQP] provides the additional `DAQPMILPSolver` back-end
+  (convex QP and LP problems with linear constraints, dense, no integer
+  variables): a dual active-set solver, which restarts each solve from the
+  working set of the previous one; INSTALL.sh builds its latest release.
 
 - [SVMBlock]
     - [LIBSVM] — optional, and only needed by its LIBSVMSolver, which is
@@ -605,6 +613,34 @@ cmake --install build
 > **Linux note:** if HiGHS is not found at runtime:
 > ```sh
 > sudo sh -c "echo '/opt/HiGHS/lib' > /etc/ld.so.conf.d/highs.conf"
+> sudo ldconfig
+> ```
+> `INSTALL.sh` writes this file automatically when run with sudo.
+
+### DAQP
+
+Build from source, from its latest release. Recommended default paths:
+- macOS: `/Library/daqp`;
+- Linux: `/opt/daqp`;
+- Windows: `C:\vcpkg\installed\x64-windows` (from vcpkg, see below).
+
+```sh
+git clone https://github.com/darnstrom/daqp.git /opt/daqp
+cd /opt/daqp
+git checkout "$(git describe --tags --abbrev=0)"   # the latest release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/daqp
+cmake --build build -j$(nproc)
+sudo cmake --install build
+```
+
+DAQP puts its headers in `include/daqp` and its library in `lib` under the
+install prefix, where `DAQP_ROOT` has to point. On Windows `INSTALL.ps1`
+takes it from the [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry)
+through `vcpkg.json`, as it does with HiGHS.
+
+> **Linux note:** if DAQP is not found at runtime:
+> ```sh
+> sudo sh -c "echo '/opt/daqp/lib' > /etc/ld.so.conf.d/daqp.conf"
 > sudo ldconfig
 > ```
 > `INSTALL.sh` writes this file automatically when run with sudo.
@@ -1177,6 +1213,7 @@ For project-level installation issues, or to propose a new module,
 [SCIP]:                https://scipopt.org/index.php
 [HiGHS]:               https://highs.dev/
 [PIPS-IPM++]:          https://gitlab.com/pips-ipmpp/pips-ipmpp
+[DAQP]:                https://github.com/darnstrom/daqp
 [Torch]:               https://pytorch.org/get-started/locally/
 [LIBSVM]:              https://www.csie.ntu.edu.tw/~cjlin/libsvm/
 [LIBLINEAR]:           https://www.csie.ntu.edu.tw/~cjlin/liblinear/

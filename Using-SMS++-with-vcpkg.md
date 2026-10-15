@@ -15,16 +15,18 @@ already-installed SMS++, see [Getting started](Getting-Started-with-SMS++).
 
 The registry lives at <https://gitlab.com/smspp/vcpkg-registry.git>. It is a
 [vcpkg git registry](https://learn.microsoft.com/vcpkg/produce/publish-to-a-git-registry)
-that exposes two ports:
+that exposes these ports:
 
 | Port    | Version | Upstream                                      |
 |---------|---------|-----------------------------------------------|
 | `smspp` | 0.6.0   | <https://gitlab.com/smspp/smspp-project>      |
 | `stopt` | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
 | `cadical` | 3.0.1 | <https://github.com/arminbiere/cadical>       |
+| `daqp`  | 0.10.3  | <https://github.com/darnstrom/daqp>           |
 
-`stopt` (StOpt) and `cadical` (CaDiCaL, the SAT solver of the `sat` feature)
-are dependencies of `smspp` that are **not** available in the default vcpkg
+`stopt` (StOpt), `cadical` (CaDiCaL, the SAT solver of the `sat` feature) and
+`daqp` (DAQP, the QP solver of the `milp` feature next to HiGHS) are
+dependencies of `smspp` that are **not** available in the default vcpkg
 registry, so they are hosted here too. This means a project depending on
 `smspp` routes these packages to this single registry and needs no other
 custom registry for SMS++. `cadical` is built as a static library, and not on
@@ -150,7 +152,8 @@ In the root of your project, create a `vcpkg.json` that:
         "packages": [
           "smspp",
           "stopt",
-          "cadical"
+          "cadical",
+          "daqp"
         ]
       }
     ]
@@ -166,7 +169,7 @@ Key points:
   above, which turns the default features off and lists the ones you want.
 * **`configuration.registries`** — the `git` registry entry tells vcpkg that the
   named `packages` must be resolved from the SMS++ registry instead of the
-  default vcpkg registry. `stopt` and `cadical` **must** appear in this
+  default vcpkg registry. `stopt`, `cadical` and `daqp` **must** appear in this
   `packages` list alongside `smspp`, because they are not in the default
   registry; if you omit them, vcpkg will fail to find them when resolving
   `smspp`'s dependencies.
