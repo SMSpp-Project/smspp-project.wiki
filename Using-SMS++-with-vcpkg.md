@@ -84,6 +84,7 @@ builds only the modules it uses:
 | `sddp` | SDDPBlock | `svm` | SVMBlock |
 | `investment` | InvestmentBlock | `sfdcr` | SingleFlowDCRBlock |
 | `sat` | SATBlock | `satellites` | SatellitesBlock |
+| `mkab` | MultiKnapsackAssignBlock | `subgrad` | SubGradSolver |
 
 A feature brings in the features of the modules it needs, e.g. `investment`
 those of `sddp`, `tssb` and `ucblock`. The extra feature `tools` builds the
