@@ -27,7 +27,7 @@ ready-made, with the `-DBUILD_*` flags line as the only per-module bit (see
 
 ## Umbrella pipeline
 
-The umbrella `.gitlab-ci.yml` adds two project-level jobs:
+The umbrella `.gitlab-ci.yml` adds these project-level jobs:
 
 - **pages** — builds the Doxygen [API reference](https://smspp.gitlab.io/smspp-project)
   and the MkDocs [User Manual](https://smspp.gitlab.io/smspp-project/manual/) and
@@ -35,6 +35,18 @@ The umbrella `.gitlab-ci.yml` adds two project-level jobs:
 - **release_job** — on tags, assembles a source archive of the whole project
   (submodules included) and publishes a GitLab Release, using `glab` and the
   `ANTONIO_PERSONAL_ACCESS_TOKEN` variable.
+- **packaging** — the jobs `packaging:*`, which build the package recipes
+  of `packaging/` and the smspp port of the vcpkg registry from the tarball
+  of the commit, made as the release job makes it: Spack, Conan, Nix, the
+  AUR, xmake and vcpkg on Linux and the Homebrew formula of the tap on
+  macOS, each with UCBlock, MILPSolver and MCFClassSolver, a small consumer
+  that makes a `UCBlock` and a `HiGHSMILPSolver` by the factories, and the
+  Unit Commitment tool solving its example with HiGHS. Since the builds are
+  long, the jobs run only when a push or a merge request touches
+  `packaging/`, the `CMakeLists.txt` of the umbrella or the gitlink of
+  `vcpkg-registry`, and in a pipeline run with the variable `PACKAGING` set
+  to `1` (Build > Pipelines > Run pipeline, or a schedule); the details are
+  in the `README.md` of `packaging/`.
 
 ## Mirroring to GitHub
 
@@ -67,6 +79,7 @@ pipeline turns red.
 | `SMSPP_DEPLOY_KEY`            | group   | cloning the umbrella in module builds |
 | `ANTONIO_PERSONAL_ACCESS_TOKEN` | group | `release_job` (GitLab releases via `glab`) |
 | `GITHUB_MIRROR_TOKEN`        | group   | the `mirror` / `mirror_all` jobs (push to GitHub) |
+| `PACKAGING`                   | pipeline | set to `1` when running a pipeline by hand, it runs the `packaging:*` jobs |
 
 > **Note:** SMS++ support for GitLab CI/CD has historically been uneven across
 > modules; the `build`/`test` coverage of some modules is still a work in
