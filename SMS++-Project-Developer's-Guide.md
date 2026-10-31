@@ -220,11 +220,11 @@ In short:
   you don't disrupt other developers.
 - Open a **Merge Request**. Before requesting a merge: remove build/temporary
   files, update the module's `CHANGELOG.md` ([Keep a
-  Changelog](https://keepachangelog.com/en/1.0.0/) format), and bump the version
-  number — including in the CMake files — following [Semantic
-  Versioning](https://semver.org/spec/v2.0.0.html) (MAJOR for incompatible API
-  changes, MINOR for backwards-compatible features, PATCH for backwards-compatible
-  fixes).
+  Changelog](https://keepachangelog.com/en/1.0.0/) format), and put the code and
+  the configurations you changed in the layout of SMS++ (see
+  [Code style](Code-style)), which the pipeline checks. There is no version
+  number to bump: it is derived from the most recent git tag, following
+  [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A project maintainer signs off and merges; the changelog feeds straight into
   the release notes.
 
