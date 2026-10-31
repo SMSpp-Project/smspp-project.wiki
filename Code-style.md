@@ -62,6 +62,37 @@ since the layout clang-format produces changes slightly from one version to
 the next. The tests of the two formatters are `scripts/test_format.py` and
 `scripts/test_cfgformat.py`.
 
+## On a merge request
+
+When the job `style` fails, it runs the formatters on its own copy of the
+files and keeps what they change as the artifact `style.patch` of the job
+(*style patch* among the artifacts of the merge request), which
+
+```sh
+git apply style.patch
+```
+
+applies in the module. If the variable `SMSPP_STYLE_TOKEN` of the pipeline
+holds a project access token (of the role Reporter and with the scope `api`,
+masked), the job also posts the changes on the merge request: a change of
+the lines that the merge request adds is a suggestion on them, which its
+author applies with one click, and the others (e.g., of a configuration,
+which is formatted whole) go together in one note; the notes of a pipeline
+replace the ones of the last.
+
+## Before a commit
+
+```sh
+scripts/install-hooks
+```
+
+installs, in the umbrella and in every submodule, a pre-commit hook of git
+that checks the files of a commit as the job `style` does, and stops the
+commit if one is not in the style, printing the command that puts it there
+(`git commit --no-verify` commits all the same). The hook is a link to
+`scripts/pre-commit` of the umbrella, so that it follows it; in a worktree
+out of the umbrella it finds the scripts through the variable `SMSPP_ROOT`.
+
 ## In the IDE
 
 Any IDE that can run an external command on the file it shows can bind
