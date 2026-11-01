@@ -128,7 +128,7 @@ table below:
 | `--without-osqp`   | *(via vcpkg)*     | skip OSQP installation                   |
 | `--without-qpmad`  | *(via vcpkg)*     | skip qpmad installation                  |
 | `--without-quadprog` | *(via vcpkg)*   | skip quadprog (GPL) installation         |
-| `--without-clarabel` | *(not supported)* | skip Clarabel installation (needs cargo) |
+| `--without-clarabel` | `-withoutClarabel` | skip Clarabel installation (needs cargo) |
 | `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
@@ -136,18 +136,19 @@ table below:
 | `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
 | `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
 | `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
-| `--without-minisat` | *(not supported)* | skip MiniSat installation               |
+| `--without-minisat` | *(via vcpkg)*    | skip MiniSat installation                |
 | `--without-record` | *(not supported)* | skip RECORD installation                 |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
+| *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
-Run again, `INSTALL.sh` brings up to date what it installed: a dependency
+Run again, the scripts bring up to date what they installed: a dependency
 built from its repository goes to its latest release (or, for HiGHS and
 StOpt, to the head of its branch) and is built again only if something
-changed, and one installed from an archive (Gurobi, MOSEK, SCIP, Torch) is
-installed again when the version the script asks for changes, the old
-installation being kept until the new one is in place. CPLEX, whose
-installer comes with its license, is left as it is.
-| *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
+changed, and one installed from an archive or an installer (Gurobi, MOSEK,
+SCIP, Torch) is installed again when the version the script asks for
+changes, the old installation being kept until the new one is in place;
+on Windows, what comes from vcpkg follows the baseline of `vcpkg.json`.
+CPLEX, whose installer comes with its license, is left as it is.
 
 CPLEX is not redistributable, so the scripts do not download it. To install it,
 point the script to your own installer via `--cplex-installer=<path>` on Unix or
@@ -155,13 +156,15 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 skipped and the build proceeds with the other solvers.
 
 > On Windows, HiGHS, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad,
-> quadprog, StOpt, LEMON (as lemon-ng), LIBSVM and LIBLINEAR are pulled in
+> quadprog, StOpt, LEMON (as lemon-ng), MiniSat (as the fork
+> master-keying/minisat), LIBSVM and LIBLINEAR are pulled in
 > unconditionally by vcpkg from the `vcpkg.json` manifest at configure
 > time, so they don't need (and don't have) a "skip" toggle; DAQP, PIQP,
 > qpmad, quadprog and lemon-ng, which the default registry of vcpkg does
 > not carry, come from the
 > [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
-> Gurobi, MOSEK, SCIP and Torch are instead installed by `INSTALL.ps1`
+> Gurobi, MOSEK, SCIP, Torch and Clarabel (whose C interface it builds with
+> cargo, installing Rust if needed) are instead installed by `INSTALL.ps1`
 > itself outside of vcpkg, hence the per-dependency opt-out flags above.
 > quadprog is under the GPL, so that a MILPSolver built with it is too.
 >
@@ -855,6 +858,13 @@ sudo cmake --install build
 > found too: its `minisat/core/SolverTypes.h`, which the recent compilers
 > reject, is corrected by SATBlock in a private copy. Point `MINISAT_ROOT` at
 > the prefix if it is not `/opt/minisat`.
+
+*On Windows*, vcpkg carries the fork master-keying/minisat, which
+`INSTALL.ps1` takes from the manifest:
+
+```powershell
+vcpkg install minisat-master-keying:x64-windows
+```
 
 ### RECORD
 
