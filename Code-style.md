@@ -9,11 +9,14 @@ the layout is, how to put a file in it, and how to have the IDE do it.
 
 ## The layout
 
-The layout of the C++ code is the one of the `.clang-format` at the root of
-the umbrella, i.e., an indentation of one space, a space inside parentheses,
-brackets and angles (`if( x )`, `v[ i ]`, `std::vector< int >`), `T * p` and
-`T & r`, `! x`, 79 columns at most, with what `scripts/format.py` adds to it
-and clang-format has no option for: the expression of a `return` and of a
+The formatters of the code are those of the repository
+[code-style](https://github.com/dmeoli/code-style), which the umbrella holds
+as the submodule `scripts/code-style` at a tag, so that the layout changes
+only when the umbrella moves it. The layout of the C++ code is the one of its
+`.clang-format`, i.e., an indentation of one space, a space inside
+parentheses, brackets and angles (`if( x )`, `v[ i ]`, `std::vector< int >`),
+`T * p` and `T & r`, `! x`, 79 columns at most, with what its `format.py`
+adds to it and clang-format has no option for: the expression of a `return` and of a
 `throw` in parentheses (`return( x );`, `throw( e );`), a space before every
 comma and before the semicolons of a `for` (`f( a , b )`), the closing brace
 of a block on the indentation of the block (the one of a namespace excepted),
@@ -24,7 +27,9 @@ directives are left as the author wrote them, and so is a file that says in
 its first lines that a program writes it (`DO NOT EDIT`), such as the
 `*_maps.h` of MILPSolver.
 
-The layout of a configuration is the one of `scripts/cfgformat.py`, which
+The layout of a configuration is the one of `scripts/cfgformat.py` of the
+umbrella, to which the `.code-format` at its root hands the `.txt` files, and
+which
 reads it with the grammar of the `load()` methods of the core
 (`ComputeConfig`, `BlockConfig`, `BlockSolverConfig`,
 `SimpleConfiguration< T >`, the overrides `*file +`) and writes it again with
@@ -52,15 +57,18 @@ is in part made by hand, e.g., where a long line breaks and how its
 continuation aligns, and no formatter reproduces it), and a configuration
 whole; `--git` does the same with the lines changed since `HEAD`, `--check`
 writes nothing and lists the files that are not in the layout, which is what
-the job `style` runs. The scripts need Python 3 and clang-format 22, e.g.,
+the job `style` runs. `smspp-format` runs `code-format` of
+`scripts/code-style`, which a recursive clone of the umbrella brings along
+(otherwise `git submodule update --init scripts/code-style`). The scripts
+need Python 3 and clang-format 22, e.g.,
 
 ```sh
 pip install clang-format==22.1.5
 ```
 
 since the layout clang-format produces changes slightly from one version to
-the next. The tests of the two formatters are `scripts/test_format.py` and
-`scripts/test_cfgformat.py`.
+the next. The tests of the formatters are in `scripts/code-style/tests/` and
+in `scripts/test_cfgformat.py`.
 
 ## On a merge request
 
@@ -72,9 +80,9 @@ files and keeps what they change as the artifact `style.patch` of the job
 git apply style.patch
 ```
 
-applies in the module. If the variable `SMSPP_STYLE_TOKEN` of the pipeline
-holds a project access token (of the role Reporter and with the scope `api`,
-masked), the job also posts the changes on the merge request: a change of
+applies in the module. If the variable `STYLE_TOKEN` of the pipeline (set
+once for the whole group) holds an access token (of the role Reporter and
+with the scope `api`, masked), the job also posts the changes on the merge request: a change of
 the lines that the merge request adds is a suggestion on them, which its
 author applies with one click, and the others (e.g., of a configuration,
 which is formatted whole) go together in one note; the notes of a pipeline
@@ -83,15 +91,16 @@ replace the ones of the last.
 ## Before a commit
 
 ```sh
-scripts/install-hooks
+scripts/code-style/hooks/install-hooks .
 ```
 
 installs, in the umbrella and in every submodule, a pre-commit hook of git
 that checks the files of a commit as the job `style` does, and stops the
 commit if one is not in the style, printing the command that puts it there
 (`git commit --no-verify` commits all the same). The hook is a link to
-`scripts/pre-commit` of the umbrella, so that it follows it; in a worktree
-out of the umbrella it finds the scripts through the variable `SMSPP_ROOT`.
+`scripts/code-style/hooks/pre-commit`, so that it follows the submodule, and
+it runs the `scripts/smspp-format` of the umbrella; in a worktree out of the
+umbrella it finds it through the variable `CODE_FORMAT`, which names it.
 
 ## In the IDE
 
