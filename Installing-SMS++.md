@@ -128,6 +128,7 @@ table below:
 | `--without-osqp`   | *(via vcpkg)*     | skip OSQP installation                   |
 | `--without-qpmad`  | *(via vcpkg)*     | skip qpmad installation                  |
 | `--without-quadprog` | *(via vcpkg)*   | skip quadprog (GPL) installation         |
+| `--without-clarabel` | *(not supported)* | skip Clarabel installation (needs cargo) |
 | `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
