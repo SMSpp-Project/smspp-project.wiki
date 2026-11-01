@@ -117,10 +117,18 @@ table below:
 |--------------------|-------------------|------------------------------------------|
 | `--without-cplex`  | `-withoutCplex`   | skip CPLEX installation                  |
 | `--without-gurobi` | `-withoutGurobi`  | skip Gurobi installation                 |
+| `--without-mosek`  | `-withoutMosek`   | skip MOSEK installation                  |
 | `--without-scip`   | `-withoutSCIP`    | skip SCIP installation                   |
 | `--without-highs`  | *(via vcpkg)*     | skip HiGHS installation                  |
 | `--without-pips`   | *(not supported)* | skip PIPS-IPM++ installation (Linux only)|
 | `--without-daqp`   | *(via vcpkg)*     | skip DAQP installation                   |
+| `--without-qpoases` | *(via vcpkg)*    | skip qpOASES installation                |
+| `--without-proxsuite` | *(via vcpkg)* | skip ProxSuite installation               |
+| `--without-piqp`   | *(via vcpkg)*     | skip PIQP installation                   |
+| `--without-osqp`   | *(via vcpkg)*     | skip OSQP installation                   |
+| `--without-qpmad`  | *(via vcpkg)*     | skip qpmad installation                  |
+| `--without-quadprog` | *(via vcpkg)*   | skip quadprog (GPL) installation         |
+| `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
@@ -137,13 +145,16 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 `-cplexInstaller <path>` on Windows. If no installer is provided, CPLEX is
 skipped and the build proceeds with the other solvers.
 
-> On Windows, HiGHS, DAQP and StOpt are pulled in unconditionally by
-> vcpkg from the `vcpkg.json` manifest at configure time, so they don't
-> need (and don't have) a "skip" toggle; DAQP, which the default registry
-> of vcpkg does not carry, comes from the
+> On Windows, HiGHS, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad,
+> quadprog, StOpt, LEMON (as lemon-ng), LIBSVM and LIBLINEAR are pulled in
+> unconditionally by vcpkg from the `vcpkg.json` manifest at configure
+> time, so they don't need (and don't have) a "skip" toggle; DAQP, PIQP,
+> qpmad, quadprog and lemon-ng, which the default registry of vcpkg does
+> not carry, come from the
 > [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
-> Gurobi, SCIP and Torch are instead installed by `INSTALL.ps1` itself
-> outside of vcpkg, hence the per-dependency opt-out flags above.
+> Gurobi, MOSEK, SCIP and Torch are instead installed by `INSTALL.ps1`
+> itself outside of vcpkg, hence the per-dependency opt-out flags above.
+> quadprog is under the GPL, so that a MILPSolver built with it is too.
 >
 > `-updatevcpkg` rewrites the `"builtin-baseline"` field in `vcpkg.json`
 > to the current `git rev-parse HEAD` of `C:\vcpkg`. Use it when your
