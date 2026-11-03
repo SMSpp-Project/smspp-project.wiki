@@ -50,27 +50,26 @@ The umbrella `.gitlab-ci.yml` adds these project-level jobs:
 
 ## Mirroring to GitHub
 
-The project is mirrored **read-only** to the
+The project is mirrored read-only to the
 [SMSpp-Project](https://github.com/SMSpp-Project) organization on GitHub for
-visibility. GitLab stays the single source of truth: please open issues and
-merge requests on GitLab.
+visibility; GitLab stays the single source of truth, so issues and merge
+requests go on GitLab.
 
-The mirror is implemented entirely in CI, with two complementary mechanisms:
-
-- a **`mirror`** job in every repository (the `mirror` stage) that, on each
-  push, does a `git clone --mirror` from GitLab and a `git push --mirror` to the
-  matching GitHub repository. It declares `needs: []` so it starts immediately,
-  in parallel with `build`, without blocking the other stages;
-- a **`mirror_all`** orchestrator job in the umbrella that mirrors *every*
-  submodule first and the umbrella last, so a `--recurse-submodules` clone of
-  the GitHub mirror is always consistent. It runs on a schedule or manually, and
-  skips repositories that are not hosted on GitLab (the `pySMSpp` and
-  `pypsa2smspp` submodules, which live on GitHub) and the wiki.
-
-Both jobs are guarded by `if: '$GITHUB_MIRROR_TOKEN && …'`, so they only run when
-the **group-level** CI/CD variable `GITHUB_MIRROR_TOKEN` (a GitHub token with
-write access to the organization) is set; until then they stay dormant and no
-pipeline turns red.
+Every project of the GitLab `smspp` group has a native push mirror (Settings >
+Repository > Mirroring repositories) to the GitHub repository of the same
+name, which receives every branch and tag at each push, with no CI job
+involved. The script `mirror-to-github` of the umbrella creates the GitHub
+repositories and the push mirrors that are missing (it skips the archived
+projects, `pysmspp`, itself a mirror of the GitHub-hosted pySMSpp, and
+`moduletemplate`) and copies the project wiki, which the push mirror does not
+cover, into the Wiki tab of the GitHub umbrella. Two workflows of the GitHub
+umbrella run it: `Mirror reconcile` once a day, so that a new project of the
+group shows up on GitHub by itself, and `Wiki sync` every hour, on the wiki
+alone. Both read the repository secrets `GITLAB_TOKEN` (a GitLab token with
+the `api` scope, which expires within a year) and `MIRROR_PAT` (a GitHub
+token with the `repo` and `workflow` scopes); after a push to the wiki
+repository, `gh workflow run "Wiki sync" -R SMSpp-Project/smspp-project`
+publishes it at once.
 
 ## CI/CD variables
 
@@ -78,9 +77,8 @@ pipeline turns red.
 | ----------------------------- | ------- | ------- |
 | `SMSPP_DEPLOY_KEY`            | group   | cloning the umbrella in module builds |
 | `ANTONIO_PERSONAL_ACCESS_TOKEN` | group | `release_job` (GitLab releases via `glab`) |
-| `GITHUB_MIRROR_TOKEN`        | group   | the `mirror` / `mirror_all` jobs (push to GitHub) |
 | `PACKAGING`                   | pipeline | set to `1` when running a pipeline by hand, it runs the `packaging:*` jobs |
 
 > **Note:** SMS++ support for GitLab CI/CD has historically been uneven across
-> modules; the `build`/`test` coverage of some modules is still a work in
-> progress, while the `mirror` job is present in all of them.
+> modules, and the `build`/`test` coverage of some of them is still a work in
+> progress.
