@@ -132,7 +132,7 @@ table below:
 | `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
-| `--without-lemon`  | *(via vcpkg)*     | skip LEMON installation                  |
+| `--without-lemon`  | *(via vcpkg)*     | skip abLEMON installation                |
 | `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
 | `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
 | `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
@@ -156,11 +156,11 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 skipped and the build proceeds with the other solvers.
 
 > On Windows, HiGHS, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad,
-> quadprog, StOpt, LEMON (as lemon-ng), MiniSat (as the fork
+> quadprog, StOpt, abLEMON (the port ablemon), MiniSat (as the fork
 > master-keying/minisat), LIBSVM and LIBLINEAR are pulled in
 > unconditionally by vcpkg from the `vcpkg.json` manifest at configure
 > time, so they don't need (and don't have) a "skip" toggle; DAQP, PIQP,
-> qpmad, quadprog and lemon-ng, which the default registry of vcpkg does
+> qpmad, quadprog and ablemon, which the default registry of vcpkg does
 > not carry, come from the
 > [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
 > Gurobi, MOSEK, SCIP, Torch and Clarabel (whose C interface it builds with
@@ -342,6 +342,10 @@ Submodules add the following (nested) requirements:
 - [MCFClassSolver]
     - [MCFClass] — sub-project of MCFClassSolver, built with the umbrella by
       default. Optionally requires [CPLEX].
+
+- [MCFLemonSolver]
+    - [abLEMON] (minimum 1.7.0), the maintained fork of LEMON; the LEMON of
+      a distribution (e.g., `liblemon-dev`) is not enough.
 
 - [MILPSolver] — needs at least one of:
     - [CPLEX] (minimum 12.8.0; user-provided installer)
@@ -735,6 +739,32 @@ git clone https://gitlab.com/stochastic-control/vcpkg-registry C:\vcpkg-registry
 cd C:\vcpkg
 vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-windows
 ```
+
+### abLEMON
+
+The maintained fork of LEMON that MCFLemonSolver needs, version 1.7.0 or
+later. `INSTALL.sh` builds it from its latest release into `/opt/abLEMON` on
+Linux and installs it from its Homebrew tap on macOS; vcpkg takes the port
+`ablemon` of the SMS++ registry. By hand:
+
+```sh
+# Linux
+git clone --branch 1.7.0 https://github.com/dmeoli/abLEMON.git
+cmake -S abLEMON -B abLEMON/build -DCMAKE_BUILD_TYPE=Release \
+      -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/opt/abLEMON \
+      -DLEMON_BUILD_TESTS=NO -DLEMON_BUILD_DEMOS=NO -DLEMON_BUILD_TOOLS=NO \
+      -DLEMON_BUILD_DOC=NO
+cmake --build abLEMON/build -j$(nproc)
+sudo cmake --install abLEMON/build
+sudo sh -c "echo '/opt/abLEMON/lib' > /etc/ld.so.conf.d/ablemon.conf"
+sudo ldconfig
+# macOS
+brew install dmeoli/ablemon/ablemon
+```
+
+CMake finds it in `/opt/abLEMON` or in the Homebrew prefix even when the
+LEMON of the distribution is installed too; elsewhere, pass
+`-DLEMON_ROOT=<prefix>`.
 
 ### LIBSVM
 
@@ -1229,6 +1259,8 @@ For project-level installation issues, or to propose a new module,
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
 
 [StOpt]:               https://gitlab.com/stochastic-control/StOpt
+[abLEMON]:             https://github.com/dmeoli/abLEMON
+[MCFLemonSolver]:      https://gitlab.com/smspp/mcflemonsolver
 
 [Boost]:               https://www.boost.org/
 [Boost.system]:        https://www.boost.org/doc/libs/release/libs/system/

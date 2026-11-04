@@ -100,7 +100,7 @@ The available flags are:
 | `BUILD_LagrangianDualSolver`       | Lagrangian dual |
 | `BUILD_FrankWolfeSolver`           | Frank-Wolfe / Dantzig-Wolfe decomposition |
 | `BUILD_MCFClassSolver`             | MCFSolver, wraps MCFClass |
-| `BUILD_MCFLemonSolver`             | MCF via LEMON |
+| `BUILD_MCFLemonSolver`             | MCF via abLEMON |
 | `BUILD_ScenarioReductionSolver`    | Scenario reduction |
 
 **Tools and tests**
@@ -191,7 +191,7 @@ If a library is installed somewhere non-standard, point CMake at it with the mat
 | `Eigen3_ROOT`    | Eigen3 root directory            |
 | `netCDF_ROOT`    | netCDF-C root directory          |
 | `netCDFCxx_ROOT` | netCDF-C++ root directory        |
-| `LEMON_ROOT`     | LEMON root directory             |
+| `LEMON_ROOT`     | abLEMON root directory           |
 | `CPLEX_ROOT`     | CPLEX root directory             |
 | `GUROBI_ROOT`    | Gurobi root directory            |
 | `SCIP_ROOT`      | SCIP root directory              |
@@ -232,7 +232,7 @@ Torch_ROOT     = /opt/torch
 
 The same override mechanism applies to the makefile-only sub-projects shipped inside some modules, namely `MCFClassSolver/MCFClass/extlib/makefile-paths`. The [INSTALL scripts](Installing-SMS++#one-shot-install-scripts) generate all of these automatically when run with a non-default `--install-root`.
 
-> **Windows / vcpkg:** on Windows the dependencies listed in the `vcpkg.json` manifest (Boost, HiGHS, StOpt, LEMON, netCDF-C++, MS-MPI, …) are resolved by vcpkg in *manifest mode* at configure time. Point CMake at the vcpkg toolchain with `-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake`; the `*_ROOT` defaults in `makefile-default-paths-win` then point inside `C:/vcpkg/installed/x64-windows`. See the [installation guide](Installing-SMS++#windows) for the full Windows setup.
+> **Windows / vcpkg:** on Windows the dependencies listed in the `vcpkg.json` manifest (Boost, HiGHS, StOpt, abLEMON, netCDF-C++, MS-MPI, …) are resolved by vcpkg in *manifest mode* at configure time. Point CMake at the vcpkg toolchain with `-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake`; the `*_ROOT` defaults in `makefile-default-paths-win` then point inside `C:/vcpkg/installed/x64-windows`. See the [installation guide](Installing-SMS++#windows) for the full Windows setup.
 
 ## Using the User Package Registry
 
