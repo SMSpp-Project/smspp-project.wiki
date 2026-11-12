@@ -344,7 +344,7 @@ Submodules add the following (nested) requirements:
       default. Optionally requires [CPLEX].
 
 - [MCFLemonSolver]
-    - [abLEMON] (minimum 1.8.0), the maintained fork of LEMON; the LEMON of
+    - [abLEMON] (minimum 1.9.0), the maintained fork of LEMON; the LEMON of
       a distribution (e.g., `liblemon-dev`) is not enough.
 
 - [MILPSolver] — needs at least one of:
@@ -742,14 +742,14 @@ vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-
 
 ### abLEMON
 
-The maintained fork of LEMON that MCFLemonSolver needs, version 1.8.0 or
+The maintained fork of LEMON that MCFLemonSolver needs, version 1.9.0 or
 later. `INSTALL.sh` builds it from its latest release into `/opt/abLEMON` on
 Linux and installs it from its Homebrew tap on macOS; vcpkg takes the port
 `ablemon` of the SMS++ registry. By hand:
 
 ```sh
 # Linux
-git clone --branch 1.8.0 https://github.com/dmeoli/abLEMON.git
+git clone --branch 1.9.0 https://github.com/dmeoli/abLEMON.git
 cmake -S abLEMON -B abLEMON/build -DCMAKE_BUILD_TYPE=Release \
       -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/opt/abLEMON \
       -DLEMON_BUILD_TESTS=NO -DLEMON_BUILD_DEMOS=NO -DLEMON_BUILD_TOOLS=NO \
