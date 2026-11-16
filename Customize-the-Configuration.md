@@ -198,9 +198,14 @@ If a library is installed somewhere non-standard, point CMake at it with the mat
 | `HiGHS_ROOT`     | HiGHS root directory             |
 | `PIPSIPMPP_ROOT` | PIPS-IPM++ checkout root         |
 | `DAQP_ROOT`      | DAQP root directory              |
+| `MOSEK_ROOT`     | MOSEK root directory (of a version, e.g. `/opt/mosek/11.0`, or the one above it) |
+| `qpOASES_ROOT`, `Clarabel_ROOT`, `proxsuite_ROOT`, `piqp_ROOT`, `osqp_ROOT`, `qpmad_ROOT`, `quadprog_ROOT`, `HPIPM_ROOT` | root directories of the QP solvers of MILPSolver |
 | `StOpt_ROOT`     | StOpt root directory             |
 | `FastFlow_ROOT`  | FastFlow root directory          |
 | `Torch_ROOT`     | Torch (PyTorch C++ API) root directory |
+| `LIBSVM_ROOT`, `LIBLINEAR_ROOT` | LIBSVM and LIBLINEAR root directories (SVMBlock) |
+| `CADICAL_ROOT`, `MINISAT_ROOT` | CaDiCaL and MiniSat root directories (SATBlock) |
+| `RECORD_ROOT`, `COMBO_ROOT` | directories of the RECORD and COMBO sources (BinaryKnapsackBlock) |
 
 For example, if you extracted Boost in `/my/custom/path`:
 
@@ -231,6 +236,10 @@ Torch_ROOT     = /opt/torch
 ```
 
 The same override mechanism applies to the makefile-only sub-projects shipped inside some modules, namely `MCFClassSolver/MCFClass/extlib/makefile-paths`. The [INSTALL scripts](Installing-SMS++#one-shot-install-scripts) generate all of these automatically when run with a non-default `--install-root`.
+
+### Leaving the default paths out
+
+With CMake, `-DSMSPP_EXTLIB_DEFAULTS=OFF` leaves the default paths of `extlib/makefile-default-paths-*` out (`extlib/makefile-paths` is still read), so that the `*_ROOT` variables are only those given on the command line: this is what a package is built with, lest it take in whatever the building machine has under, e.g., `/opt`. A few Find modules look in `/opt` by themselves (those of CPLEX, Gurobi, MOSEK and SCIP, and BinaryKnapsackBlock for the RECORD and COMBO sources), and a package turns them off one by one (`CMAKE_DISABLE_FIND_PACKAGE_<name>`, `RECORD_ROOT=OFF`, `COMBO_ROOT=OFF`).
 
 > **Windows / vcpkg:** on Windows the dependencies listed in the `vcpkg.json` manifest (Boost, HiGHS, StOpt, abLEMON, netCDF-C++, MS-MPI, …) are resolved by vcpkg in *manifest mode* at configure time. Point CMake at the vcpkg toolchain with `-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake`; the `*_ROOT` defaults in `makefile-default-paths-win` then point inside `C:/vcpkg/installed/x64-windows`. See the [installation guide](Installing-SMS++#windows) for the full Windows setup.
 

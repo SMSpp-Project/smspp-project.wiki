@@ -17,20 +17,28 @@ The registry lives at <https://gitlab.com/smspp/vcpkg-registry.git>. It is a
 [vcpkg git registry](https://learn.microsoft.com/vcpkg/produce/publish-to-a-git-registry)
 that exposes these ports:
 
-| Port    | Version | Upstream                                      |
-|---------|---------|-----------------------------------------------|
-| `smspp` | 0.6.0   | <https://gitlab.com/smspp/smspp-project>      |
-| `stopt` | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
-| `cadical` | 3.0.1 | <https://github.com/arminbiere/cadical>       |
-| `daqp`  | 0.10.3  | <https://github.com/darnstrom/daqp>           |
+| Port       | Version | Upstream                                      |
+|------------|---------|-----------------------------------------------|
+| `smspp`    | 0.7.1   | <https://gitlab.com/smspp/smspp-project>      |
+| `stopt`    | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
+| `ablemon`  | 1.9.0   | <https://github.com/dmeoli/abLEMON>            |
+| `cadical`  | 3.0.1   | <https://github.com/arminbiere/cadical>       |
+| `daqp`     | 0.10.3  | <https://github.com/darnstrom/daqp>           |
+| `piqp`     | 0.7.0   | <https://github.com/PREDICT-EPFL/piqp>        |
+| `qpmad`    | 1.5.1   | <https://github.com/asherikov/qpmad>          |
+| `quadprog` | 0.1.14  | <https://github.com/quadprog/quadprog>        |
 
-`stopt` (StOpt), `cadical` (CaDiCaL, the SAT solver of the `sat` feature) and
-`daqp` (DAQP, the QP solver of the `milp` feature next to HiGHS) are
-dependencies of `smspp` that are **not** available in the default vcpkg
-registry, so they are hosted here too. This means a project depending on
+`stopt` (StOpt, for the `sddp` feature), `ablemon` (abLEMON, the maintained
+fork of LEMON, for the `mcflemon` feature), `cadical` (CaDiCaL, the SAT solver
+of the `sat` feature), and `daqp`, `piqp`, `qpmad` and `quadprog` (QP solvers
+of the `milp` feature next to HiGHS) are dependencies of `smspp` that are
+**not** available in the default vcpkg registry (or not in the version it
+needs), so they are hosted here too. This means a project depending on
 `smspp` routes these packages to this single registry and needs no other
 custom registry for SMS++. `cadical` is built as a static library, and not on
-Windows, where CaDiCaL does not build: there SATBlock has no SAT solver.
+Windows, where CaDiCaL does not build: there SATBlock has no SAT solver. The
+registry also keeps `lemon-ng`, the former name of abLEMON, for the older
+versions of `smspp` that ask for it.
 
 The registry has the standard vcpkg layout:
 
@@ -49,11 +57,12 @@ versions/
     stopt.json          # version -> git-tree map
 ```
 
-The complete dependency set that vcpkg pulls in for `smspp` is declared in
+The dependencies that vcpkg pulls in for `smspp` are declared in
 [`ports/smspp/vcpkg.json`](https://gitlab.com/smspp/vcpkg-registry/-/blob/master/ports/smspp/vcpkg.json):
-Boost (including `boost-mpi`), `bzip2`, `eigen3`, `getopt`, `highs`, `lemon-ng`, `msmpi`
-(on Windows), `netcdf-cxx4`, `pthreads`, `stopt` and `zlib`. You do not need to
-list any of these yourself.
+the core needs some Boost libraries, `eigen3` and `netcdf-cxx4`, and each
+feature (one per module, e.g., `ucblock`, `milp`, `mcflemon`, `sddp`) brings
+the dependencies of its module. You do not need to list any of these
+yourself.
 
 > **Note:** `smspp-project` is an umbrella of git submodules, so the archive
 > GitLab generates for a tag would carry none of their content. The release

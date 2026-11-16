@@ -37,7 +37,36 @@ vcpkg install "smspp[core,ucblock,milp]"          # from the sources, one featur
 
 Every package carries the version of its module, which is the git tag of its
 repository: a release of the umbrella tags every module, publishes the source
-tarball and updates the vcpkg port by itself.
+tarball and updates the vcpkg port by itself. The vcpkg port is not in the
+default registry of vcpkg but in the
+[SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry), whose README
+shows how a project routes `smspp` (and its dependencies `stopt`, `ablemon`,
+`cadical`, `daqp`, `piqp`, `qpmad` and `quadprog`) to it.
+
+### Other channels
+
+The umbrella also holds, in
+[`packaging/`](https://gitlab.com/smspp/smspp-project/-/tree/develop/packaging),
+the recipes of six more channels, written out of the same table of the
+modules and of their dependencies as the four packages above:
+
+| Channel | Package | Install | One module |
+|---------|---------|---------|------------|
+| [AUR](https://aur.archlinux.org) | `libsmspp-<acronym>`, `smspp-<tool>`, `smspp-project` | `yay -S smspp-project` | `yay -S libsmspp-ucblock` |
+| Conan remote of the project | `smspp/<version>@smspp/stable` | `conan remote add smspp https://gitlab.com/api/v4/projects/15006687/packages/conan` and then `conan install --requires=smspp/<version>@smspp/stable --build=missing -s compiler.cppstd=20` | an option, e.g., `-o "smspp/*:sddp=False"` |
+| Spack | `smspp` | `spack repo add <smspp-project>/packaging/spack/spack_repo/smspp` and then `spack install smspp` | a variant, e.g., `spack install smspp ~sddp` |
+| Nix | `smspp` | `nix build "gitlab:smspp/smspp-project?dir=packaging/nix"` | `smspp.override { modules = [ "ucblock" ]; }` |
+| MSYS2 | `mingw-w64-<arch>-smspp` | `pacman -S mingw-w64-ucrt-x86_64-smspp` | none |
+| xmake | `smspp` | `xrepo add-repo smspp <smspp-project>/packaging/xmake` and then `xrepo install smspp` | a config, e.g., `{configs = {sddp = false}}` |
+
+where `<smspp-project>` is a checkout of the umbrella. A recipe builds the
+source tarball of a release, and these six are published starting from the
+next release of the umbrella: until then the AUR and the Conan remote of the
+project hold no package, MSYS2 has no package of SMS++ in its repository, and
+the recipes of Spack, Nix and xmake are not yet written for a released
+tarball. What each channel carries (the modules, and the open-source backends
+of MILPSolver, which differ somewhat from channel to channel) is in
+[`packaging/README.md`](https://gitlab.com/smspp/smspp-project/-/blob/develop/packaging/README.md).
 
 ### One package per module
 
@@ -67,9 +96,20 @@ so `ucblock_solver` and its fellows work out of the box, with no `-S` or `-B`:
 ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
 ```
 
-> **Note:** CPLEX, Gurobi and SCIP are not redistributable, so in every one of
-> these packages the MILP Solvers carry the HiGHS and DAQP backends alone; a
-> build against the others is still the one of the sources.
+> **Note:** CPLEX, Gurobi and MOSEK are not redistributable, and SCIP is not
+> in every channel, so in these packages the MILP Solvers carry the HiGHS,
+> DAQP and qpOASES backends (the vcpkg port also ProxQP, PIQP, OSQP and
+> qpmad); a build against the others is still the one of the sources, which
+> the rest of this guide is about. Similarly, the Solvers of SATBlock carry
+> CaDiCaL alone, and none on Windows, where CaDiCaL does not build: MiniSat,
+> whose stp/minisat code no package manager but Homebrew distributes (Debian
+> and Ubuntu carry the older one of minisat.se, and vcpkg the fork
+> master-keying/minisat, which `INSTALL.ps1` uses), comes with a build from
+> the sources. BinaryKnapsackBlock is packaged without the Solvers that hand
+> its core to RECORD and to COMBO, which are built from the sources when
+> these are found (RECORD, which `INSTALL.sh` checks out, in `RECORD_ROOT`,
+> and COMBO, which is for academic or non-commercial use only and comes with
+> no installer, in `COMBO_ROOT`) [see [BinaryKnapsackBlock](#requirements)].
 
 If you want to build SMS++ yourself, keep reading.
 
@@ -130,6 +170,7 @@ table below:
 | `--without-quadprog` | *(via vcpkg)*   | skip quadprog (GPL) installation         |
 | `--without-clarabel` | `-withoutClarabel` | skip Clarabel installation (needs cargo) |
 | `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
+| `--with-permon`    | *(not supported)* | install PERMON (and PETSc, large)        |
 | `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
 | `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-lemon`  | *(via vcpkg)*     | skip abLEMON installation                |
@@ -139,6 +180,7 @@ table below:
 | `--without-minisat` | *(via vcpkg)*    | skip MiniSat installation                |
 | `--without-record` | *(not supported)* | skip RECORD installation                 |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
+| `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
 Run again, the scripts bring up to date what they installed: a dependency
@@ -154,6 +196,13 @@ CPLEX is not redistributable, so the scripts do not download it. To install it,
 point the script to your own installer via `--cplex-installer=<path>` on Unix or
 `-cplexInstaller <path>` on Windows. If no installer is provided, CPLEX is
 skipped and the build proceeds with the other solvers.
+
+MOSEK is not redistributable either, but its archives can be downloaded
+freely: the scripts install the latest 12.0.x version (except on macOS x86_64,
+for which MOSEK 12 has no build), and using it requires a license of your own,
+free for academic use, put in `~/mosek/mosek.lic`
+(`%USERPROFILE%\mosek\mosek.lic` on Windows) or pointed to by the
+`MOSEKLM_LICENSE_FILE` environment variable.
 
 > On Windows, HiGHS, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad,
 > quadprog, StOpt, abLEMON (the port ablemon), MiniSat (as the fork
@@ -296,6 +345,7 @@ Two options:
       $env:VCPKG_ROOT          = 'C:\vcpkg'
       ```
 
+
 ## Getting started
 
 Before installing the dependencies, decide which SMS++ modules you actually
@@ -352,10 +402,13 @@ Submodules add the following (nested) requirements:
     - [GUROBI] (minimum 10.0.0; INSTALL.sh pins **13.0.1**, INSTALL.ps1 pins **12.0.1**)
     - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.1**, INSTALL.ps1 pins **9.0.0**)
       together with [PaPILO](https://github.com/scipopt/papilo) and TBB
-    - [HiGHS] (minimum 1.5.3, or **1.14** for the HiPO interior-point
+    - [HiGHS] (minimum 1.8.0, or **1.14** for the HiPO interior-point
       solver, the only HiGHS solver able to handle convex QPs reliably;
       INSTALL scripts build the latest `develop` commit with
-      `FAST_BUILD=ON` and `HIPO=ON`).
+      `FAST_BUILD=ON` and `HIPO=ON`)
+    - [MOSEK](https://www.mosek.com) (minimum 11.0.1; INSTALL scripts
+      install the latest 12.0.x), with a license of its own
+      [see [the options of the scripts](#skipping-individual-dependencies)].
 
   Optionally, [PIPS-IPM++] provides the additional `PIPSMILPSolver`
   back-end (LP problems only, Linux only): an MPI-parallel interior-point
@@ -366,6 +419,21 @@ Submodules add the following (nested) requirements:
   (convex QP and LP problems with linear constraints, dense, no integer
   variables): a dual active-set solver, which restarts each solve from the
   working set of the previous one; INSTALL.sh builds its latest release.
+
+  The other QP solvers are optional backends in the same way: qpOASES,
+  Clarabel, ProxQP (ProxSuite), PIQP, OSQP, qpmad, quadprog and HPIPM (with
+  BLASFEO). The [README of MILPSolver](https://gitlab.com/smspp/milpsolver)
+  gives the minimum version of each and the `*_ROOT` it is looked for in, and
+  `INSTALL.sh` installs them all but quadprog, which is GPL and installed
+  only with `--with-quadprog`.
+
+- [MCFLemonSolver]
+    - [LEMON](https://lemon.cs.elte.hu/trac/lemon) 1.3.1, whose headers the
+      build rewrites in a private copy for C++20 (a shim, see the
+      [README of MCFLemonSolver](https://gitlab.com/smspp/mcflemonsolver)), or
+      [lemon-ng](https://github.com/dmeoli/lemon-ng), the maintained fork of
+      LEMON, whose headers are used as they are; on Windows vcpkg takes
+      lemon-ng from the SMS++ vcpkg registry.
 
 - [SVMBlock]
     - [LIBSVM] — optional, and only needed by its LIBSVMSolver, which is
@@ -1087,8 +1155,85 @@ Two paths, depending on how many modules you need:
    cmake --install build --config Release
    ```
 
-Alternatively you can build with the makefiles bundled with each module.
-See *Build and install with makefiles* in the umbrella `README`.
+Alternatively, the modules can be built by their makefiles, as described in
+[Build with the makefiles](#build-with-the-makefiles).
+
+### Build inside a CMake project
+
+A CMake project can also build SMS++ along with itself, out of the tarball of
+a release (which carries every submodule), by FetchContent or by
+[CPM.cmake](https://github.com/cpm-cmake/CPM.cmake); the modules are then
+targets of the project, e.g., `SMS++::UCBlock`, and `BUILD_<module>` turns off
+those that are not wanted or whose dependencies are not installed (here
+SDDPBlock and InvestmentBlock, which need StOpt, and MCFLemonSolver, which
+needs abLEMON):
+
+```cmake
+set(SMSPP_VERSION 0.7.1)
+string(CONCAT SMSPP_URL
+    "https://gitlab.com/api/v4/projects/smspp%2Fsmspp-project/packages/"
+    "generic/smspp-project/${SMSPP_VERSION}/"
+    "smspp-project-${SMSPP_VERSION}.tar.gz")
+
+include(FetchContent)
+set(BUILD_TESTING OFF CACHE BOOL "")
+set(BUILD_tests OFF CACHE BOOL "")
+set(BUILD_tools OFF CACHE BOOL "")
+set(BUILD_SDDPBlock OFF CACHE BOOL "")
+set(BUILD_InvestmentBlock OFF CACHE BOOL "")
+set(BUILD_MCFLemonSolver OFF CACHE BOOL "")
+FetchContent_Declare(smspp URL ${SMSPP_URL})
+FetchContent_MakeAvailable(smspp)
+
+add_executable(app app.cpp)
+target_link_libraries(app PRIVATE SMS++::UCBlock SMS++::MILPSolver)
+```
+
+or, with CPM.cmake,
+
+```cmake
+CPMAddPackage(
+    NAME smspp
+    URL ${SMSPP_URL}
+    OPTIONS "BUILD_TESTING OFF" "BUILD_tests OFF" "BUILD_tools OFF"
+            "BUILD_SDDPBlock OFF" "BUILD_InvestmentBlock OFF"
+            "BUILD_MCFLemonSolver OFF")
+```
+
+`URL_HASH SHA256=<hash>` pins the tarball, whose SHA-256 is the one of the
+release. The core fetches FastFlow at configure time, hence the build needs
+the network unless `FETCHCONTENT_SOURCE_DIR_FASTFLOW` points to a copy.
+
+### Build with the makefiles
+
+All the modules, starting with the core, also come with hand-written
+makefiles. These compile in the source tree, rather than in a build directory
+as CMake does, and are therefore perhaps better suited to developing and
+testing new code, whereby CMake is better suited to compile-and-forget
+installations. The makefiles find the external libraries through the same
+`*_ROOT` values as CMake, i.e., those of `extlib/makefile-default-paths-*` for
+the OS at hand, which `extlib/makefile-paths` (if present) overrides [see
+[Location of external libraries](Customize-the-Configuration#location-of-external-libraries)].
+
+The core has a makefile for building its library in `SMS++/lib/makefile-lib`,
+which builds `lib/libSMS++.a`, and `SMS++/lib/makefile-inc`, which an external
+makefile includes so as to keep the library up to date (useful when the core
+is being developed). Each module has a "main makefile", `makefile-c`, which
+includes all the libraries it needs, the core among them, and `makefile-s`,
+which includes all but the core (for the common case in which the module is
+used together with others that already include it); an executable using the
+module includes one of the two, and the makefiles of the testers (e.g., those
+in `MILPSolver/test` and in `tests/UCBlock`) show how. The makefiles "listen"
+to the macros `CC` and `SW`, the C++ compiler and its main options, which the
+main makefile sets for the whole compilation. A few testers need further
+settings (see, for instance, the comments about `--force_link` in the
+makefile of `tests/SMS++/BoxSolver`).
+
+The makefiles are used with g++ or clang++ (`CC=clang++`) on Linux, and with
+the clang++ of Xcode (`CC=clang++`) on macOS, on the dependencies that
+`INSTALL.sh` installs (Homebrew and MacPorts).
+
+With MSVC the modules are built by CMake alone.
 
 ### Build modules individually
 
@@ -1251,6 +1396,7 @@ For project-level installation issues, or to propose a new module,
 [BundleSolver]:        https://gitlab.com/smspp/bundlesolver
 [MCFBlock]:            https://gitlab.com/smspp/mcfblock
 [MCFClassSolver]:      https://gitlab.com/smspp/mcfclasssolver
+[MCFLemonSolver]:      https://gitlab.com/smspp/mcflemonsolver
 [SDDPBlock]:           https://gitlab.com/smspp/sddpblock
 [SVMBlock]:            https://gitlab.com/smspp/svmblock
 [SATBlock]:            https://gitlab.com/smspp/satblock
