@@ -110,6 +110,12 @@ ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
 > these are found (RECORD, which `INSTALL.sh` checks out, in `RECORD_ROOT`,
 > and COMBO, which is for academic or non-commercial use only and comes with
 > no installer, in `COMBO_ROOT`) [see [BinaryKnapsackBlock](#requirements)].
+> FlatZincCSPSolver, which solves a CSPBlock by running an external FlatZinc
+> solver as a separate process, carries no such backend in its package, the
+> backend being a runtime dependency and not one of the library: the MiniZinc
+> bundle, with the OR-Tools CP-SAT, Gecode and Chuffed backends, is installed
+> by `CSPBlock/tools/install_flatzinc_backends.sh` under a chosen prefix, or by
+> `brew install minizinc` on macOS.
 
 If you want to build SMS++ yourself, keep reading.
 
