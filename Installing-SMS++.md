@@ -1236,22 +1236,46 @@ the OS at hand, which `extlib/makefile-paths` (if present) overrides [see
 [Location of external libraries](Customize-the-Configuration#location-of-external-libraries)].
 
 The core has a makefile for building its library in `SMS++/lib/makefile-lib`,
-which builds `lib/libSMS++.a`, and `SMS++/lib/makefile-inc`, which an external
-makefile includes so as to keep the library up to date (useful when the core
-is being developed). Each module has a "main makefile", `makefile-c`, which
-includes all the libraries it needs, the core among them, and `makefile-s`,
-which includes all but the core (for the common case in which the module is
-used together with others that already include it); an executable using the
-module includes one of the two, and the makefiles of the testers (e.g., those
-in `MILPSolver/test` and in `tests/UCBlock`) show how. The makefiles "listen"
+which builds the archive `lib/libSMS++.a`, and `SMS++/lib/makefile-inc`, which
+an external makefile includes so as to keep the library up to date (useful
+when the core is being developed). Each module has a "main makefile",
+`makefile-c`, which includes all the libraries it needs, the core among them,
+and `makefile-s`, which includes all but the core (for the common case in
+which the module is used together with others that already include it); an
+executable using the module includes one of the two, and the makefiles of the
+testers (e.g., those in `MILPSolver/test` and in `tests/UCBlock`) show how. The makefiles "listen"
 to the macros `CC` and `SW`, the C++ compiler and its main options, which the
 main makefile sets for the whole compilation. A few testers need further
 settings (see, for instance, the comments about `--force_link` in the
 makefile of `tests/SMS++/BoxSolver`).
 
-The makefiles are used with g++ or clang++ (`CC=clang++`) on Linux, and with
-the clang++ of Xcode (`CC=clang++`) on macOS, on the dependencies that
-`INSTALL.sh` installs (Homebrew and MacPorts).
+By default the makefiles put the objects of each module in a shared library
+of its own, as CMake does: `obj/libSMS++.so` for the core (`.dylib` on macOS,
+`.dll` on Windows) and `<module>/obj/lib<module>.so` for the others, each
+linked against those of the modules it depends on. An executable linked by
+the `*OBJ` and the `*LIB` of the makefiles finds them at run time by their
+`-rpath`, and on Windows, which has none, if their directories are on the
+`PATH`. A `LD_LIBRARY_PATH` (`DYLD_LIBRARY_PATH` on macOS) that holds the
+libraries of an installed SMS++ is searched before the `-rpath`, and the
+executable then loads those in place of its own. With
+
+```sh
+make SMSppSTATIC=1
+```
+
+the objects are linked as they are, as a static build of CMake does; the
+kind of build is recorded in `SMS++/obj`, and switching from one to the other
+compiles the objects again (those of a shared library are compiled by
+`-fPIC`, but on Windows) [see `SMS++/lib/makefile-shared`]. An executable
+keeps the library of a module also if it makes its classes by their name
+only, i.e., by the factory.
+
+The makefiles are used with g++ or clang++ (`CC=clang++`) on Linux, with the
+clang++ of Xcode (`CC=clang++`) on macOS, on the dependencies that
+`INSTALL.sh` installs (Homebrew and MacPorts), and with the g++ of the UCRT64
+and the clang++ of the CLANG64 environment of MSYS2 on its packages, each
+`*_ROOT` of `extlib/makefile-paths` being the prefix of the environment as a
+path of Windows (`cygpath -m "$MINGW_PREFIX"`).
 
 With MSVC the modules are built by CMake alone.
 
@@ -1309,29 +1333,27 @@ sudo sh -c "echo '${SMSPP_ROOT}/lib'                         > /etc/ld.so.conf.d
 sudo ldconfig
 ```
 
-If you are installing without sudo (e.g. `INSTALL_ROOT=$HOME`), skip this
-step and use the per-shell `LD_LIBRARY_PATH` updates of the next section
-instead.
+Without sudo (e.g. `INSTALL_ROOT=$HOME`) this step is skipped: the installed
+programs and libraries of SMS++ find the libraries they link by their
+run-time path, which CMake writes at install time.
 
-### Per-shell PATH / LD_LIBRARY_PATH (Linux / macOS)
+### Per-shell PATH (Linux / macOS)
 
-`INSTALL.sh` appends two lines to the *current user's* shell rc file
+`INSTALL.sh` appends one line to the *current user's* shell rc file
 (`~/.zshrc` if `$SHELL` ends in `zsh`, `~/.bashrc` otherwise) so that
-new shells pick up the SMS++ executables and shared libs:
+new shells pick up the SMS++ executables:
 
 ```sh
-# Linux
-echo "export PATH=\"\$SMSPP_ROOT/bin:\$PATH\""                       >> ~/.bashrc
-echo "export LD_LIBRARY_PATH=\"\$SMSPP_ROOT/lib:\$LD_LIBRARY_PATH\"" >> ~/.bashrc
-
-# macOS (Mach-O loader uses DYLD_LIBRARY_PATH, not LD_LIBRARY_PATH)
-echo "export PATH=\"\$SMSPP_ROOT/bin:\$PATH\""                            >> ~/.zshrc
-echo "export DYLD_LIBRARY_PATH=\"\$SMSPP_ROOT/lib:\$DYLD_LIBRARY_PATH\""  >> ~/.zshrc
+echo "export PATH=\"\$SMSPP_ROOT/bin:\$PATH\"" >> ~/.bashrc   # or ~/.zshrc
 ```
 
-The script also wipes any older `SMSPP_BIN` / `SMSPP_LIB` line in the
-same file before appending the new ones, so re-running the installer
-against a different `--install-root` cleanly updates the environment.
+It writes no `LD_LIBRARY_PATH` (`DYLD_LIBRARY_PATH` on macOS), which the
+installed programs do not need [see [Build with the
+makefiles](#build-with-the-makefiles)]. The script also wipes any older
+`SMSPP_BIN` / `SMSPP_LIB` line in the same file before appending the new one,
+so re-running the installer cleans up the library path that older versions
+of it wrote, and against a different `--install-root` cleanly updates the
+environment.
 
 To activate the change in the **current** shell, either re-`source` the
 rc file or open a new shell:

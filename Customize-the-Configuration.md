@@ -169,6 +169,8 @@ cmake <source-tree> -DBUILD_SHARED_LIBS=ON    # shared
 
 On Windows, when building shared libraries the umbrella automatically sets `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=ON` so that all symbols are exported from the DLLs.
 
+The makefiles build shared libraries too, one for each module, and link the objects as they are with `make SMSppSTATIC=1` [see [Build with the makefiles](Installing-SMS++#build-with-the-makefiles)].
+
 ## Location of external libraries
 
 CMake automatically finds the required libraries when they are installed in standard system locations (e.g. via `apt` on Debian-based systems, `homebrew` on macOS, or `vcpkg` on Windows). If you installed them with our [installation guide](Installing-SMS++) or the [INSTALL scripts](Installing-SMS++#one-shot-install-scripts), they should be picked up out of the box.
