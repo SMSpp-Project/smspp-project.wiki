@@ -9,11 +9,11 @@ for the full setup, see the [installation guide](Installing-SMS++).
 
 - **`No CMAKE_CXX_COMPILER could be found.`**
 
-  Your C++ compiler is not installed (or not found). Make sure a C++17-capable
-  `gcc` or `clang` (Linux/macOS) or MSVC (Windows) is installed. If it is
-  installed but not found, set the `CXX` environment variable or the
-  `CMAKE_CXX_COMPILER` cache entry to the full path of the compiler (or its
-  name if it is in the `PATH`).
+  Your C++ compiler is not installed (or not found). Make sure a C++20-capable
+  `gcc` or `clang` (Linux/macOS), or MSVC or the GCC or Clang of MSYS2
+  (Windows), is installed. If it is installed but not found, set the `CXX`
+  environment variable or the `CMAKE_CXX_COMPILER` cache entry to the full
+  path of the compiler (or its name if it is in the `PATH`).
 
 - **`Unable to find the requested Boost libraries.`**
 

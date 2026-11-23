@@ -322,7 +322,7 @@ Debian/Ubuntu instructions with little effort.
 
 ### Windows
 
-Two options:
+Three options:
 
 1. **WSL** — install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
    then follow the *Debian/Ubuntu* part of this guide.
@@ -350,6 +350,20 @@ Two options:
       $env:VCPKG_FEATURE_FLAGS = 'manifests,registries'
       $env:VCPKG_ROOT          = 'C:\vcpkg'
       ```
+
+3. **MSYS2** — in a UCRT64 shell (GCC) or a CLANG64 shell (Clang) of
+   [MSYS2](https://www.msys2.org), install the compiler and the dependencies
+   from its packages:
+    ```sh
+    pacman -S make git mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,pkgconf} \
+        mingw-w64-ucrt-x86_64-{boost,eigen3,netcdf,netcdf-cxx,highs}
+    ```
+   (`clang` and the prefix `mingw-w64-clang-x86_64-` in CLANG64), then build
+   with CMake and Ninja or with the makefiles, in the latter case setting
+   each `<lib>_ROOT` of `extlib/makefile-paths` to the output of
+   `cygpath -m "$MINGW_PREFIX"`.
+   SDDPBlock and MCFLemonSolver are left out, since StOpt and LEMON have no
+   package in MSYS2.
 
 
 ## Getting started
