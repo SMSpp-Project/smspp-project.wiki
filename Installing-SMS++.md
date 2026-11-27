@@ -472,6 +472,12 @@ Submodules add the following (nested) requirements:
   included, needs nothing beyond the core, but it has nothing to solve with
   unless at least one of the two is there.
 
+- [CSPBlock]
+    - a FlatZinc solver, e.g., the [MiniZinc] bundle with CP-SAT, Gecode and
+      Chuffed — optional and only needed at run time, by its
+      FlatZincCSPSolver, which runs it as a separate process; the module
+      builds without it.
+
 - [SDDPBlock]
     - [StOpt] which in turn requires
       [Boost.system], [Boost.timer], [Boost.random], [Boost.mpi] and [Eigen]
@@ -1442,6 +1448,8 @@ For project-level installation issues, or to propose a new module,
 [SDDPBlock]:           https://gitlab.com/smspp/sddpblock
 [SVMBlock]:            https://gitlab.com/smspp/svmblock
 [SATBlock]:            https://gitlab.com/smspp/satblock
+[CSPBlock]:            https://gitlab.com/smspp/cspblock
+[MiniZinc]:            https://www.minizinc.org
 [MILPSolver]:          https://gitlab.com/smspp/milpsolver
 [Test Environment]:    https://gitlab.com/smspp/test-env
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class

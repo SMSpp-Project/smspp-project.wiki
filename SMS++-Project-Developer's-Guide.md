@@ -31,7 +31,8 @@ The submodules fall into a few groups:
   `CapacitatedFacilityLocationBlock`, `InvestmentBlock`,
   `TwoStageStochasticBlock`, `MultiStageStochasticBlock`,
   `PolyhedralFunctionBlock`, `SVMBlock`, `SingleFlowDCRBlock`, `SATBlock`,
-  `SatellitesBlock`.
+  `CSPBlock`, `SatellitesBlock`, `MultiKnapsackAssignBlock`,
+  `GeneralizedAssignmentBlock`, `HQPBlock`.
 - **Solvers** — algorithm implementations, e.g. `MILPSolver` (wrapping CPLEX,
   Gurobi, SCIP and HiGHS), `BundleSolver`, `LagrangianDualSolver`,
   `FrankWolfeSolver`, `BendersDecompositionSolver`, `MCFClassSolver`,

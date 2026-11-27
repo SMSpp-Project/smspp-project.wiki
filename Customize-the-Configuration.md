@@ -88,6 +88,10 @@ The available flags are:
 | `BUILD_SingleFlowDCRBlock`                 | Delay-Constrained Routing |
 | `BUILD_SATBlock`                           | Satisfiability and weighted MaxSAT |
 | `BUILD_SatellitesBlock`                    | Satellite Constellation Design |
+| `BUILD_MultiKnapsackAssignBlock`           | Multiple Knapsack Assignment |
+| `BUILD_GeneralizedAssignmentBlock`         | Generalized Assignment Problem |
+| `BUILD_HQPBlock`                           | Hierarchical (lexicographic) QPs |
+| `BUILD_CSPBlock`                           | Constraint satisfaction problems (CP) |
 
 **Solvers**
 
@@ -102,6 +106,8 @@ The available flags are:
 | `BUILD_MCFClassSolver`             | MCFSolver, wraps MCFClass |
 | `BUILD_MCFLemonSolver`             | MCF via abLEMON |
 | `BUILD_ScenarioReductionSolver`    | Scenario reduction |
+| `BUILD_SubGradSolver`              | Deflected and projected subgradient methods |
+| `BUILD_BDMinQuadSolver`            | Master QP of the bundle |
 
 **Tools and tests**
 
