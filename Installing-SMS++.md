@@ -121,6 +121,10 @@ If you want to build SMS++ yourself, keep reading.
 
 ## One-shot install scripts
 
+On Linux, `INSTALL.sh` supports Debian, Ubuntu and their derivatives (Linux
+Mint, Pop!_OS, ...), which it recognizes by the `ID_LIKE` of
+`/etc/os-release`; on other distributions it stops before installing anything.
+
 ### Without cloning the repository
 
 ```powershell
@@ -318,7 +322,8 @@ sudo update-alternatives --set c++ /usr/bin/clang++
 ### Other UNIX/Linux systems
 
 We don't actively support other distros, but you can usually adapt the
-Debian/Ubuntu instructions with little effort.
+Debian/Ubuntu instructions with little effort; those instructions, like
+`INSTALL.sh`, also hold on the derivatives of Debian and Ubuntu.
 
 ### Windows
 
@@ -538,10 +543,11 @@ NetCDF-C++ wraps NetCDF-C, so both are needed.
 brew install hdf5 netcdf netcdf-cxx
 ```
 
-*Debian/Ubuntu*:
+*Debian/Ubuntu* (`netcdf-bin` gives the tools `ncgen` and `ncdump`, with
+which some tests write their instances; the `netcdf` of Homebrew has them):
 
 ```sh
-sudo apt install libnetcdf-c++4-dev
+sudo apt install libnetcdf-c++4-dev netcdf-bin
 ```
 
 *Windows*:
