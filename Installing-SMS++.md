@@ -195,7 +195,8 @@ StOpt, to the head of its branch) and is built again only if something
 changed, and one installed from an archive or an installer (Gurobi, MOSEK,
 SCIP, Torch) is installed again when the version the script asks for
 changes, the old installation being kept until the new one is in place;
-on Windows, what comes from vcpkg follows the baseline of `vcpkg.json`.
+on Windows, what comes from vcpkg follows the baseline of `vcpkg.json` and
+its overrides (HiGHS is held at 1.16.0, the baseline giving 1.13.1).
 CPLEX, whose installer comes with its license, is left as it is.
 
 CPLEX is not redistributable, so the scripts do not download it. To install it,
