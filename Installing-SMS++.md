@@ -409,6 +409,15 @@ Submodules add the following (nested) requirements:
   Everything else in the module, CoreDPBinaryKnapsackSolver included, needs
   nothing beyond the core.
 
+- [BranchAndXSolver]
+    - [PBeFS](https://github.com/dmeoli/PBeFS) and
+      [ADS](https://github.com/dmeoli/ADS), headers only, for the parallel
+      branch-and-bound of PBeFS that may explore the tree: like FastFlow,
+      the CMake build downloads them at configure time unless
+      `FETCHCONTENT_SOURCE_DIR_PBEFS` and `FETCHCONTENT_SOURCE_DIR_ADS` point
+      to a copy, and the makefiles take them from `PBeFS_ROOT` and
+      `ADS_ROOT`.
+
 - [BundleSolver]
     - [Torch] (the PyTorch C++ API) — optional, required by (and only
       by) BundleSolverML, which is built automatically when Torch is found.
@@ -1235,7 +1244,9 @@ CPMAddPackage(
 
 `URL_HASH SHA256=<hash>` pins the tarball, whose SHA-256 is the one of the
 release. The core fetches FastFlow at configure time, hence the build needs
-the network unless `FETCHCONTENT_SOURCE_DIR_FASTFLOW` points to a copy.
+the network unless `FETCHCONTENT_SOURCE_DIR_FASTFLOW` points to a copy;
+PBeFS and ADS, which BranchAndXSolver would fetch in the same way, come in the
+`third-party/` directory of the tarball, which the build uses in their place.
 
 ### Build with the makefiles
 
@@ -1448,6 +1459,7 @@ For project-level installation issues, or to propose a new module,
 [SMS++ project]:       https://gitlab.com/smspp/smspp-project
 [SMS++ core library]:  https://gitlab.com/smspp/smspp
 [BinaryKnapsackBlock]: https://gitlab.com/smspp/binaryknapsackblock
+[BranchAndXSolver]:    https://gitlab.com/smspp/branchandxsolver
 [BundleSolver]:        https://gitlab.com/smspp/bundlesolver
 [MCFBlock]:            https://gitlab.com/smspp/mcfblock
 [MCFClassSolver]:      https://gitlab.com/smspp/mcfclasssolver
