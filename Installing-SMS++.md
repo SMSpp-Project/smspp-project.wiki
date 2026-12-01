@@ -60,12 +60,12 @@ modules and of their dependencies as the four packages above:
 | xmake | `smspp` | `xrepo add-repo smspp <smspp-project>/packaging/xmake` and then `xrepo install smspp` | a config, e.g., `{configs = {sddp = false}}` |
 
 where `<smspp-project>` is a checkout of the umbrella. A recipe builds the
-source tarball of a release, and these six are published starting from the
-next release of the umbrella: until then the AUR and the Conan remote of the
-project hold no package, MSYS2 has no package of SMS++ in its repository, and
-the recipes of Spack, Nix and xmake are not yet written for a released
-tarball. What each channel carries (the modules, and the open-source backends
-of MILPSolver, which differ somewhat from channel to channel) is in
+source tarball of a release, and none of these six is published yet: the AUR
+and the Conan remote of the project hold no package, MSYS2 has no package of
+SMS++ in its repository, and the recipes of Spack, Nix and xmake are not yet
+written for a released tarball. What each channel carries (the modules, and
+the open-source backends of MILPSolver, which differ somewhat from channel to
+channel) is in
 [`packaging/README.md`](https://gitlab.com/smspp/smspp-project/-/blob/develop/packaging/README.md).
 
 ### One package per module
