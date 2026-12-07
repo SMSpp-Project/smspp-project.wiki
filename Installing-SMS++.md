@@ -115,7 +115,11 @@ ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
 > backend being a runtime dependency and not one of the library: the MiniZinc
 > bundle, with the OR-Tools CP-SAT, Gecode and Chuffed backends, is installed
 > by `CSPBlock/tools/install_flatzinc_backends.sh` under a chosen prefix, or by
-> `brew install minizinc` on macOS.
+> `brew install minizinc` on macOS. In the same way, FastDownwardSolver, which
+> solves a PlanningBlock by running the planner Fast Downward (or one built on
+> it, such as Scorpion) as a separate process, needs the planner only at run
+> time: `PlanningBlock/tools/install_fast_downward.sh` builds it from its
+> release, and Scorpion with `--with-scorpion`, under a chosen prefix.
 
 If you want to build SMS++ yourself, keep reading.
 
@@ -189,6 +193,8 @@ table below:
 | `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
 | `--without-minisat` | *(via vcpkg)*    | skip MiniSat installation                |
 | `--without-record` | *(not supported)* | skip RECORD installation                 |
+| `--without-flatzinc` | `-withoutFlatzinc` | skip the MiniZinc bundle (FlatZincCSPSolver) |
+| `--without-fastdownward` | `-withoutFastdownward` | skip Fast Downward (FastDownwardSolver) |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
@@ -492,6 +498,11 @@ Submodules add the following (nested) requirements:
       Chuffed — optional and only needed at run time, by its
       FlatZincCSPSolver, which runs it as a separate process; the module
       builds without it.
+
+- [PlanningBlock]
+    - [Fast Downward] — optional and only needed at run time, by its
+      FastDownwardSolver, which runs it (or a planner built on it, such as
+      Scorpion) as a separate process; the module builds without it.
 
 - [SDDPBlock]
     - [StOpt] which in turn requires
@@ -1469,6 +1480,8 @@ For project-level installation issues, or to propose a new module,
 [SATBlock]:            https://gitlab.com/smspp/satblock
 [CSPBlock]:            https://gitlab.com/smspp/cspblock
 [MiniZinc]:            https://www.minizinc.org
+[PlanningBlock]:       https://gitlab.com/smspp/planningblock
+[Fast Downward]:       https://www.fast-downward.org
 [MILPSolver]:          https://gitlab.com/smspp/milpsolver
 [Test Environment]:    https://gitlab.com/smspp/test-env
 [MCFClass]:            https://github.com/frangio68/Min-Cost-Flow-Class
