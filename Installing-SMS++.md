@@ -114,12 +114,21 @@ ucblock_solver /usr/share/SMS++_tools/ucblock_solver/examples/Bus_Test.nc4
 > solver as a separate process, carries no such backend in its package, the
 > backend being a runtime dependency and not one of the library: the MiniZinc
 > bundle, with the OR-Tools CP-SAT, Gecode and Chuffed backends, is installed
-> by `CSPBlock/tools/install_flatzinc_backends.sh` under a chosen prefix, or by
-> `brew install minizinc` on macOS. In the same way, FastDownwardSolver, which
+> by `CSPBlock/tools/install_flatzinc_backends.sh` under a chosen prefix on
+> Linux, as the cask `minizincide` of Homebrew on macOS (the formula `minizinc`
+> has no CP-SAT and no Chuffed), and by `install_flatzinc_backends.ps1` on
+> Windows. In the same way, FastDownwardSolver, which
 > solves a PlanningBlock by running the planner Fast Downward (or one built on
 > it, such as Scorpion) as a separate process, needs the planner only at run
 > time: `PlanningBlock/tools/install_fast_downward.sh` builds it from its
-> release, and Scorpion with `--with-scorpion`, under a chosen prefix.
+> release, and Scorpion with `--with-scorpion`, under a chosen prefix (and
+> `install_fast_downward.ps1` on Windows). The installation scripts below call
+> these installers of the modules, and those of MILPSolver, SATBlock,
+> BinaryKnapsackBlock, SDDPBlock and MCFLemonSolver [see [the one-shot
+> scripts](#one-shot-install-scripts)], taking them from the clone of SMS++ at
+> the commits it pins, or, with `--without-smspp` and no clone, from the
+> `develop` of the module; every one of them takes the same arguments
+> (`--prefix`, `--version`, `--jobs`, `--system`, `--env-file`, `--backend`).
 
 If you want to build SMS++ yourself, keep reading.
 
@@ -209,6 +218,18 @@ on Windows, what comes from vcpkg follows the baseline of `vcpkg.json` and
 its overrides (HiGHS is held at 1.16.0, the baseline giving 1.13.1).
 CPLEX, whose installer comes with its license, is left as it is.
 
+The back-ends of MILPSolver but CPLEX (Gurobi, MOSEK, SCIP, HiGHS,
+PIPS-IPM++, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad, HPIPM, PERMON,
+quadprog and Clarabel) are installed by the installer of MILPSolver,
+`MILPSolver/tools/install_milp_backends.sh`, which `INSTALL.sh` calls once
+per back-end not skipped by the options above, with the directory under the
+installation root as its prefix; on Windows, `install_milp_backends.ps1`
+installs Gurobi, MOSEK, SCIP and Clarabel in the same way for
+`INSTALL.ps1`. It can
+also be run alone, e.g., to install or update HiGHS under your home, by
+`bash MILPSolver/tools/install_milp_backends.sh --backend=highs` (its header
+lists the back-ends, their default directories and its arguments).
+
 CPLEX is not redistributable, so the scripts do not download it. To install it,
 point the script to your own installer via `--cplex-installer=<path>` on Unix or
 `-cplexInstaller <path>` on Windows. If no installer is provided, CPLEX is
@@ -229,9 +250,10 @@ free for academic use, put in `~/mosek/mosek.lic`
 > qpmad, quadprog and ablemon, which the default registry of vcpkg does
 > not carry, come from the
 > [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
-> Gurobi, MOSEK, SCIP, Torch and Clarabel (whose C interface it builds with
-> cargo, installing Rust if needed) are instead installed by `INSTALL.ps1`
-> itself outside of vcpkg, hence the per-dependency opt-out flags above.
+> Gurobi, MOSEK, SCIP, Torch and Clarabel (whose C interface is built with
+> cargo, Rust being installed if needed) are instead installed by
+> `INSTALL.ps1` outside of vcpkg (Gurobi, MOSEK, SCIP and Clarabel by the
+> installer of MILPSolver), hence the per-dependency opt-out flags above.
 > quadprog is under the GPL, so that a MILPSolver built with it is too.
 >
 > `-updatevcpkg` rewrites the `"builtin-baseline"` field in `vcpkg.json`
@@ -440,8 +462,8 @@ Submodules add the following (nested) requirements:
 
 - [MILPSolver] — needs at least one of:
     - [CPLEX] (minimum 12.8.0; user-provided installer)
-    - [GUROBI] (minimum 10.0.0; INSTALL.sh pins **13.0.1**, INSTALL.ps1 pins **12.0.1**)
-    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.1**, INSTALL.ps1 pins **9.0.0**)
+    - [GUROBI] (minimum 10.0.0; INSTALL scripts pin **13.0.1**)
+    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.1**)
       together with [PaPILO](https://github.com/scipopt/papilo) and TBB
     - [HiGHS] (minimum 1.8.0, or **1.14** for the HiPO interior-point
       solver, the only HiGHS solver able to handle convex QPs reliably;
@@ -465,8 +487,9 @@ Submodules add the following (nested) requirements:
   Clarabel, ProxQP (ProxSuite), PIQP, OSQP, qpmad, quadprog and HPIPM (with
   BLASFEO). The [README of MILPSolver](https://gitlab.com/smspp/milpsolver)
   gives the minimum version of each and the `*_ROOT` it is looked for in, and
-  `INSTALL.sh` installs them all but quadprog, which is GPL and installed
-  only with `--with-quadprog`.
+  `INSTALL.sh` installs them all but PERMON, which is installed only with
+  `--with-permon` (PETSc being large); quadprog is under the GPL, so that a
+  MILPSolver built with it is too.
 
 - [MCFLemonSolver]
     - [LEMON](https://lemon.cs.elte.hu/trac/lemon) 1.3.1, whose headers the
@@ -500,6 +523,9 @@ Submodules add the following (nested) requirements:
       builds without it.
 
 - [PlanningBlock]
+    - [PBeFS](https://github.com/dmeoli/PBeFS) and
+      [ADS](https://github.com/dmeoli/ADS), headers only, for the A* and
+      HDA* of its PlanningSearchSolver, fetched as for BranchAndXSolver.
     - [Fast Downward] — optional and only needed at run time, by its
       FastDownwardSolver, which runs it (or a planner built on it, such as
       Scorpion) as a separate process; the module builds without it.
@@ -642,10 +668,13 @@ scripts can run it for you when pointed at it with `--cplex-installer=<path>`
 
 ### GUROBI
 
-Install GUROBI from <https://www.gurobi.com/downloads/gurobi-software/>.
-Recommended default paths:
-- macOS: `/Library/gurobi<ver>` (renamed to `${INSTALL_ROOT}/gurobi` by
-  the script);
+Install GUROBI from <https://www.gurobi.com/downloads/gurobi-software/>,
+or by `MILPSolver/tools/install_milp_backends.sh --backend=gurobi` (which
+`INSTALL.sh` calls, and which on macOS takes the payload of the package by
+`pkgutil --expand-full`, with no `sudo`); its license, free for academic
+use, is yours to put in `~/gurobi.lic` or wherever `GRB_LICENSE_FILE`
+says. Recommended default paths:
+- macOS: `/Library/gurobi<ver>` (`${INSTALL_ROOT}/gurobi` by the script);
 - Linux: `/opt/gurobi<ver>` (renamed to `/opt/gurobi`);
 - Windows: `C:\gurobi<ver>` (renamed to `C:\gurobi`).
 
@@ -656,13 +685,15 @@ Recommended default paths:
 > ```
 > `INSTALL.sh` writes this file automatically when run with sudo.
 >
-> **Windows note:** as for CPLEX, `INSTALL.ps1` renames the installed
-> folder to a version-less path (`C:\gurobi`) and patches every system
-> environment variable that referenced the old version-suffixed one
+> **Windows note:** as `INSTALL.ps1` does for CPLEX,
+> `install_milp_backends.ps1` of MILPSolver renames the installed folder to
+> a version-less path (`C:\gurobi`) and patches every system environment
+> variable that referenced the old version-suffixed one
 > (`Update-EnvironmentVariables`). When installing manually, do the same.
 >
-> **macOS note:** if you install GUROBI somewhere other than `/Library/gurobi<ver>`,
-> the dylib's install name and signature must be patched:
+> **macOS note:** if you install GUROBI somewhere other than
+> `/Library/gurobi<ver>`, the dylib's install name and signature must be
+> patched, as the installer of MILPSolver does:
 > ```sh
 > GUROBI_HOME=<gurobi-dir>
 > GUROBI_LIB_DIR=$(ls -bd1 $GUROBI_HOME/lib | tail -n1)
@@ -700,7 +731,9 @@ chmod u+x SCIPOptSuite-<ver>-<OS>.sh
 ./SCIPOptSuite-<ver>-<OS>.sh --prefix=/opt/scip --exclude-subdir --skip-license
 ```
 
-or build SCIP from source with PaPILO (this is what `INSTALL.sh` does):
+or build SCIP from source with PaPILO (this is what
+`MILPSolver/tools/install_milp_backends.sh --backend=scip` does, which
+`INSTALL.sh` calls):
 
 ```sh
 # build PaPILO first
@@ -726,7 +759,8 @@ sudo cmake --install scip-<ver>/build
 > ```
 > `INSTALL.sh` writes this file automatically when run with sudo.
 >
-> **Windows note:** `INSTALL.ps1` renames `C:\Program Files\SCIPOptSuite <ver>`
+> **Windows note:** `install_milp_backends.ps1` of MILPSolver, which
+> `INSTALL.ps1` calls, renames `C:\Program Files\SCIPOptSuite <ver>`
 > to `C:\Program Files\SCIPOptSuite` (no version suffix) and rewrites any
 > environment variable that referred to the old path.
 
@@ -810,8 +844,9 @@ MPI, a Fortran compiler, LAPACK and METIS:
 sudo apt install libopenmpi-dev gfortran liblapack-dev libmetis-dev libmumps-dev
 ```
 
-Then build from source (this is what `INSTALL.sh` does; skip with
-`--without-pips`):
+Then build from source (this is what
+`MILPSolver/tools/install_milp_backends.sh --backend=pips` does, which
+`INSTALL.sh` calls; skip with `--without-pips`):
 
 ```sh
 git clone --recurse-submodules https://gitlab.com/pips-ipmpp/pips-ipmpp.git /opt/pips-ipmpp
@@ -825,7 +860,9 @@ If the checkout lives elsewhere, point the build at it with
 
 ### StOpt
 
-The Stochastic Control library is built from source by `INSTALL.sh`:
+The Stochastic Control library is built from source by the installer of
+SDDPBlock, `SDDPBlock/tools/install_stopt.sh`, which `INSTALL.sh` calls (and
+which can be run alone, under your home or the `--prefix` given):
 
 ```sh
 # 1) prerequisites
@@ -864,9 +901,11 @@ vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-
 ### abLEMON
 
 The maintained fork of LEMON that MCFLemonSolver needs, version 1.9.0 or
-later. `INSTALL.sh` builds it from its latest release into `/opt/abLEMON` on
-Linux and installs it from its Homebrew tap on macOS; vcpkg takes the port
-`ablemon` of the SMS++ registry. By hand:
+later. The installer of MCFLemonSolver,
+`MCFLemonSolver/tools/install_ablemon.sh`, which `INSTALL.sh` calls, builds
+it from its latest release into `/opt/abLEMON` on Linux and installs it from
+its Homebrew tap on macOS; vcpkg takes the port `ablemon` of the SMS++
+registry. By hand:
 
 ```sh
 # Linux
@@ -948,8 +987,10 @@ vcpkg install liblinear --triplet x64-windows
 
 [CaDiCaL] is required by (and only by) the `CaDiCaLSATSolver` of SATBlock;
 the module is built anyway when CaDiCaL is not found, only without that
-Solver. `INSTALL.sh` takes it from the package manager where there is a
-package, and otherwise builds release **3.0.1** from its source.
+Solver. The installer of SATBlock, `SATBlock/tools/install_sat_solvers.sh
+--backend=cadical`, which `INSTALL.sh` calls, takes it from the package
+manager where there is a package, and otherwise builds release **3.0.1**
+from its source.
 
 *macOS*:
 
@@ -982,8 +1023,9 @@ make -j
 
 [MiniSat] is required by (and only by) the `MiniSATSolver` of SATBlock; the
 module is built anyway when MiniSat is not found, only without that Solver.
-No distribution packages its library but Homebrew, hence `INSTALL.sh` builds
-it from its source on Linux.
+No distribution packages its library but Homebrew, hence the installer of
+SATBlock, `SATBlock/tools/install_sat_solvers.sh --backend=minisat`, which
+`INSTALL.sh` calls, builds it from its source on Linux.
 
 *macOS*:
 
@@ -1024,8 +1066,10 @@ BinaryKnapsackBlock; the module is built anyway when RECORD is not found, only
 without that Solver. RECORD is a single source file, which BinaryKnapsackBlock
 compiles itself: nothing has to be built or installed, and only the `source/`
 directory of its repository is needed (the repository also holds a large set
-of benchmark data). `INSTALL.sh` checks it out in `/opt/record` on Linux and in
-`/Library/record` on macOS; anywhere else:
+of benchmark data). The installer of BinaryKnapsackBlock,
+`BinaryKnapsackBlock/tools/install_record.sh`, which `INSTALL.sh` calls,
+checks it out in `/opt/record` on Linux and in `/Library/record` on macOS;
+anywhere else:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://gitlab.com/renanfernandofranco/record.git /opt/record
@@ -1256,8 +1300,9 @@ CPMAddPackage(
 `URL_HASH SHA256=<hash>` pins the tarball, whose SHA-256 is the one of the
 release. The core fetches FastFlow at configure time, hence the build needs
 the network unless `FETCHCONTENT_SOURCE_DIR_FASTFLOW` points to a copy;
-PBeFS and ADS, which BranchAndXSolver would fetch in the same way, come in the
-`third-party/` directory of the tarball, which the build uses in their place.
+PBeFS and ADS, which BranchAndXSolver and PlanningBlock would fetch in the
+same way, come in the `third-party/` directory of the tarball, which the
+build uses in their place.
 
 ### Build with the makefiles
 
@@ -1358,7 +1403,7 @@ under `/etc/ld.so.conf.d/<name>.conf` and reloads the cache:
 
 ```sh
 sudo sh -c "echo '${CPLEX_HOME}/lib/x86-64_linux/static_pic' > /etc/ld.so.conf.d/cplex.conf"
-sudo sh -c "echo '${GUROBI_HOME}/lib'                        > /etc/ld.so.conf.d/gurobi.conf"
+sudo sh -c "echo '${GUROBI_ROOT}/linux64/lib'                > /etc/ld.so.conf.d/gurobi.conf"
 sudo sh -c "echo '${SCIP_ROOT}/lib'                          > /etc/ld.so.conf.d/scip.conf"
 sudo sh -c "echo '${HiGHS_ROOT}/lib'                         > /etc/ld.so.conf.d/highs.conf"
 sudo sh -c "echo '${StOpt_ROOT}/lib'                         > /etc/ld.so.conf.d/stopt.conf"
@@ -1405,10 +1450,11 @@ source ~/.bashrc   # or ~/.zshrc
   (`$SMSPP_ROOT\build\vcpkg_installed\$TRIPLET\bin`) to the system `PATH`
   (HKLM), idempotently;
 - `Update-EnvironmentVariables` walks every machine-scope env var and
-  rewrites any reference to the original installer paths
-  (`C:\Program Files\IBM\...`, `C:\gurobi<ver>`, `C:\Program Files\SCIPOptSuite <ver>`)
-  with the version-less destination paths (`C:\IBM\...`, `C:\gurobi`,
-  `C:\Program Files\SCIPOptSuite`).
+  rewrites any reference to the original installer path
+  (`C:\Program Files\IBM\...`) with the version-less destination path
+  (`C:\IBM\...`); `install_milp_backends.ps1` of MILPSolver does the same
+  for `C:\gurobi<ver>` and `C:\Program Files\SCIPOptSuite <ver>`
+  (`C:\gurobi`, `C:\Program Files\SCIPOptSuite`).
 
 To refresh the current PowerShell session without logging out, the
 script calls `refreshenv` (provided by Chocolatey). When installing
