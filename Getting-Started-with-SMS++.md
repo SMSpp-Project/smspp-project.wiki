@@ -229,9 +229,14 @@ swap the class name to switch solver:
 - `CPXMILPSolver` — [IBM ILOG CPLEX](https://www.ibm.com/products/ilog-cplex-optimization-studio), commercial;
 - `GRBMILPSolver` — [Gurobi](https://www.gurobi.com), commercial;
 - `PIPSMILPSolver` — [PIPS-IPM++](https://gitlab.com/pips-ipmpp/pips-ipmpp),
-  open source (LP problems only, Linux only).
+  open source (LP problems only, Linux only);
+- `MOSEKMILPSolver` — [MOSEK](https://www.mosek.com), commercial;
 - `DAQPMILPSolver` — [DAQP](https://github.com/darnstrom/daqp), open source
-  (convex QP and LP problems with linear constraints, dense).
+  (convex QP and LP problems with linear constraints, dense), and in the
+  same way the other convex QP solvers (qpOASES, Clarabel, ProxQP, PIQP, OSQP, qpmad, quadprog, HPIPM and PermonQP), listed in the
+  [README of MILPSolver](https://gitlab.com/smspp/milpsolver);
+- `FASTQPAMILPSolver` — a branch-and-bound native to SMS++ for strictly
+  convex MIQPs with few rows, which needs no library and is always built.
 
 In this tutorial we use **HiGHS** via the `HiGHSMILPSolver` class, since it is
 open source and fast; to use any of the others, just replace the class name

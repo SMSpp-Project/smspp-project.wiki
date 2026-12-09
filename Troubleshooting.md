@@ -37,8 +37,10 @@ for the full setup, see the [installation guide](Installing-SMS++).
 - **No MILP solver is available / a Block cannot be solved.**
 
   `MILPSolver` needs at least one back-end among HiGHS, SCIP, CPLEX, Gurobi,
-  DAQP (limited to convex QP and LP problems with linear constraints) and
-  PIPS-IPM++ (Linux-only and limited to LP problems).
+  MOSEK, DAQP and the other convex QP solvers (qpOASES, Clarabel, ProxQP, PIQP, OSQP, qpmad, quadprog, HPIPM and PermonQP, limited to
+  continuous problems with linear constraints) and PIPS-IPM++ (Linux-only and
+  limited to LP problems). `FASTQPAMILPSolver` is always built, since it needs
+  no library, but it only solves strictly convex MIQPs.
   Install one (HiGHS and SCIP are open source) and, if needed, point CMake at
   it with `HiGHS_ROOT` / `SCIP_ROOT` / `CPLEX_ROOT` / `GUROBI_ROOT` /
   `PIPSIPMPP_ROOT` / `DAQP_ROOT`.
