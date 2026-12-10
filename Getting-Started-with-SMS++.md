@@ -235,8 +235,8 @@ swap the class name to switch solver:
   (convex QP and LP problems with linear constraints, dense), and in the
   same way the other convex QP solvers (qpOASES, Clarabel, ProxQP, PIQP, OSQP, qpmad, quadprog, HPIPM and PermonQP), listed in the
   [README of MILPSolver](https://gitlab.com/smspp/milpsolver);
-- `FASTQPAMILPSolver` — a branch-and-bound native to SMS++ for strictly
-  convex MIQPs with few rows, which needs no library and is always built.
+- `FASTQPAMILPSolver` — a branch-and-bound native to SMS++ for convex
+  MIQPs with few rows, a singular Hessian included, which needs no library and is always built.
 
 In this tutorial we use **HiGHS** via the `HiGHSMILPSolver` class, since it is
 open source and fast; to use any of the others, just replace the class name

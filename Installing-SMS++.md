@@ -483,8 +483,9 @@ Submodules add the following (nested) requirements:
   variables): a dual active-set solver, which restarts each solve from the
   working set of the previous one; INSTALL.sh builds its latest release.
 
-  `FASTQPAMILPSolver`, a branch-and-bound native to SMS++ for strictly
-  convex MIQPs with few rows, needs no library and is always built.
+  `FASTQPAMILPSolver`, a branch-and-bound native to SMS++ for convex MIQPs
+  with few rows, a singular Hessian included, needs no library and is
+  always built.
 
   The other QP solvers are optional backends in the same way: qpOASES,
   Clarabel, ProxQP (ProxSuite), PIQP, OSQP, qpmad, quadprog and HPIPM (with
