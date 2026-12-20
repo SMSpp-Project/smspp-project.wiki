@@ -208,15 +208,18 @@ table below:
 | `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
 
-Run again, the scripts bring up to date what they installed: a dependency
-built from its repository goes to its latest release (or, for HiGHS and
-StOpt, to the head of its branch) and is built again only if something
-changed, and one installed from an archive or an installer (Gurobi, MOSEK,
-SCIP, Torch) is installed again when the version the script asks for
-changes, the old installation being kept until the new one is in place;
-on Windows, what comes from vcpkg follows the baseline of `vcpkg.json` and
-its overrides (HiGHS is held at 1.16.0, the baseline giving 1.13.1).
-CPLEX, whose installer comes with its license, is left as it is.
+Run again, the scripts bring up to date what they installed: each
+dependency is pinned at a release (or, for RECORD, which has none, at a
+commit) written in its installer, the same as wherever else SMS++ pins it
+(the recipes, the vcpkg registry), and `packaging/third_party.py bump`
+moves it in all these places at once; a dependency built from its
+repository is built again only if its pin changed, and one installed from
+an archive or an installer (Gurobi, MOSEK, SCIP, Torch) is installed again
+when the version the script asks for changes, the old installation being
+kept until the new one is in place; on Windows, what comes from vcpkg
+follows the baseline of `vcpkg.json` and its overrides (HiGHS is held at
+1.16.0, the baseline giving 1.13.1). CPLEX, whose installer comes with its
+license, is left as it is.
 
 The back-ends of MILPSolver but CPLEX (Gurobi, MOSEK, SCIP, HiGHS,
 PIPS-IPM++, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad, HPIPM, PERMON,
@@ -236,7 +239,7 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 skipped and the build proceeds with the other solvers.
 
 MOSEK is not redistributable either, but its archives can be downloaded
-freely: the scripts install the latest 12.0.x version (except on macOS x86_64,
+freely: the scripts install version 12.0.3 (except on macOS x86_64,
 for which MOSEK 12 has no build), and using it requires a license of your own,
 free for academic use, put in `~/mosek/mosek.lic`
 (`%USERPROFILE%\mosek\mosek.lic` on Windows) or pointed to by the
@@ -467,10 +470,10 @@ Submodules add the following (nested) requirements:
       together with [PaPILO](https://github.com/scipopt/papilo) and TBB
     - [HiGHS] (minimum 1.8.0, or **1.14** for the HiPO interior-point
       solver, the only HiGHS solver able to handle convex QPs reliably;
-      INSTALL scripts build the latest `develop` commit with
+      INSTALL scripts build release **1.16.0** with
       `FAST_BUILD=ON` and `HIPO=ON`)
     - [MOSEK](https://www.mosek.com) (minimum 11.0.1; INSTALL scripts
-      install the latest 12.0.x), with a license of its own
+      install **12.0.3**), with a license of its own
       [see [the options of the scripts](#skipping-individual-dependencies)].
 
   Optionally, [PIPS-IPM++] provides the additional `PIPSMILPSolver`
@@ -481,7 +484,7 @@ Submodules add the following (nested) requirements:
   Optionally, [DAQP] provides the additional `DAQPMILPSolver` back-end
   (convex QP and LP problems with linear constraints, dense, no integer
   variables): a dual active-set solver, which restarts each solve from the
-  working set of the previous one; INSTALL.sh builds its latest release.
+  working set of the previous one; INSTALL.sh builds release **0.12.1**.
 
   `FASTQPAMILPSolver`, a branch-and-bound native to SMS++ for convex MIQPs
   with few rows, a singular Hessian included, needs no library and is
@@ -805,7 +808,8 @@ cmake --install build
 
 ### DAQP
 
-Build from source, from its latest release. Recommended default paths:
+Build from source, from release 0.12.1, the one that the installer of
+MILPSolver pins. Recommended default paths:
 - macOS: `/Library/daqp`;
 - Linux: `/opt/daqp`;
 - Windows: `C:\vcpkg\installed\x64-windows` (from vcpkg, see below).
@@ -813,7 +817,7 @@ Build from source, from its latest release. Recommended default paths:
 ```sh
 git clone https://github.com/darnstrom/daqp.git /opt/daqp
 cd /opt/daqp
-git checkout "$(git describe --tags --abbrev=0)"   # the latest release
+git checkout v0.12.1
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/daqp
 cmake --build build -j$(nproc)
 sudo cmake --install build
@@ -866,7 +870,8 @@ If the checkout lives elsewhere, point the build at it with
 
 The Stochastic Control library is built from source by the installer of
 SDDPBlock, `SDDPBlock/tools/install_stopt.sh`, which `INSTALL.sh` calls (and
-which can be run alone, under your home or the `--prefix` given):
+which can be run alone, under your home or the `--prefix` given), at release
+**7.1**:
 
 ```sh
 # 1) prerequisites
@@ -878,7 +883,7 @@ brew install zlib boost-mpi
 vcpkg install zlib bzip2 --triplet x64-windows
 
 # 2) build
-git clone https://gitlab.com/stochastic-control/StOpt
+git clone --branch v7.1 https://gitlab.com/stochastic-control/StOpt
 cd StOpt
 cmake -S . -B build -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF \
       -DCMAKE_INSTALL_PREFIX=/opt/StOpt
@@ -907,7 +912,7 @@ vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-
 The maintained fork of LEMON that MCFLemonSolver needs, version 1.9.0 or
 later. The installer of MCFLemonSolver,
 `MCFLemonSolver/tools/install_ablemon.sh`, which `INSTALL.sh` calls, builds
-it from its latest release into `/opt/abLEMON` on Linux and installs it from
+its release 1.9.0 into `/opt/abLEMON` on Linux and installs it from
 its Homebrew tap on macOS; vcpkg takes the port `ablemon` of the SMS++
 registry. By hand:
 
@@ -1029,7 +1034,8 @@ make -j
 module is built anyway when MiniSat is not found, only without that Solver.
 No distribution packages its library but Homebrew, hence the installer of
 SATBlock, `SATBlock/tools/install_sat_solvers.sh --backend=minisat`, which
-`INSTALL.sh` calls, builds it from its source on Linux.
+`INSTALL.sh` calls, builds release **2.2.1** of stp/minisat from its source
+on Linux.
 
 *macOS*:
 
@@ -1072,12 +1078,13 @@ compiles itself: nothing has to be built or installed, and only the `source/`
 directory of its repository is needed (the repository also holds a large set
 of benchmark data). The installer of BinaryKnapsackBlock,
 `BinaryKnapsackBlock/tools/install_record.sh`, which `INSTALL.sh` calls,
-checks it out in `/opt/record` on Linux and in `/Library/record` on macOS;
-anywhere else:
+checks it out, at the commit that the release tarball of SMS++ carries, in
+`/opt/record` on Linux and in `/Library/record` on macOS; anywhere else:
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://gitlab.com/renanfernandofranco/record.git /opt/record
+git clone --filter=blob:none --sparse https://gitlab.com/renanfernandofranco/record.git /opt/record
 git -C /opt/record sparse-checkout set source
+git -C /opt/record checkout --detach 8cfbb6fd2084e1aac4857069a10c565b7b927cd7
 ```
 
 > RECORD is found in `RECORD_ROOT`, in the environment variable of the same
