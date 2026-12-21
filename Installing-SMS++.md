@@ -207,6 +207,7 @@ table below:
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
 | *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
+| *(n/a)*            | `-latestBuildTools` | install (or update) the Build Tools of the latest Visual Studio and build with them |
 
 Run again, the scripts bring up to date what they installed: each
 dependency is pinned at a release (or, for RECORD, which has none, at a
@@ -218,8 +219,19 @@ an archive or an installer (Gurobi, MOSEK, SCIP, Torch) is installed again
 when the version the script asks for changes, the old installation being
 kept until the new one is in place; on Windows, what comes from vcpkg
 follows the baseline of `vcpkg.json` and its overrides (HiGHS is held at
-1.16.0, the baseline giving 1.13.1). CPLEX, whose installer comes with its
+1.16.1, the baseline giving 1.13.1). CPLEX, whose installer comes with its
 license, is left as it is.
+
+On Windows the compiler is that of Visual Studio 2022 or later, or of its
+Build Tools, with the C++ tools: `INSTALL.ps1` uses the installation it
+finds (the latest, if there are more) and, when there is none, installs
+the Build Tools of the latest Visual Studio, unattended, from the
+bootstrapper of its Stable channel
+(<https://aka.ms/vs/stable/vs_buildtools.exe>), which always installs the
+latest release; with `-latestBuildTools` it installs them, or brings them
+up to date, and builds with them even when another Visual Studio is there.
+SMS++ is configured by the generator of CMake for that Visual Studio,
+whatever its version, and vcpkg builds its ports with the same one.
 
 The back-ends of MILPSolver but CPLEX (Gurobi, MOSEK, SCIP, HiGHS,
 PIPS-IPM++, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad, HPIPM, PERMON,
@@ -465,12 +477,12 @@ Submodules add the following (nested) requirements:
 
 - [MILPSolver] — needs at least one of:
     - [CPLEX] (minimum 12.8.0; user-provided installer)
-    - [GUROBI] (minimum 10.0.0; INSTALL scripts pin **13.0.1**)
-    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.1**)
+    - [GUROBI] (minimum 10.0.0; INSTALL scripts pin **13.0.4**)
+    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.4**)
       together with [PaPILO](https://github.com/scipopt/papilo) and TBB
     - [HiGHS] (minimum 1.8.0, or **1.14** for the HiPO interior-point
       solver, the only HiGHS solver able to handle convex QPs reliably;
-      INSTALL scripts build release **1.16.0** with
+      INSTALL scripts build release **1.16.1** with
       `FAST_BUILD=ON` and `HIPO=ON`)
     - [MOSEK](https://www.mosek.com) (minimum 11.0.1; INSTALL scripts
       install **12.0.3**), with a license of its own
@@ -1105,7 +1117,7 @@ which a private copy widens to a 128-bit integer (not available with MSVC).
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
 BundleSolverML, which BundleSolver builds automatically when Torch is
-found. The INSTALL scripts pin the **2.12.0** CPU distribution.
+found. The INSTALL scripts pin the **2.16.0** CPU distribution.
 Recommended default paths (the archive unpacks as `libtorch`, renamed
 to the version-less `torch` by the scripts):
 - macOS: `/Library/torch` (Apple Silicon only, see below);
@@ -1114,13 +1126,13 @@ to the version-less `torch` by the scripts):
 
 ```sh
 # Linux
-curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.12.0%2Bcpu.zip
-sudo unzip -q libtorch-shared-with-deps-2.12.0%2Bcpu.zip -d /opt
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.16.0%2Bcpu.zip
+sudo unzip -q libtorch-shared-with-deps-2.16.0%2Bcpu.zip -d /opt
 sudo mv /opt/libtorch /opt/torch
 
 # macOS (Apple Silicon)
-curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.12.0.zip
-sudo unzip -q libtorch-macos-arm64-2.12.0.zip -d /Library
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.16.0.zip
+sudo unzip -q libtorch-macos-arm64-2.16.0.zip -d /Library
 sudo mv /Library/libtorch /Library/torch
 ```
 
@@ -1131,7 +1143,7 @@ sudo mv /Library/libtorch /Library/torch
 
 ```powershell
 # Windows
-Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.12.0%2Bcpu.zip" -OutFile "C:\torch.zip"
+Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.16.0%2Bcpu.zip" -OutFile "C:\torch.zip"
 Expand-Archive -Path "C:\torch.zip" -DestinationPath "C:\" -Force
 Remove-Item "C:\torch.zip"
 Move-Item -Path "C:\libtorch" -Destination "C:\torch"
@@ -1229,7 +1241,10 @@ Two paths, depending on how many modules you need:
    cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$SMSPP_ROOT" -Wno-dev
 
    # Windows (manifest-mode vcpkg)
-   cmake -S . -B build -G "Visual Studio 17 2022" `
+   # with the generator of your Visual Studio, e.g., "Visual Studio 18
+   # 2026" ("Visual Studio 17 2022" for Visual Studio 2022; cmake --help
+   # lists them)
+   cmake -S . -B build -G "Visual Studio 18 2026" `
          -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake `
          -DCMAKE_INSTALL_PREFIX=C:\smspp-project -Wno-dev
    ```
