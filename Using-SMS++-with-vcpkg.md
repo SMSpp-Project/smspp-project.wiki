@@ -17,16 +17,19 @@ The registry lives at <https://gitlab.com/smspp/vcpkg-registry.git>. It is a
 [vcpkg git registry](https://learn.microsoft.com/vcpkg/produce/publish-to-a-git-registry)
 that exposes these ports:
 
-| Port       | Version | Upstream                                      |
-|------------|---------|-----------------------------------------------|
-| `smspp`    | 0.7.1   | <https://gitlab.com/smspp/smspp-project>      |
-| `stopt`    | 6.3     | <https://gitlab.com/stochastic-control/StOpt> |
-| `ablemon`  | 1.9.0   | <https://github.com/dmeoli/abLEMON>            |
-| `cadical`  | 3.0.1   | <https://github.com/arminbiere/cadical>       |
-| `daqp`     | 0.10.3  | <https://github.com/darnstrom/daqp>           |
-| `piqp`     | 0.7.0   | <https://github.com/PREDICT-EPFL/piqp>        |
-| `qpmad`    | 1.5.1   | <https://github.com/asherikov/qpmad>          |
-| `quadprog` | 0.1.14  | <https://github.com/quadprog/quadprog>        |
+| Port       | Upstream                                      |
+|------------|-----------------------------------------------|
+| `smspp`    | <https://gitlab.com/smspp/smspp-project>      |
+| `stopt`    | <https://gitlab.com/stochastic-control/StOpt> |
+| `ablemon`  | <https://github.com/dmeoli/abLEMON>           |
+| `cadical`  | <https://github.com/arminbiere/cadical>       |
+| `daqp`     | <https://github.com/darnstrom/daqp>           |
+| `piqp`     | <https://github.com/PREDICT-EPFL/piqp>        |
+| `qpmad`    | <https://github.com/asherikov/qpmad>          |
+| `quadprog` | <https://github.com/quadprog/quadprog>        |
+
+The version of each is the one of `versions/baseline.json` of the registry,
+the fallback of its record in `deps.tsv` of the umbrella.
 
 `stopt` (StOpt, for the `sddp` feature), `ablemon` (abLEMON, the maintained
 fork of LEMON, for the `mcflemon` feature), `cadical` (CaDiCaL, the SAT solver
@@ -48,7 +51,7 @@ ports/
     portfile.cmake      # downloads the smspp-project release and builds it
     vcpkg.json          # port manifest + dependencies
   stopt/
-    portfile.cmake      # fetches StOpt v6.3 and builds it
+    portfile.cmake      # fetches StOpt and builds it
     vcpkg.json          # port manifest + dependencies
 versions/
   baseline.json         # default versions served by the registry
@@ -319,13 +322,12 @@ There are two independent baselines to keep current:
   git -C /path/to/vcpkg rev-parse HEAD
   ```
 
-  > On Windows, the SMS++ install script `INSTALL.ps1` provides an
-  > `-updatevcpkg` flag that rewrites the `"builtin-baseline"` field in the
-  > umbrella's own `vcpkg.json` to the current `git rev-parse HEAD` of `C:\vcpkg`.
-  > That flag operates on the SMS++ umbrella's manifest, not on your consumer
-  > project; for your own project, update `builtin-baseline` by hand as shown
-  > above. See the [Installation guide](Installing-SMS++) for details on
-  > `-updatevcpkg`.
+  > On Windows, the SMS++ install script `INSTALL.ps1` rewrites the
+  > `"builtin-baseline"` field in the umbrella's own `vcpkg.json` to the
+  > commit of `C:\vcpkg` at every run (`-vcpkgBaseline <commit>` for another
+  > one). That operates on the SMS++ umbrella's manifest, not on your
+  > consumer project; for your own project, update `builtin-baseline` by
+  > hand as shown above. See the [Installation guide](Installing-SMS++).
 
 ## Reference: the umbrella's own manifest
 

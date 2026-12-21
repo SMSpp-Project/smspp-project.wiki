@@ -206,21 +206,31 @@ table below:
 | `--without-fastdownward` | `-withoutFastdownward` | skip Fast Downward (FastDownwardSolver) |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
-| *(n/a)*            | `-updatevcpkg`    | refresh `builtin-baseline` in vcpkg.json |
+| *(n/a)*            | `-vcpkgBaseline <commit>` | take the ports of vcpkg at that commit, not at the latest |
 | *(n/a)*            | `-latestBuildTools` | install (or update) the Build Tools of the latest Visual Studio and build with them |
 
-Run again, the scripts bring up to date what they installed: each
-dependency is pinned at a release (or, for RECORD, which has none, at a
-commit) written in its installer, the same as wherever else SMS++ pins it
-(the recipes, the vcpkg registry), and `packaging/third_party.py bump`
-moves it in all these places at once; a dependency built from its
-repository is built again only if its pin changed, and one installed from
-an archive or an installer (Gurobi, MOSEK, SCIP, Torch) is installed again
-when the version the script asks for changes, the old installation being
-kept until the new one is in place; on Windows, what comes from vcpkg
-follows the baseline of `vcpkg.json` and its overrides (HiGHS is held at
-1.16.1, the baseline giving 1.13.1). CPLEX, whose installer comes with its
-license, is left as it is.
+Which version a script installs is never written in it: the repositories,
+the files and the versions of what the scripts download are the records of
+[`deps.tsv`](https://gitlab.com/smspp/smspp-project/-/blob/develop/deps.tsv),
+and each is taken at its latest release at run time, within the *cap* of its
+record where a newer major version would break SMS++ (an API, or a license
+that holds for one major version, as for Gurobi and MOSEK), at the fallback
+of its record when the latest cannot be read, and at the commit of its
+record when it has no release (RECORD, Scorpion); `--version` (`-Version`)
+of an installer still asks for another one. The fallbacks are also the
+versions at which the recipes and the vcpkg registry pin the sources, and
+`packaging/third_party.py bump` moves them all at once; a weekly job of the
+CI proposes, by a merge request that the CI tries, the new fallbacks and
+the new caps.
+
+Run again, the scripts bring up to date what they installed: a dependency
+built from its repository is built again only if its version changed, and
+one installed from an archive or an installer (Gurobi, MOSEK, SCIP, Torch)
+is installed again when the version the script asks for changes, the old
+installation being kept until the new one is in place; on Windows, what
+comes from vcpkg follows the commit of vcpkg at hand, which `INSTALL.ps1`
+writes as the builtin-baseline of `vcpkg.json`, and its overrides. CPLEX,
+whose installer comes with its license, is left as it is.
 
 On Windows the compiler is that of Visual Studio 2022 or later, or of its
 Build Tools, with the C++ tools: `INSTALL.ps1` uses the installation it
@@ -251,8 +261,9 @@ point the script to your own installer via `--cplex-installer=<path>` on Unix or
 skipped and the build proceeds with the other solvers.
 
 MOSEK is not redistributable either, but its archives can be downloaded
-freely: the scripts install version 12.0.3 (except on macOS x86_64,
-for which MOSEK 12 has no build), and using it requires a license of your own,
+freely: the scripts install its latest release within the major version
+of its record in `deps.tsv` (except on macOS x86_64, for which MOSEK 12
+has no build), and using it requires a license of your own,
 free for academic use, put in `~/mosek/mosek.lic`
 (`%USERPROFILE%\mosek\mosek.lic` on Windows) or pointed to by the
 `MOSEKLM_LICENSE_FILE` environment variable.
@@ -271,11 +282,10 @@ free for academic use, put in `~/mosek/mosek.lic`
 > installer of MILPSolver), hence the per-dependency opt-out flags above.
 > quadprog is under the GPL, so that a MILPSolver built with it is too.
 >
-> `-updatevcpkg` rewrites the `"builtin-baseline"` field in `vcpkg.json`
-> to the current `git rev-parse HEAD` of `C:\vcpkg`. Use it when your
-> local vcpkg checkout has moved past the baseline pinned in the manifest
-> (e.g. after a `git pull` in `C:\vcpkg`) and you want SMS++'s manifest to
-> resolve packages against the new revisions.
+> `INSTALL.ps1` rewrites the `"builtin-baseline"` field of `vcpkg.json`
+> to the commit of `C:\vcpkg`, which it pulls first, so that the ports are
+> the latest; `-vcpkgBaseline <commit>` writes that commit instead, and the
+> field is put back before the next pull of the clone of SMS++.
 
 Example:
 
@@ -477,15 +487,14 @@ Submodules add the following (nested) requirements:
 
 - [MILPSolver] — needs at least one of:
     - [CPLEX] (minimum 12.8.0; user-provided installer)
-    - [GUROBI] (minimum 10.0.0; INSTALL scripts pin **13.0.4**)
-    - [SCIP] (minimum 7.0.0; INSTALL scripts pin **9.2.4**)
+    - [GUROBI] (minimum 11.0.0)
+    - [SCIP] (minimum 7.0.0, at most 9.x)
       together with [PaPILO](https://github.com/scipopt/papilo) and TBB
     - [HiGHS] (minimum 1.8.0, or **1.14** for the HiPO interior-point
       solver, the only HiGHS solver able to handle convex QPs reliably;
-      INSTALL scripts build release **1.16.1** with
-      `FAST_BUILD=ON` and `HIPO=ON`)
-    - [MOSEK](https://www.mosek.com) (minimum 11.0.1; INSTALL scripts
-      install **12.0.3**), with a license of its own
+      INSTALL scripts build it with `FAST_BUILD=ON` and `HIPO=ON`)
+    - [MOSEK](https://www.mosek.com) (minimum 11.0.1), with a license of
+      its own
       [see [the options of the scripts](#skipping-individual-dependencies)].
 
   Optionally, [PIPS-IPM++] provides the additional `PIPSMILPSolver`
@@ -496,7 +505,7 @@ Submodules add the following (nested) requirements:
   Optionally, [DAQP] provides the additional `DAQPMILPSolver` back-end
   (convex QP and LP problems with linear constraints, dense, no integer
   variables): a dual active-set solver, which restarts each solve from the
-  working set of the previous one; INSTALL.sh builds release **0.12.1**.
+  working set of the previous one; INSTALL.sh builds its latest release.
 
   `FASTQPAMILPSolver`, a branch-and-bound native to SMS++ for convex MIQPs
   with few rows, a singular Hessian included, needs no library and is
@@ -820,8 +829,8 @@ cmake --install build
 
 ### DAQP
 
-Build from source, from release 0.12.1, the one that the installer of
-MILPSolver pins. Recommended default paths:
+Build from source, from its latest release, as the installer of
+MILPSolver does. Recommended default paths:
 - macOS: `/Library/daqp`;
 - Linux: `/opt/daqp`;
 - Windows: `C:\vcpkg\installed\x64-windows` (from vcpkg, see below).
@@ -829,7 +838,7 @@ MILPSolver pins. Recommended default paths:
 ```sh
 git clone https://github.com/darnstrom/daqp.git /opt/daqp
 cd /opt/daqp
-git checkout v0.12.1
+git checkout v<version>   # its latest release
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/daqp
 cmake --build build -j$(nproc)
 sudo cmake --install build
@@ -882,8 +891,8 @@ If the checkout lives elsewhere, point the build at it with
 
 The Stochastic Control library is built from source by the installer of
 SDDPBlock, `SDDPBlock/tools/install_stopt.sh`, which `INSTALL.sh` calls (and
-which can be run alone, under your home or the `--prefix` given), at release
-**7.1**:
+which can be run alone, under your home or the `--prefix` given), at its
+latest release:
 
 ```sh
 # 1) prerequisites
@@ -924,13 +933,13 @@ vcpkg install stopt --overlay-ports=C:\vcpkg-registry\ports\stopt --triplet x64-
 The maintained fork of LEMON that MCFLemonSolver needs, version 1.9.0 or
 later. The installer of MCFLemonSolver,
 `MCFLemonSolver/tools/install_ablemon.sh`, which `INSTALL.sh` calls, builds
-its release 1.9.0 into `/opt/abLEMON` on Linux and installs it from
+its latest release into `/opt/abLEMON` on Linux and installs it from
 its Homebrew tap on macOS; vcpkg takes the port `ablemon` of the SMS++
 registry. By hand:
 
 ```sh
 # Linux
-git clone --branch 1.9.0 https://github.com/dmeoli/abLEMON.git
+git clone --branch <version> https://github.com/dmeoli/abLEMON.git
 cmake -S abLEMON -B abLEMON/build -DCMAKE_BUILD_TYPE=Release \
       -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/opt/abLEMON \
       -DLEMON_BUILD_TESTS=NO -DLEMON_BUILD_DEMOS=NO -DLEMON_BUILD_TOOLS=NO \
@@ -1010,7 +1019,7 @@ vcpkg install liblinear --triplet x64-windows
 the module is built anyway when CaDiCaL is not found, only without that
 Solver. The installer of SATBlock, `SATBlock/tools/install_sat_solvers.sh
 --backend=cadical`, which `INSTALL.sh` calls, takes it from the package
-manager where there is a package, and otherwise builds release **3.0.1**
+manager where there is a package, and otherwise builds its latest release
 from its source.
 
 *macOS*:
@@ -1029,7 +1038,7 @@ sudo apt install libcadical-dev
 build):
 
 ```sh
-git clone --branch rel-3.0.1 https://github.com/arminbiere/cadical.git
+git clone --branch rel-<version> https://github.com/arminbiere/cadical.git
 cd cadical
 ./configure -fPIC
 make -j
@@ -1046,7 +1055,7 @@ make -j
 module is built anyway when MiniSat is not found, only without that Solver.
 No distribution packages its library but Homebrew, hence the installer of
 SATBlock, `SATBlock/tools/install_sat_solvers.sh --backend=minisat`, which
-`INSTALL.sh` calls, builds release **2.2.1** of stp/minisat from its source
+`INSTALL.sh` calls, builds the latest release of stp/minisat from its source
 on Linux.
 
 *macOS*:
@@ -1058,7 +1067,7 @@ brew install minisat
 *From its source*, anywhere else:
 
 ```sh
-git clone --branch releases/2.2.1 https://github.com/stp/minisat.git
+git clone --branch releases/<version> https://github.com/stp/minisat.git
 cd minisat
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
@@ -1117,7 +1126,8 @@ which a private copy widens to a 128-bit integer (not available with MSVC).
 
 [Torch] (the PyTorch C++ API) is required by (and only by)
 BundleSolverML, which BundleSolver builds automatically when Torch is
-found. The INSTALL scripts pin the **2.16.0** CPU distribution.
+found. The INSTALL scripts take its latest CPU distribution [see
+`deps.tsv`]; `<version>` below is the one you want.
 Recommended default paths (the archive unpacks as `libtorch`, renamed
 to the version-less `torch` by the scripts):
 - macOS: `/Library/torch` (Apple Silicon only, see below);
@@ -1126,13 +1136,13 @@ to the version-less `torch` by the scripts):
 
 ```sh
 # Linux
-curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.16.0%2Bcpu.zip
-sudo unzip -q libtorch-shared-with-deps-2.16.0%2Bcpu.zip -d /opt
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-<version>%2Bcpu.zip
+sudo unzip -q libtorch-shared-with-deps-<version>%2Bcpu.zip -d /opt
 sudo mv /opt/libtorch /opt/torch
 
 # macOS (Apple Silicon)
-curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.16.0.zip
-sudo unzip -q libtorch-macos-arm64-2.16.0.zip -d /Library
+curl -L -O https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-<version>.zip
+sudo unzip -q libtorch-macos-arm64-<version>.zip -d /Library
 sudo mv /Library/libtorch /Library/torch
 ```
 
@@ -1143,7 +1153,7 @@ sudo mv /Library/libtorch /Library/torch
 
 ```powershell
 # Windows
-Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.16.0%2Bcpu.zip" -OutFile "C:\torch.zip"
+Invoke-WebRequest -Uri "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-<version>%2Bcpu.zip" -OutFile "C:\torch.zip"
 Expand-Archive -Path "C:\torch.zip" -DestinationPath "C:\" -Force
 Remove-Item "C:\torch.zip"
 Move-Item -Path "C:\libtorch" -Destination "C:\torch"
@@ -1164,14 +1174,14 @@ Move-Item -Path "C:\libtorch" -Destination "C:\torch"
 
 SDDPBlock+StOpt require an MPI runtime. On Windows that's
 [Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=100593).
-`INSTALL.ps1` pins it to **10.1.12498.52** and uninstalls any other
-version automatically (see `Ensure-MsMpiVersion`).
+`INSTALL.ps1` installs the version of the port `msmpi` of vcpkg and
+uninstalls any other version automatically (see `Ensure-MsMpiVersion`).
 
 Manually:
 
 ```powershell
 # pick up the installer that vcpkg/boost-mpi already downloaded
-$installer = "C:\vcpkg\downloads\msmpisetup-10.1.12498.52.exe"
+$installer = (Get-ChildItem "C:\vcpkg\downloads\msmpisetup-*.exe")[0].FullName
 Start-Process -FilePath $installer -ArgumentList "-unattend","-force" -Wait
 ```
 
