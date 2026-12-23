@@ -302,7 +302,13 @@ installs Gurobi, MOSEK, SCIP and Clarabel in the same way for
 `INSTALL.ps1`. It can
 also be run alone, e.g., to install or update HiGHS under your home, by
 `bash MILPSolver/tools/install_milp_backends.sh --backend=highs` (its header
-lists the back-ends, their default directories and its arguments).
+lists the back-ends, their default directories and its arguments). Every
+installer of a module also takes `--toolchain=<toolchain>` (`-Toolchain`),
+which the scripts give it: it builds with the compilers of the toolchain
+and installs the packages that it needs by the manager of the toolchain,
+as the records of role `build` of
+[`packages.tsv`](https://gitlab.com/smspp/smspp-project/-/blob/develop/packages.tsv)
+say (e.g., OpenBLAS for HiGHS).
 
 CPLEX is not redistributable, so the scripts do not download it. To install it,
 point the script to your own installer via `--cplex-installer=<path>` on Unix or
