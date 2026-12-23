@@ -319,7 +319,7 @@ SMS++ manually, hand-picking the requirements — keep reading.
 
 Building SMS++ requires:
 
-- A C++17-compliant C++ compiler ([GCC] or [Clang]);
+- A C++20-compliant C++ compiler ([GCC], [Clang] or MSVC);
 - [CMake] (suggested for SMS++, required by several requirements);
 - [Git] and `make`.
 

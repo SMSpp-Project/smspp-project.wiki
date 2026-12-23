@@ -138,8 +138,8 @@ or, in classic mode, `vcpkg install "smspp[core,ucblock,milp,tools]"`.
    `vcpkg install smspp` by hand; the dependencies are resolved from the
    manifest.
 
-3. **A C++ toolchain and CMake** (CMake >= 3.21, the minimum required by the
-   SMS++ core). SMS++ is a C++17 framework, so a reasonably recent compiler is
+3. **A C++ toolchain and CMake** (CMake >= 3.24, the minimum required by the
+   SMS++ core). SMS++ is a C++20 framework, so a reasonably recent compiler is
    needed.
 
 ## Step 1 — Create the project `vcpkg.json`
@@ -223,7 +223,7 @@ via `find_package(SMS++)`. Link against it exactly as you would for a
 system-installed SMS++:
 
 ```cmake
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.24)
 project(my-project CXX)
 
 # provided by the smspp vcpkg port

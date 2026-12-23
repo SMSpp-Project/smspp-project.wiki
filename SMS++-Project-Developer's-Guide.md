@@ -14,7 +14,7 @@ whose narrative design rationale lives in
 
 ## Project structure
 
-[SMS++] is a C++17 framework for modeling and solving block-structured
+[SMS++] is a C++20 framework for modeling and solving block-structured
 mathematical optimization problems. It is organized as an **umbrella project**:
 the [SMS++ Project] repository is composed almost entirely of git submodules,
 each a separate repository. The umbrella itself only tracks which commit of each
