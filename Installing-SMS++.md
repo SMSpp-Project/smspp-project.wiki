@@ -137,6 +137,44 @@ If you want to build SMS++ yourself, keep reading.
 On Linux, `INSTALL.sh` supports Debian, Ubuntu and their derivatives (Linux
 Mint, Pop!_OS, ...), which it recognizes by the `ID_LIKE` of
 `/etc/os-release`; on other distributions it stops before installing anything.
+`INSTALL.ps1` does the same on Windows. The two scripts have the same
+options, one to one, in the GNU form (`--without-scip`) in the first and in
+the PowerShell form (`-withoutSCIP`) in the second, and both are made of the
+same sections in the same order.
+
+### Toolchains and methods
+
+A *toolchain* is the compilers, the generator of CMake and the package
+manager of the libraries, and the scripts install only the programs and the
+libraries of the one chosen:
+
+| Toolchain | System | Compilers | Libraries | `--method=package` |
+|-----------|--------|-----------|-----------|--------------------|
+| `gcc` | Debian, Ubuntu | `gcc`, `g++` | apt | the PPA of the project (Ubuntu) |
+| `appleclang` | macOS | the Clang of Xcode | Homebrew | the tap of the project |
+| `msvc` | Windows | MSVC of Visual Studio 2022 or later | vcpkg, Chocolatey | none |
+
+The toolchain is the one of `--toolchain=<toolchain>` (`-toolchain
+<toolchain>`), else the one of `SMSPP_TOOLCHAIN` in the environment, else,
+on a terminal and out of a CI, the one chosen from a menu of those of the
+system, else the first of them. Each toolchain is a record of
+[`toolchains.tsv`](https://gitlab.com/smspp/smspp-project/-/blob/develop/toolchains.tsv),
+and how each package manager gives each dependency (its packages, the
+installer of the module that installs it, or none, and then the modules that
+are turned off) is a record of
+[`packages.tsv`](https://gitlab.com/smspp/smspp-project/-/blob/develop/packages.tsv),
+which both scripts read.
+
+`--method=build` (the default) builds the dependencies and SMS++, as the rest
+of this page says; `--method=package` installs the binary package of SMS++
+of the channel of the toolchain [see
+[Installing a package instead of building](#installing-a-package-instead-of-building)]
+and builds nothing. `--dry-run` (`-dryRun`) prints what a run would install
+and how it would configure SMS++, installing nothing, and `--help` (`-help`)
+prints the options. An argument that is none of the options stops the
+scripts, as does an option that has no meaning for the toolchain or for the
+method (e.g., `--latest-build-tools` with `INSTALL.sh`, or a
+`--without-<dependency>` with `--method=package`).
 
 ### Without cloning the repository
 
@@ -174,40 +212,51 @@ probing the default location.
 ### Skipping individual dependencies
 
 To exclude one or more dependencies, append the matching flags from the
-table below:
+table below. A dependency that the manager of the toolchain does not have
+(e.g., PIPS-IPM++, HPIPM, PERMON, CaDiCaL and RECORD with `msvc`) is not
+installed, and its switch is implied; one that a module needs turns that
+module off (StOpt `SDDPBlock`, abLEMON `MCFLemonSolver`).
 
 | Unix               | Windows           | Description                              |
 |--------------------|-------------------|------------------------------------------|
+| `--toolchain=<t>`  | `-toolchain <t>`  | the toolchain [see above]                |
+| `--method=build\|package` | `-method build\|package` | build, or install the package of SMS++ |
+| `--install-root=<d>` | `-installRoot <d>` | the root of the installation          |
+| `--jobs=<n>`       | `-jobs <n>`       | the parallel jobs of the builds (`MAX_JOBS` by default) |
+| `--cplex-installer=<f>` | `-cplexInstaller <f>` | the installer of CPLEX      |
 | `--without-cplex`  | `-withoutCplex`   | skip CPLEX installation                  |
+| `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
 | `--without-gurobi` | `-withoutGurobi`  | skip Gurobi installation                 |
 | `--without-mosek`  | `-withoutMosek`   | skip MOSEK installation                  |
 | `--without-scip`   | `-withoutSCIP`    | skip SCIP installation                   |
-| `--without-highs`  | *(via vcpkg)*     | skip HiGHS installation                  |
-| `--without-pips`   | *(not supported)* | skip PIPS-IPM++ installation (Linux only)|
-| `--without-daqp`   | *(via vcpkg)*     | skip DAQP installation                   |
-| `--without-qpoases` | *(via vcpkg)*    | skip qpOASES installation                |
-| `--without-proxsuite` | *(via vcpkg)* | skip ProxSuite installation               |
-| `--without-piqp`   | *(via vcpkg)*     | skip PIQP installation                   |
-| `--without-osqp`   | *(via vcpkg)*     | skip OSQP installation                   |
-| `--without-qpmad`  | *(via vcpkg)*     | skip qpmad installation                  |
-| `--without-quadprog` | *(via vcpkg)*   | skip quadprog (GPL) installation         |
+| `--without-highs`  | `-withoutHighs`   | skip HiGHS installation                  |
+| `--without-daqp`   | `-withoutDaqp`    | skip DAQP installation                   |
+| `--without-qpoases` | `-withoutQpoases` | skip qpOASES installation               |
+| `--without-proxsuite` | `-withoutProxsuite` | skip ProxSuite installation         |
+| `--without-piqp`   | `-withoutPiqp`    | skip PIQP installation                   |
+| `--without-osqp`   | `-withoutOsqp`    | skip OSQP installation                   |
+| `--without-qpmad`  | `-withoutQpmad`   | skip qpmad installation                  |
+| `--without-hpipm`  | `-withoutHpipm`   | skip HPIPM (and BLASFEO) installation    |
+| `--with-permon`    | `-withPermon`     | install PERMON (and PETSc, large)        |
+| `--without-quadprog` | `-withoutQuadprog` | skip quadprog (GPL) installation      |
 | `--without-clarabel` | `-withoutClarabel` | skip Clarabel installation (needs cargo) |
-| `--without-hpipm`  | *(not supported)* | skip HPIPM (and BLASFEO) installation    |
-| `--with-permon`    | *(not supported)* | install PERMON (and PETSc, large)        |
-| `--without-stopt`  | *(via vcpkg)*     | skip StOpt installation                  |
-| `--without-torch`  | `-withoutTorch`   | skip Torch installation                  |
-| `--without-lemon`  | *(via vcpkg)*     | skip abLEMON installation                |
-| `--without-libsvm` | *(via vcpkg)*     | skip LIBSVM installation                 |
-| `--without-liblinear` | *(via vcpkg)*  | skip LIBLINEAR installation              |
-| `--without-cadical` | *(not supported)* | skip CaDiCaL installation               |
-| `--without-minisat` | *(via vcpkg)*    | skip MiniSat installation                |
-| `--without-record` | *(not supported)* | skip RECORD installation                 |
+| `--without-pips`   | `-withoutPips`    | skip PIPS-IPM++ installation             |
+| `--without-cadical` | `-withoutCadical` | skip CaDiCaL installation               |
+| `--without-minisat` | `-withoutMinisat` | skip MiniSat installation               |
+| `--without-record` | `-withoutRecord`  | skip RECORD installation                 |
+| `--without-stopt`  | `-withoutStopt`   | skip StOpt installation                  |
+| `--without-ablemon` | `-withoutAblemon` | skip abLEMON installation (`--without-lemon`, `-withoutLemon` too) |
+| `--without-libsvm` | `-withoutLibsvm`  | skip LIBSVM installation                 |
+| `--without-liblinear` | `-withoutLiblinear` | skip LIBLINEAR installation         |
 | `--without-flatzinc` | `-withoutFlatzinc` | skip the MiniZinc bundle (FlatZincCSPSolver) |
 | `--without-fastdownward` | `-withoutFastdownward` | skip Fast Downward (FastDownwardSolver) |
 | `--without-smspp`  | `-withoutSMSpp`   | skip SMS++ build and installation        |
 | `--with-experiments` | `-withExperiments` | also fetch and build the private `experiments` submodule |
-| *(n/a)*            | `-vcpkgBaseline <commit>` | take the ports of vcpkg at that commit, not at the latest |
-| *(n/a)*            | `-latestBuildTools` | install (or update) the Build Tools of the latest Visual Studio and build with them |
+| `--dry-run`        | `-dryRun`         | print the plan of the run, install nothing |
+| `--help`           | `-help`           | print the options                        |
+| *(refused)*        | `-vcpkgBaseline <commit>` | take the ports of vcpkg at that commit, not at the latest |
+| *(refused)*        | `-latestBuildTools` | install (or update) the Build Tools of the latest Visual Studio and build with them |
+| *(refused)*        | `-withoutDefenderExclusions` | do not exclude the build directories from Windows Defender |
 
 Which version a script installs is never written in it: the repositories,
 the files and the versions of what the scripts download are the records of
@@ -270,16 +319,17 @@ free for academic use, put in `~/mosek/mosek.lic`
 
 > On Windows, HiGHS, DAQP, qpOASES, ProxSuite, PIQP, OSQP, qpmad,
 > quadprog, StOpt, abLEMON (the port ablemon), MiniSat (as the fork
-> master-keying/minisat), LIBSVM and LIBLINEAR are pulled in
-> unconditionally by vcpkg from the `vcpkg.json` manifest at configure
-> time, so they don't need (and don't have) a "skip" toggle; DAQP, PIQP,
-> qpmad, quadprog and ablemon, which the default registry of vcpkg does
-> not carry, come from the
+> master-keying/minisat), LIBSVM and LIBLINEAR are built by vcpkg from the
+> `vcpkg.json` manifest at configure time, each as a *feature* of the
+> manifest, all on by default: a `-without<Dependency>` turns its feature
+> off (by `VCPKG_MANIFEST_NO_DEFAULT_FEATURES` and `VCPKG_MANIFEST_FEATURES`);
+> DAQP, PIQP, qpmad, quadprog and ablemon, which the default registry of
+> vcpkg does not carry, come from the
 > [SMS++ vcpkg registry](https://gitlab.com/smspp/vcpkg-registry). CPLEX,
 > Gurobi, MOSEK, SCIP, Torch and Clarabel (whose C interface is built with
 > cargo, Rust being installed if needed) are instead installed by
 > `INSTALL.ps1` outside of vcpkg (Gurobi, MOSEK, SCIP and Clarabel by the
-> installer of MILPSolver), hence the per-dependency opt-out flags above.
+> installer of MILPSolver).
 > quadprog is under the GPL, so that a MILPSolver built with it is too.
 >
 > `INSTALL.ps1` rewrites the `"builtin-baseline"` field of `vcpkg.json`
