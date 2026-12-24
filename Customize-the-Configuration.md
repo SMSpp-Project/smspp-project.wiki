@@ -20,13 +20,13 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
 > **Note:** for a primer on how CMake works, see the [official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html).
 
-If you are building through the umbrella [SMS++ Project], you can also set the same variables once and for all in the `CMakeSettings.txt` file at the root of the project, using the [`set`] command:
+If you are building through the umbrella [SMS++ Project], you can also set the same variables once and for all in the `CMakeSettings.txt` file at the root of the project, using the [`set`] command in its cache form:
 
 ```cmake
-set(<VAR_NAME> <var-value>)
+set(<VAR_NAME> <var-value> CACHE <type> "<description>")
 ```
 
-`CMakeSettings.txt` is included at the very top of the umbrella `CMakeLists.txt`, so anything you set there is picked up automatically at configure time. It ships with a few settings already active (`BUILD_SHARED_LIBS`, `CMAKE_EXPORT_PACKAGE_REGISTRY`, `Boost_NO_WARN_NEW_VERSIONS`) and many more commented out, ready to be uncommented.
+`CMakeSettings.txt` is included at the very top of the umbrella `CMakeLists.txt`, so anything you set there is picked up automatically at configure time. A cache entry is written only when it is not there yet, so a value given with `-D` wins over the one of the file (a plain `set(<VAR_NAME> <var-value>)` would hide it). It ships with a few settings already active (`BUILD_SHARED_LIBS`, `CMAKE_EXPORT_PACKAGE_REGISTRY`, `Boost_NO_WARN_NEW_VERSIONS`) and many more commented out, ready to be uncommented.
 
 Finally, if you prefer an interactive interface over the command line, configure once and then edit the cached variables with [`ccmake`] (Linux/macOS) or [`cmake-gui`] (Windows):
 
@@ -169,7 +169,7 @@ ctest -V -R <test-name>        # run a single test by name pattern
 
 ## Shared or static libraries
 
-The vanilla CMake default is to build **static** libraries. The umbrella, however, sets `BUILD_SHARED_LIBS` to `ON` in `CMakeSettings.txt`, so by default it builds **shared** libraries. To override this, pass:
+The vanilla CMake default is to build **static** libraries. The umbrella, however, sets `BUILD_SHARED_LIBS` to `ON` in `CMakeSettings.txt` (and that is also the default of its option), so by default it builds **shared** libraries. To override this, pass (static libraries need CMake 3.30):
 
 ```sh
 cmake <source-tree> -DBUILD_SHARED_LIBS=OFF   # static
@@ -273,9 +273,12 @@ Once a package is exported in the registry, CMake finds it even if it is not ins
 By default, CMake writes the build artifacts under the build directory. To collect all libraries and executables under predictable `lib/` and `bin/` folders, uncomment the corresponding lines in `CMakeSettings.txt` (or pass them with `-D`):
 
 ```cmake
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib CACHE PATH
+    "Directory of the static libraries")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib CACHE PATH
+    "Directory of the shared libraries")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin CACHE PATH
+    "Directory of the executables")
 ```
 
 ## See also
