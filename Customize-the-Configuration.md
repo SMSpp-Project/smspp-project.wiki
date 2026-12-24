@@ -132,18 +132,21 @@ cmake -S . -B build -DBUILD_UCBlock=ON -DBUILD_MILPSolver=ON -DBUILD_tests=ON
 
 ### Automatic dependency resolution
 
-Each module flag automatically pulls in the modules it depends on, so you never have to enable a dependency by hand. The umbrella resolves the following chains before adding any subdirectory:
+Each module flag automatically pulls in the modules it depends on, so you never have to enable a dependency by hand. The umbrella resolves the following direct dependencies before adding any subdirectory, repeating the pass until nothing changes, so that the dependencies of a dependency are pulled in too (e.g., `BUILD_ScenarioReductionSolver` turns on `BUILD_TwoStageStochasticBlock`, and this one `BUILD_StochasticBlock`):
 
 - `BUILD_MMCFBlock` → `BUILD_MCFBlock`, `BUILD_BinaryKnapsackBlock`
-- `BUILD_InvestmentBlock` → `BUILD_SDDPBlock`, `BUILD_UCBlock`
 - `BUILD_TwoStageStochasticBlock` → `BUILD_StochasticBlock`
 - `BUILD_MultiStageStochasticBlock` → `BUILD_TwoStageStochasticBlock`
 - `BUILD_SDDPBlock` → `BUILD_StochasticBlock`
-- `BUILD_StochasticBlock` → `BUILD_CapacitatedFacilityLocationBlock`
 - `BUILD_CapacitatedFacilityLocationBlock` → `BUILD_MCFBlock`, `BUILD_BinaryKnapsackBlock`
+- `BUILD_MultiKnapsackAssignBlock` → `BUILD_BinaryKnapsackBlock`
+- `BUILD_GeneralizedAssignmentBlock` → `BUILD_BinaryKnapsackBlock`
+- `BUILD_PlanningBlock` → `BUILD_MCFBlock`
 - `BUILD_BundleSolver` → `BUILD_MILPSolver`
+- `BUILD_LagrangianDualSolver` → `BUILD_MILPSolver`
 - `BUILD_MCFClassSolver` → `BUILD_MCFBlock`
 - `BUILD_MCFLemonSolver` → `BUILD_MCFBlock`
+- `BUILD_ScenarioReductionSolver` → `BUILD_TwoStageStochasticBlock`
 
 Whenever any module is enabled, the [SMS++ core library] is built as well, since every module depends on it.
 
