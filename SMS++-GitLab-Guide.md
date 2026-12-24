@@ -71,6 +71,17 @@ token with the `repo` and `workflow` scopes); after a push to the wiki
 repository, `gh workflow run "Wiki sync" -R SMSpp-Project/smspp-project`
 publishes it at once.
 
+When the group variable `CI_ON_GITHUB` is `1`, GitLab creates no pipeline
+(`ci/workflow.yml`, which `ci/changelog.yml` brings into every module, and
+the `workflow` of the umbrella) and the CI runs only on GitHub: every job
+of `ci.yml` in the modules and of `Platforms`, `Batteries` and `Docker
+image` in the umbrella calls the action `.github/actions/gitlab-status` of
+the umbrella as its first and its last step, which posts on the same commit
+of GitLab a status named after the workflow and the job, running and then
+success, failed or canceled, linked to the run. It reads the organization
+secret `GITLAB_STATUS_TOKEN`, a GitLab token with the `api` scope and at
+least the Developer role on the projects, and posts nothing without it.
+
 ## CI/CD variables
 
 | Variable                      | Scope   | Used by |
@@ -78,6 +89,7 @@ publishes it at once.
 | `SMSPP_DEPLOY_KEY`            | group   | cloning the umbrella in module builds |
 | `ANTONIO_PERSONAL_ACCESS_TOKEN` | group | `release_job` (GitLab releases via `glab`) |
 | `PACKAGING`                   | pipeline | set to `1` when running a pipeline by hand, it runs the `packaging:*` jobs |
+| `CI_ON_GITHUB`                | group   | set to `1`, no pipeline runs on GitLab and the jobs of GitHub post their state on the commits; a pipeline run by hand with it at `0` runs anyway |
 
 > **Note:** SMS++ support for GitLab CI/CD has historically been uneven across
 > modules, and the `build`/`test` coverage of some of them is still a work in
