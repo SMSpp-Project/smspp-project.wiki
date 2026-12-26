@@ -1,3 +1,5 @@
+> ⚠️ This is a **read-only mirror** of the [SMS++ project wiki](https://gitlab.com/smspp/smspp-project/-/wikis/home), hosted on **GitLab**. Edits made here are overwritten by the next sync: please edit the pages there.
+
 # The SMS++ Project Wiki
 
 ![To boldly model (and solve) what no one has modeled (and solved) before](https://smspp.gitlab.io/smspp-project/SMSpp_logo_mid_noback.png)
